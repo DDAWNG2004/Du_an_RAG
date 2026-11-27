@@ -1,0 +1,45 @@
+{
+  "title": "Đề thi thử AWS SAA-C03 - Đề mẫu số 1",
+  "description": "Đề kiểm tra kiến trúc AWS gồm cả câu hỏi 1 đáp án và câu hỏi chọn nhiều đáp án (A, B, C, D, E).",
+  "duration_minutes": 20,
+  "questions": [
+    {
+      "question": "Một công ty muốn lưu trữ dữ liệu sao lưu ít khi truy cập nhưng yêu cầu phải khôi phục được trong vòng vài mili-giây khi cần. Lớp lưu trữ Amazon S3 nào tối ưu chi phí nhất cho yêu cầu này?",
+      "domain": "Cost-Optimized",
+      "options": [
+        { "label": "A", "text": "Amazon S3 Standard" },
+        { "label": "B", "text": "Amazon S3 Glacier Instant Retrieval" },
+        { "label": "C", "text": "Amazon S3 Glacier Flexible Retrieval" },
+        { "label": "D", "text": "Amazon S3 Glacier Deep Archive" }
+      ],
+      "correct_answers": ["B"],
+      "explanation": "**S3 Glacier Instant Retrieval** cung cấp chi phí lưu trữ thấp cho dữ liệu hiếm khi truy cập nhưng vẫn đảm bảo thời gian truy xuất trong vài mili-giây."
+    },
+    {
+      "question": "Kiến trúc sư giải pháp cần tăng cường bảo mật cho tài khoản AWS Root User của công ty. Những hành động nào sau đây là thực hành tốt nhất? (Chọn 2 đáp án)",
+      "domain": "Secure",
+      "options": [
+        { "label": "A", "text": "Bật xác thực đa yếu tố (MFA) cho tài khoản Root" },
+        { "label": "B", "text": "Chia sẻ Access Key của tài khoản Root cho nhóm quản trị hệ thống" },
+        { "label": "C", "text": "Xóa hoặc không tạo Access Key cho tài khoản Root" },
+        { "label": "D", "text": "Dùng tài khoản Root để chạy các script CI/CD hằng ngày" },
+        { "label": "E", "text": "Tắt CloudTrail ở Region chính để giảm chi phí" }
+      ],
+      "correct_answers": ["A", "C"],
+      "explanation": "Theo AWS Well-Architected Security Pillar, tài khoản **Root** cần được bật **MFA** (A) và **không sử dụng Access Key** (C). Mọi tác vụ quản trị hằng ngày nên dùng IAM User/Role."
+    },
+    {
+      "question": "Một ứng dụng web chạy trên nhiều Amazon EC2 instance đằng sau Application Load Balancer (ALB) cần chia sẻ hệ thống tệp POSIX chung giữa các instance ở nhiều Availability Zone. Dịch vụ nào phù hợp nhất?",
+      "domain": "Resilient",
+      "options": [
+        { "label": "A", "text": "Amazon EBS gp3" },
+        { "label": "B", "text": "Amazon EFS (Elastic File System)" },
+        { "label": "C", "text": "Amazon S3 Glacier" },
+        { "label": "D", "text": "EC2 Instance Store" },
+        { "label": "E", "text": "AWS Snowcone" }
+      ],
+      "correct_answers": ["B"],
+      "explanation": "**Amazon EFS** là hệ thống lưu trữ tệp chuẩn POSIX có khả năng mount đồng thời từ nhiều EC2 instance trên nhiều Availability Zone."
+    }
+  ]
+}

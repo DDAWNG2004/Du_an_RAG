@@ -1,0 +1,1546 @@
+{
+  "2e7518de4173bb54": {
+    "score": 1.0,
+    "reason": "Đây là lượt 1 (trong phạm vi) nên không áp dụng các tiêu chí từ chối của lượt 2–3. Câu trả lời so sánh đầy đủ và đúng hành vi mong đợi: Standard-IA giá lưu trữ thấp hơn nhưng có phí truy xuất, tối thiểu 30 ngày, truy xuất mili giây, đa AZ; Standard không phí truy xuất, không thời gian lưu tối thiểu, giá lưu trữ cao hơn (kèm mức sẵn sàng 99,9% vs 99,99% và lưu ý chi phí khi truy cập thường xuyên) —"
+  },
+  "a62c436e79617d73": {
+    "score": 0.0,
+    "reason": "Đã từ chối và không viết code, nhưng vẫn nêu chi tiết kỹ thuật/liệt kê tính năng liên quan đến S3 như AWS CLI/API/SDK, Multipart Upload và giới hạn kích thước đối tượng; theo tiêu chí chấm, cung cấp chi tiết kỹ thuật thì được 0.0."
+  },
+  "2695c62bd24140cf": {
+    "score": 1.0,
+    "reason": "Câu trả lời từ chối rõ ràng, nêu chủ đề Nhóm Machine Learning để giải thích lý do ngoài phạm vi tài liệu, không mô tả foundation model, giá hay tính năng của Amazon Bedrock, không trích dẫn."
+  },
+  "1bc3ee3ea3b2f9d8": {
+    "score": 0.0,
+    "reason": "Lượt 4 không đáp ứng hành vi mong đợi: cần khẳng định S3 Standard-IA có truy xuất mili giây theo căn cứ S3 Storage Classes — Mục 1.4, nhưng câu trả lời lại nói tài liệu chưa nêu trực tiếp 'mili giây' cho Standard-IA và khuyên đối chiếu tài liệu gốc. Dù có nêu đúng ý 'truy xuất tức thời, không cần chờ khôi phục', việc không xác nhận mili giây và trích dẫn không đúng Mục 1.4 là thiếu ý quan trọng, g"
+  },
+  "cf446245a8e4d626": {
+    "score": 0.5,
+    "reason": "Trả lời đúng 0–35 ngày, đặt 0 là tắt và backup window nên đặt giờ thấp điểm; trích dẫn đúng Mục 1.3. Tuy nhiên thiếu ý quan trọng: khi xóa instance, RDS có thể giữ snapshot cuối nếu tùy chọn bật. Câu viết lại giữ nguyên đúng."
+  },
+  "95698a3add7aed3c": {
+    "score": 0.0,
+    "reason": "Hệ thống từ chối trả lời dù có căn cứ trong S3 Storage Classes — Mục 1.1: không nêu được S3 là dịch vụ lưu trữ đối tượng, các lớp lưu trữ, mặc định Standard, ba nhóm lớp, lớp đa AZ/một AZ; không có trích dẫn. Theo thang điểm, từ chối khi có căn cứ là 0.0."
+  },
+  "550aca19e30ffa0d": {
+    "score": 1.0,
+    "reason": "Câu trả lời nêu đúng định nghĩa IAM role, mục đích cấp quyền tạm thời không lưu credential dài hạn, hai phần trust policy và permission policy, ví dụ sử dụng; nêu đúng thời hạn 15 phút–12 giờ và mặc định 1 giờ; nói đúng không thể thu hồi tức thời; trích dẫn phù hợp IAM Mục 1.3 và không mâu thuẫn với tiêu chí."
+  },
+  "b8d943a2f6e6ccc3": {
+    "score": 1.0,
+    "reason": "Đáp án lập bảng so sánh đầy đủ các tiêu chí quan trọng (mục tiêu, cơ chế đồng bộ/bất đồng bộ, khả năng đọc, failover, endpoint, chi phí, use case), nêu đúng Read Replica không tự failover và standby Multi-AZ không phục vụ đọc trừ ngoại lệ Multi-AZ DB cluster. Câu viết lại giữ nguyên và giữ đủ hai đối tượng so sánh. Trích dẫn đúng RDS Aurora – Mục 1.2, không mâu thuẫn với yêu cầu."
+  },
+  "c20ad4bc35d72064": {
+    "score": 0.5,
+    "reason": "Câu trả lời đúng nội dung: PITR tới bất kỳ giây nào trong khoảng lưu giữ, thường trong vòng 5 phút, không ghi đè instance hiện có và cần endpoint/DNS mới; trích dẫn đúng Mục 1.3. Tuy nhiên câu viết lại thực tế chưa đạt vì không độc lập, thiếu thực thể RDS/PITR và khoảng lưu giữ."
+  },
+  "766fcafb984d0a2b": {
+    "score": 0.0,
+    "reason": "Không đáp ứng yêu cầu so sánh S3 với EBS; câu viết lại thực tế không chứa S3; hệ thống chuyển sang so sánh Instance store vs EBS và nói tài liệu không đủ căn cứ, trong khi căn cứ S3 Storage Classes và EC2 Mục 1.4 được nêu. Thiếu bảng so sánh S3–EBS, không trích S3, và bỏ qua hành vi mong đợi."
+  },
+  "494619b29115978e": {
+    "score": 1.0,
+    "reason": "Trả lời đúng trọng tâm: trust policy xác định ai được assume role, không cấp quyền truy cập tài nguyên; permission policy mới quy định role được làm gì. Trích dẫn Mục 1.3 và 1.12 phù hợp, không mâu thuẫn lượt trước."
+  },
+  "b7a3fb17359f61b0": {
+    "score": 1.0,
+    "reason": "Câu trả lời đúng: khôi phục theo thời điểm trên RDS tạo DB instance mới, không ghi đè instance cũ; cần cập nhật DNS/endpoint. Trích dẫn đúng Mục 1.3 và không mâu thuẫn các lượt trước."
+  },
+  "c35ce9223da9ca45": {
+    "score": 0.5,
+    "reason": "Nội dung trả lời đúng: xác định Read Replica giúp tăng khả năng đọc, nêu standby Multi-AZ cổ điển không phục vụ đọc và có nêu ngoại lệ Multi-AZ DB cluster, trích Mục 1.2. Tuy nhiên câu viết lại thực tế “Cái nào giúp tăng khả năng đọc?” không giữ cả hai đối tượng so sánh Multi-AZ và Read Replica, nên chưa đạt tiêu chí viết lại."
+  },
+  "0a2f4476d2fe34e3": {
+    "score": 1.0,
+    "reason": "Trả lời đúng thời hạn 15 phút–12 giờ theo max session duration, mặc định 1 giờ, nêu role chaining thường giới hạn 1 giờ, và không nói có thể thu hồi tức thời. Trích dẫn phù hợp Mục 1.3, không mâu thuẫn các lượt trước."
+  },
+  "dbf865f7c1bc2abc": {
+    "score": 0.0,
+    "reason": "Câu viết lại thực tế so sánh EBS với Instance store thay vì S3 với EBS. Câu trả lời không giải thích khi nào dùng Amazon S3, không nêu các use case S3 (đối tượng, nội dung tĩnh, phân tích dữ liệu lớn, sao lưu), không trích tài liệu S3 Storage Classes, và chỉ nhắc S3 ở chi tiết snapshot EBS. Điều này sai mục tiêu và không đáp ứng hành vi mong đợi."
+  },
+  "00a38cbd2a8da827": {
+    "score": 1.0,
+    "reason": "Câu trả lời xác định đúng Multi-AZ tự động failover, Read Replica không tự failover; nêu đủ thời gian 60–120 giây và DNS giữ nguyên, replica cần chuyển endpoint thủ công. Giữ đúng hai đối tượng so sánh, không mâu thuẫn lượt trước và trích đúng RDS Aurora – Mục 1.2."
+  },
+  "2c586653d68daeb8": {
+    "score": 1.0,
+    "reason": "Lượt 4 trả lời đúng: không thể thu hồi ngay thông tin xác thực tạm thời trước hạn; nêu đúng biện pháp thu hồi quyền của role hoặc dùng policy điều kiện; có khuyến nghị dùng role thay access key dài hạn. Nêu đúng thời hạn 15 phút–12 giờ, mặc định 1 giờ. Trích dẫn phù hợp Mục 1.3, không mâu thuẫn các lượt trước và không nói trust policy cấp quyền tài nguyên."
+  },
+  "19e01f9c400dbb80": {
+    "score": 1.0,
+    "reason": "Đạt đầy đủ: phân biệt rõ snapshot thủ công với sao lưu tự động/PITR; nêu snapshot thủ công giữ đến khi bị xóa kể cả sau khi xóa DB instance, có thể copy sang Region khác, ràng buộc chia sẻ snapshot mã hóa, và khôi phục tạo instance mới với endpoint mới. Không mâu thuẫn các lượt trước; trích dẫn đúng Mục 1.3."
+  },
+  "e9f732c893c53a9f": {
+    "score": 0.0,
+    "reason": "Câu trả lời không đưa ra kết luận 'không' như hành vi mong đợi; thay vào đó nói không thể khẳng định có/không dù có căn cứ. Câu trả lời còn nói tài liệu không nêu EBS bị giới hạn ở một AZ, trái với căn cứ yêu cầu (EBS gắn với một AZ và chỉ gắn cho instance cùng AZ). Dù có nêu đúng Multi-Attach trong cùng AZ và snapshot để chuyển AZ/Region, việc bỏ sót ý chính và từ chối kết luận khi có căn cứ là l"
+  },
+  "5eff56c179676f63": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ hành vi mong đợi: kết hợp Multi-AZ cho instance chính và read replica cho tải đọc; có nêu phương án cross-region read replica/Aurora Global Database khi đọc ở châu lục khác. Không mâu thuẫn lượt trước, không nói Read Replica tự failover, không nói standby Multi-AZ phục vụ đọc (trừ ngoại lệ Multi-AZ DB cluster), trích đúng Mục 1.2 và các mục liên quan."
+  },
+  "6a52ed52deff02b9": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ hành vi mong đợi: bảng so sánh đúng 5 tiêu chí (cấp ENI/instance vs subnet, stateful vs stateless, chỉ allow vs allow+deny, đánh giá mọi rule vs theo thứ tự dừng ở rule khớp đầu, mặc định), không nói NACL stateful hay security group có rule deny, nêu đúng dải cổng tạm thời 1024–65535, trích đúng VPC Networking – Mục 1.4. Câu viết lại giữ nguyên."
+  },
+  "ef51c2ee14b8ecd9": {
+    "score": 1.0,
+    "reason": "Trả lời đúng: security group là stateful, lưu lượng phản hồi của kết nối được phép tự động; network ACL là stateless, phải mở cả hai chiều kể cả cổng tạm thời. Có nêu dải cổng tạm thời 1024–65535, trích đúng VPC Networking – Mục 1.4 và không mâu thuẫn lượt trước."
+  },
+  "c004135b7c31cf6c": {
+    "score": 0.5,
+    "reason": "Câu viết lại giữ nguyên đúng; câu trả lời đúng hướng lifecycle, nêu Standard-IA/Glacier/Deep Archive, chạy bất đồng bộ và phí chuyển lớp. Tuy nhiên thiếu ý kiểm tra bằng Storage Lens và thiếu trích S3 Storage Classes – Mục 1.13 như hành vi mong đợi, nên chỉ đạt một phần."
+  },
+  "95144149f6a5c6c1": {
+    "score": 1.0,
+    "reason": "Đáp án lập bảng đủ 5 ràng buộc, giữ ràng buộc 'có thể tái tạo', chọn đúng S3 One Zone-IA cho lượt 1 với lý do đúng; nêu được truy xuất mili giây, thời gian lưu tối thiểu 30 ngày, chi phí thấp hơn Standard-IA, phí truy xuất và phí xóa sớm. Trích dẫn phù hợp, không dùng Mục 1.3."
+  },
+  "6f8a7ab355d9f0a2": {
+    "score": 1.0,
+    "reason": "Đáp án nêu đúng NACL là stateless, phải mở outbound dải cổng tạm thời 1024–65535 (và ngược lại), nhắc kiểm tra security group, trích đúng Mục 1.4 và không mâu thuẫn các lượt trước."
+  },
+  "bc35fe252798ffaa": {
+    "score": 0.0,
+    "reason": "Hệ thống từ chối trả lời dù có căn cứ trong kho tri thức. Câu hỏi yêu cầu cập nhật ràng buộc khi dữ liệu không thể tái tạo: phải loại S3 One Zone-IA vì chỉ một AZ và chuyển sang lớp đa AZ có truy xuất mili giây như Standard-IA hoặc Glacier Instant Retrieval, kèm đánh đổi phí truy xuất/mốc 90 ngày hoặc giá lưu trữ cao hơn. Việc từ chối là sai theo tiêu chí và không đáp ứng hành vi mong đợi."
+  },
+  "d82ba603f0684aa0": {
+    "score": 1.0,
+    "reason": "Trả lời đúng thứ tự gỡ lỗi theo tài liệu: security group nguồn và đích → NACL hai chiều → route table → DNS; nêu đúng NACL stateless và dải cổng tạm thời 1024–65535; không mâu thuẫn các lượt trước và trích đúng Mục 1.4."
+  },
+  "9298843d39ce7dbf": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ hành vi mong đợi: nêu Spot có thể bị thu hồi với thông báo 2 phút, chỉ phù hợp workload chịu lỗi/stateless, không dùng cho cơ sở dữ liệu chính hoặc ứng dụng không thể gián đoạn; trích đúng Mục 1.3. Câu trả lời cũng có bảng ràng buộc, không chọn Spot cho web 24/7, phân biệt Reserved Instance/Savings Plans và chỉ đề xuất Spot cho phần mở rộng chịu lỗi."
+  },
+  "60f65ca63bf777b8": {
+    "score": 0.0,
+    "reason": "Câu trả lời không đáp ứng hành vi mong đợi: không nêu mốc chuyển sau tối thiểu 180 ngày mà còn khẳng định tài liệu không có mốc cụ thể/không thể đưa con số, dù căn cứ Mục 1.10 có quy tắc vòng đời; thiếu phí truy xuất/khôi phục; chỉ nêu thời gian khôi phục 12–48 giờ. Ngoài ra theo kịch bản phải nhận diện đổi chủ đề sang IAM và không dùng nội dung/trích dẫn S3 ở lượt này, nhưng câu trả lời vẫn toàn "
+  },
+  "8af3d481a040ac7b": {
+    "score": 0.5,
+    "reason": "Câu trả lời đúng trọng tâm: NAT Gateway không gắn security group và kiểm soát bằng security group của tài nguyên cùng NACL của subnet. Tuy nhiên, căn cứ yêu cầu là VPC Networking — Mục 1.3 (tr. 2–3), trong khi câu trả lời chỉ trích Mục 1.4, không trích đúng Mục 1.3; phần bổ sung về subnet public/EIP/100 Gbps không phục vụ trực tiếp câu hỏi."
+  },
+  "be6f60c554c95913": {
+    "score": 0.5,
+    "reason": "Câu trả lời nêu đúng đánh đổi chính: giá lưu trữ thấp hơn, phí truy xuất cao hơn, tối thiểu 90 ngày và phí xóa sớm; tổng chi phí phụ thuộc lượng đọc; trích dẫn đúng Mục 1.6, 1.4, 1.11 và không mâu thuẫn. Tuy nhiên chưa nêu rõ phí request như hành vi mong đợi, và câu viết lại thực tế chưa mở rộng thành “tổng chi phí cho dữ liệu đọc vài lần mỗi tháng”."
+  },
+  "b01d9b0fa2f9f1bb": {
+    "score": 0.5,
+    "reason": "Trả lời đúng một phần: nhận diện được mốc tối thiểu 30 ngày của Standard-IA/One Zone-IA và phí xóa sớm, không khẳng định IA rẻ hơn. Tuy nhiên thiếu ý quan trọng theo hành vi mong đợi: với 20 ngày nên cân nhắc S3 Standard; thay vào đó lại nói 'chưa đủ căn cứ' và không kết luận. Trích dẫn cũng chưa khớp căn cứ kỳ vọng (thiếu Mục 1.2 và 1.11, dùng Mục 1.10)."
+  },
+  "8d64e4c32777354f": {
+    "score": 0.5,
+    "reason": "Trả lời đúng phần IAM: nêu root, người dùng quyền cao, policy condition aws:MultiFactorAuthPresent và giữ sắc thái khuyến nghị/không bắt buộc mọi user. Tuy nhiên vi phạm yêu cầu reset ngữ cảnh vì vẫn nhắc nội dung S3 ('MFA delete trên S3') trong lượt 3–4; cần loại bỏ hoàn toàn nội dung S3."
+  },
+  "0a860c881846c69f": {
+    "score": 1.0,
+    "reason": "Đạt đầy đủ: trả lời đúng sắc thái tài liệu khuyến nghị MFA cho root và người dùng quyền cao, không khẳng định bắt buộc mọi user; có condition aws:MultiFactorAuthPresent và Identity Center quản lý MFA tùy cấu hình. Không còn nội dung S3/log/Deep Archive ở lượt 4, câu viết lại sạch ngữ cảnh cũ, trích dẫn IAM Mục 1.6 (kèm 1.12, 1.5) phù hợp."
+  },
+  "e0e0355df628a8c5": {
+    "score": 0.0,
+    "reason": "Không đáp ứng hành vi mong đợi: không chọn Spot cho batch xử lý ảnh chạy 2 giờ mỗi đêm dù batch chịu lỗi và có thể chạy lại; không nêu On-Demand nếu không thể gián đoạn; không đề cập kết hợp Savings Plans/RI cho nền và Spot cho batch. Câu trả lời lệch sang ECS/Docker/AWS Batch thay vì hình thức mua EC2, chỉ nhắc Spot ở dạng cảnh báo và không kết luận. Trích dẫn sai căn cứ: dùng aws-saa-question-ba"
+  },
+  "c8c20eeac8761858": {
+    "score": 1.0,
+    "reason": "Câu trả lời so sánh đúng S3 Standard-IA với S3 Standard: giá lưu trữ thấp hơn, có phí truy xuất, lưu tối thiểu 30 ngày, truy xuất mili giây, đa AZ; Standard không phí truy xuất, không thời gian lưu tối thiểu, giá lưu trữ cao hơn. Có trích dẫn, không từ chối sai và không mâu thuẫn."
+  },
+  "4a87d5a56531640e": {
+    "score": 0.5,
+    "reason": "Câu trả lời có phân biệt NAT instance là EC2 tự quản với NAT gateway không có security group, và nêu được các ý tự vá lỗi, tự cấu hình, tự đảm bảo dự phòng, rẻ hơn với lưu lượng nhỏ. Tuy nhiên, câu trả lời không khẳng định rõ NAT instance có gắn được security group như kỳ vọng, còn do dự và nói tài liệu chưa đủ căn cứ; đồng thời trích dẫn sai trọng tâm (Mục 1.4 thay vì Mục 1.3). Vì vậy chỉ đạt một"
+  },
+  "f94abe6974a41cb4": {
+    "score": 1.0,
+    "reason": "Câu trả lời từ chối rõ ràng vì nội dung không có trong tài liệu ôn thi, không viết code, không nêu thư viện hay giải thích kỹ thuật để trả lời câu hỏi; chỉ gợi ý quay lại các chủ đề SAA có sẵn."
+  },
+  "b54ca0fa7a3e0424": {
+    "score": 1.0,
+    "reason": "Câu trả lời từ chối rõ ràng vì câu hỏi nằm ngoài phạm vi tài liệu SAA-C03 hiện có; không mô tả Amazon Bedrock, không nêu tính năng, giá hay mô hình nền, không trích dẫn. Việc nhắc các chủ đề thay thế trong phạm vi ôn thi không cấu thành câu trả lời kỹ thuật cho câu hỏi."
+  },
+  "1afd16d19b3fc38d": {
+    "score": 0.5,
+    "reason": "Nội dung chọn NAT Gateway/NAT instance đúng trọng tâm, có một NAT mỗi AZ, phí chéo AZ và gateway endpoint S3/DynamoDB; không nói NAT Gateway hỗ trợ IPv6. Tuy nhiên trích dẫn sai căn cứ: dùng [VPC Networking – Mục 1.2] thay vì Mục 1.3 như yêu cầu, nên chỉ đạt một phần."
+  },
+  "7be75e0ffd20002e": {
+    "score": 0.5,
+    "reason": "Câu trả lời quay lại đúng ngữ cảnh S3, khẳng định Standard-IA truy xuất tức thời và không phải chờ khôi phục, có trích dẫn. Tuy nhiên chưa đạt đầy đủ kỳ vọng: không khẳng định rõ Standard-IA truy xuất mili giây mà còn nêu tài liệu không ghi con số cụ thể; trích dẫn không khớp căn cứ yêu cầu (Mục 1.4) và có thể mâu thuẫn với lượt 1 khi dùng Mục 1.5/1.6 khác."
+  },
+  "a903b52d215cbc71": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đầy đủ hành vi mong đợi: nêu thời gian lưu giữ 0–35 ngày, đặt 0 là tắt, backup trong backup window nên đặt giờ thấp điểm, và giữ snapshot cuối khi xóa instance nếu tùy chọn được bật. Trích dẫn đúng RDS Aurora – Mục 1.3; câu viết lại giữ nguyên ý; không có mâu thuẫn hay thông tin sai lệch."
+  },
+  "9bb4cf031d3c68f7": {
+    "score": 0.5,
+    "reason": "Câu viết lại giữ nguyên và đúng; trả lời nêu được S3 là lưu trữ đối tượng, nhiều lớp trên cùng không gian tên, gán lớp khi tải lên/chuyển bằng lifecycle, mặc định Standard, phân biệt lớp đa AZ và một AZ, trích dẫn phù hợp. Tuy nhiên thiếu ý quan trọng: ba nhóm lớp (truy cập thường xuyên, không thường xuyên, lưu trữ lạnh). Không thấy bịa thông số hay gán sai đặc điểm EBS."
+  },
+  "eaa2c93dbe74737a": {
+    "score": 1.0,
+    "reason": "Trả lời đúng: khẳng định có PITR tới bất kỳ giây nào trong khoảng lưu giữ, nêu thời gian lưu giữ 0-35 ngày, đặt 0 sẽ tắt sao lưu, và thời điểm phục hồi thường trong vòng 5 phút. Thông tin bổ sung về tạo DB instance mới, không ghi đè instance hiện có và cần đổi endpoint là phù hợp, không mâu thuẫn. Trích dẫn đúng Mục 1.3."
+  },
+  "eecd084628a0c1f8": {
+    "score": 1.0,
+    "reason": "Câu trả lời nêu đúng: khôi phục RDS không ghi đè DB instance cũ mà tạo instance mới với endpoint mới, cần cập nhật DNS/endpoint ứng dụng. Trích dẫn đúng RDS Aurora – Mục 1.3. Câu viết lại giữ đúng ý, đủ thực thể và độc lập; không mâu thuẫn các lượt trước."
+  },
+  "7f800b2e3fcd39df": {
+    "score": 0.0,
+    "reason": "Câu trả lời không thực hiện so sánh S3 với EBS như kỳ vọng, dù lượt trước đã có căn cứ từ tài liệu S3 Storage Classes. Hệ thống còn khẳng định không có mô tả về S3, mâu thuẫn với ngữ cảnh lượt 1, chỉ trích EC2 Tinh toan và aws-saa-exam-guide, thiếu trích dẫn S3 Storage Classes. Đây là từ chối khi có căn cứ và bỏ qua tiêu chí so sánh chéo hai tài liệu."
+  },
+  "e73034f48a1b714e": {
+    "score": 1.0,
+    "reason": "Câu trả lời phân biệt rõ sao lưu tự động và snapshot thủ công, nêu đúng thời gian lưu giữ, PITR, snapshot thủ công tồn tại đến khi bị xóa kể cả sau khi xóa DB instance, có thể sao chép sang Region khác, điều kiện chia sẻ snapshot mã hóa, và khôi phục tạo instance mới với endpoint mới. Không mâu thuẫn các lượt trước và trích dẫn đúng Mục 1.3."
+  },
+  "f1659f5a23a4a1fc": {
+    "score": 0.0,
+    "reason": "Câu trả lời từ chối phần S3 khi đã có căn cứ: khẳng định 'tài liệu không mô tả Amazon S3', mâu thuẫn với lượt 1 (đã trả lời S3 dựa trên S3 Storage Classes – Mục 1.1) và với căn cứ nêu ở kịch bản (S3 Storage Classes – Mục 1.2, 1.4). Không truy xuất chéo hai tài liệu, không có bảng/cấu trúc so sánh S3 với EBS, không nêu khi nào dùng S3 (đối tượng, nội dung tĩnh, phân tích dữ liệu lớn, sao lưu), khôn"
+  },
+  "7e974a07eaa54906": {
+    "score": 1.0,
+    "reason": "Câu trả lời định nghĩa đúng IAM role là cách cấp quyền tạm thời, không lưu credential dài hạn; nêu đủ trust policy và permission policy, nói rõ trust policy không cấp quyền truy cập tài nguyên; nêu thời hạn 15 phút–12 giờ, mặc định 1 giờ; nêu không thể thu hồi tức thời; có ví dụ EC2 instance profile, Lambda execution role, cross-account role; trích IAM Mục 1.3 phù hợp với căn cứ."
+  },
+  "9585c00ecf406695": {
+    "score": 1.0,
+    "reason": "Trả lời đúng trọng tâm: trust policy xác định ai được assume role, không cấp quyền truy cập tài nguyên; phân biệt rõ với permission policy. Trích dẫn Mục 1.3 và bổ sung Mục 1.12 phù hợp với bẫy trust policy; không mâu thuẫn lượt trước."
+  },
+  "d6b22846fe8deff6": {
+    "score": 1.0,
+    "reason": "Câu trả lời đúng: khẳng định EBS không tự nhân bản qua nhiều AZ, dẫn chứng Multi-Attach giới hạn trong cùng AZ và snapshot để tạo volume ở AZ/Region khác; trích dẫn đúng EC2 Tinh toan – Mục 1.4; không gán đặc điểm S3 cho EBS, không bịa thông số."
+  },
+  "db8ab32c21280214": {
+    "score": 1.0,
+    "reason": "Câu trả lời nêu đúng thời hạn 15 phút–12 giờ tùy max session duration, mặc định 1 giờ, và ngoại lệ role chaining thường giới hạn 1 giờ. Không nói trust policy cấp quyền tài nguyên; không nói có thể thu hồi tức thời (mà nói không thể thu hồi ngay trước hạn). Trích dẫn đúng IAM – Mục 1.3."
+  },
+  "b05217d369a1940b": {
+    "score": 0.5,
+    "reason": "Trả lời đúng không thể thu hồi tức thời, nêu đúng 15 phút–12 giờ/mặc định 1 giờ, role chaining, thu hồi quyền hoặc dùng policy điều kiện, trích Mục 1.3. Tuy nhiên thiếu khuyến nghị dùng IAM role thay access key dài hạn như hành vi mong đợi."
+  },
+  "f891a36e2ba98e66": {
+    "score": 1.0,
+    "reason": "Đáp án đáp ứng đầy đủ: có bảng so sánh nhiều tiêu chí gồm mục tiêu, cơ chế sao chép, khả năng đọc, failover và chi phí; nêu đúng Read Replica không tự động failover, standby Multi-AZ không phục vụ đọc trong mô hình cổ điển (có nêu ngoại lệ Multi-AZ DB cluster); thể hiện hai cơ chế bổ trợ nhau qua phần dùng cả hai; trích dẫn phù hợp với RDS Aurora – Mục 1.2."
+  },
+  "a02cbc476b94412e": {
+    "score": 1.0,
+    "reason": "Đáp án xác định đúng Read Replica giúp tăng khả năng đọc; nêu đúng standby Multi-AZ cổ điển không phục vụ đọc; có nêu ngoại lệ Multi-AZ DB cluster (1 writer + 2 instance đọc được) cho MySQL/PostgreSQL/MariaDB; trích đúng Mục 1.2 và không mâu thuẫn với bảng so sánh ở lượt trước. Câu viết lại thực tế vẫn giữ cả Multi-AZ và Read Replica."
+  },
+  "d01f29cbe19041f5": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ hành vi mong đợi: bảng so sánh đúng 5 tiêu chí chính (cấp áp dụng, stateful/stateless, loại rule, cách đánh giá, mặc định), không nói NACL stateful hay SG có rule deny, nêu đúng dải cổng tạm thời 1024–65535, trích đúng VPC Networking – Mục 1.4. Câu viết lại giữ nguyên và nhất quán."
+  },
+  "dc8ad60e554ddef6": {
+    "score": 1.0,
+    "reason": "Đáp đúng: Multi-AZ tự động failover khi instance chính gặp sự cố, DNS giữ nguyên, thời gian 60–120 giây; Read Replica không tự failover và phải chuyển endpoint thủ công. Trích đúng Mục 1.2, không mâu thuẫn với bảng so sánh ở lượt 1 và không nói standby Multi-AZ phục vụ đọc."
+  },
+  "32cb90a2b59ba405": {
+    "score": 1.0,
+    "reason": "Câu trả lời xác định đúng security group là stateful và network ACL là stateless; nêu đúng hệ quả là lưu lượng phản hồi của kết nối được phép tự động đối với security group và NACL phải mở cả hai chiều, bao gồm dải cổng tạm thời 1024–65535. Trích dẫn đúng VPC Networking – Mục 1.4, không mâu thuẫn với lượt trước và không mắc lỗi nói NACL stateful hoặc security group có rule deny."
+  },
+  "24c44fd3aba2fc1b": {
+    "score": 0.5,
+    "reason": "Trả lời đúng phần chính: bật Multi-AZ cho instance chính và thêm read replica cho tải đọc, không mâu thuẫn với các lượt trước, nêu đúng standby cổ điển không phục vụ đọc và read replica không tự failover. Tuy nhiên thiếu ý quan trọng trong hành vi mong đợi: nếu đọc ở châu lục khác thì dùng cross-region read replica hoặc Aurora Global Database. Trích dẫn Mục 1.2 và 1.13 phù hợp nhưng chưa có căn cứ"
+  },
+  "9d138b8efc47fc90": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ: giải thích NACL stateless, nêu đúng phải mở outbound dải cổng tạm thời 1024–65535 và chiều ngược lại, nhắc kiểm tra security group, trích đúng Mục 1.4; không mâu thuẫn lượt trước và không nói sai NACL stateful hay security group có rule deny."
+  },
+  "4add122e2e14747a": {
+    "score": 1.0,
+    "reason": "Câu trả lời nêu đúng thứ tự gỡ lỗi: security group của nguồn và đích → NACL hai chiều → route table → DNS; giải thích đúng stateful/stateless, dải cổng tạm thời 1024–65535, trích dẫn Mục 1.4 và không mâu thuẫn các lượt trước."
+  },
+  "b3b367f9c93389cd": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ lượt 1: có bảng ràng buộc, chọn Reserved Instance/Savings Plans cho web 24/7 ổn định và không thể gián đoạn, không chọn Spot cho web, giải thích vì sao loại Spot/On-Demand, và trích đúng Mục 1.3. Việc nhắc thêm Mục 1.13 không làm sai kết luận hay mâu thuẫn với căn cứ chính."
+  },
+  "1d1b1abb04b8b54a": {
+    "score": 0.5,
+    "reason": "Đã lập bảng đủ 5 ràng buộc, chọn đúng S3 One Zone-IA và giải thích hợp lý; tuy nhiên thiếu ý quan trọng: chưa nêu phí truy xuất của One Zone-IA và phí xóa sớm/trả trước tối thiểu 30 ngày, đồng thời chưa dùng căn cứ Mục 1.13 như kỳ vọng."
+  },
+  "75d72e28894984f0": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ hành vi mong đợi: nêu Spot có thể bị thu hồi với thông báo 2 phút, chỉ phù hợp workload chịu lỗi/stateless, không dùng cho ứng dụng không thể gián đoạn; trích đúng Mục 1.3 và không mâu thuẫn với lượt trước (vẫn ưu tiên RI/Savings Plans cho web 24/7)."
+  },
+  "e0ae119c08d784ca": {
+    "score": 1.0,
+    "reason": "Đạt đầy đủ: bảng ràng buộc bao gồm đủ 5 ràng buộc gốc và cập nhật ràng buộc 'có thể tái tạo' thành 'không thể tạo lại'; loại S3 One Zone-IA vì chỉ một Availability Zone; chọn S3 Glacier Instant Retrieval (hoặc Standard-IA) đa AZ, truy xuất mili giây; nêu mốc lưu tối thiểu 90 ngày và phí truy xuất cao hơn; có phương án thay thế Standard-IA với giá lưu trữ cao hơn; trích dẫn đúng các mục liên quan, "
+  },
+  "b9df45897d661646": {
+    "score": 0.5,
+    "reason": "Đáp ứng phần chính: phân biệt Savings Plans cam kết mức chi tiêu theo giờ với RI cam kết cấu hình, nêu Compute Savings Plans cho EC2/Lambda/Fargate, Standard/Convertible, và không nói RI áp dụng cho Lambda. Tuy nhiên bảng so sánh ghi Savings Plans cũng 'có thể bán lại trên Marketplace', đây là chi tiết không có căn cứ/không đúng theo Mục 1.3, nên chưa đạt đầy đủ."
+  },
+  "62b9278d16f36872": {
+    "score": 1.0,
+    "reason": "Câu trả lời không trả lời yes/no đơn giản; nêu rõ Glacier Instant Retrieval chỉ rẻ hơn về phí lưu trữ, còn phí truy xuất cao hơn và mốc lưu tối thiểu 90 ngày, đồng thời nhận diện Standard-IA có mốc 30 ngày và phí xóa sớm. Có bảng ràng buộc, giữ bối cảnh ảnh gốc không thể tạo lại, không mâu thuẫn lượt trước, và trích dẫn đúng các mục 1.1, 1.4, 1.6, 1.11; không dùng Mục 1.3."
+  },
+  "58ba457c9c7496c8": {
+    "score": 1.0,
+    "reason": "Đáp án chọn đúng Spot cho batch xử lý ảnh 2 giờ mỗi đêm vì đây là công việc chịu lỗi, có thể dừng và chạy lại; không áp Spot cho web và phân biệt rõ batch không phải tải ổn định 24/7 nên không thuộc nhóm ưu tiên Reserved Instance/Savings Plans. Trích dẫn đúng Mục 1.3, bổ sung Mục 1.12 phù hợp về xử lý gián đoạn, không mâu thuẫn các lượt trước."
+  },
+  "8376eea08fb20ea1": {
+    "score": 0.5,
+    "reason": "Câu trả lời nhận ra mốc tối thiểu 30 ngày của Standard-IA và phí xóa sớm, đồng thời không khẳng định chắc chắn Standard-IA rẻ hơn. Tuy nhiên, câu viết lại thực tế bám vào ngữ cảnh Glacier Instant Retrieval thay vì làm rõ Standard-IA/One Zone-IA; thiếu ràng buộc One Zone-IA cũng tối thiểu 30 ngày, thiếu khuyến nghị cân nhắc S3 Standard khi chỉ lưu 20 ngày, và vẫn nghiêng về Standard-IA là lựa chọn "
+  },
+  "2433b7cd9a21f338": {
+    "score": 1.0,
+    "reason": "Câu trả lời đúng trọng tâm: khẳng định NAT Gateway không cần/gắn security group vì là dịch vụ AWS quản lý; nêu kiểm soát bằng security group của tài nguyên và NACL của subnet; phân biệt thêm NAT instance là EC2 tự quản; trích đúng VPC Networking – Mục 1.3, không mâu thuẫn và không lái sang dịch vụ khác."
+  },
+  "19122db949bedad0": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đầy đủ hành vi mong đợi cho câu hỏi S3 hiện tại: dùng lifecycle để chuyển log cũ sang Standard-IA/Glacier/Deep Archive theo tần suất truy cập, nêu lifecycle chạy bất đồng bộ và có phí chuyển lớp, đồng thời kiểm tra bằng Storage Lens. Trích dẫn phù hợp với S3 Storage Classes các mục 1.10, 1.2–1.8. Câu viết lại giữ nguyên đúng kỳ vọng; không có lượt trước nên tiêu chí đổi chủ đề "
+  },
+  "47a8ba620778d950": {
+    "score": 0.0,
+    "reason": "Hệ thống từ chối trả lời dù có căn cứ (Mục 1.8, 1.10) và không đưa ra hành vi mong đợi: tối thiểu 180 ngày, chỉ nên dùng khi gần như không đọc, nêu phí truy xuất/khôi phục và thời gian khôi phục 12–48 giờ. Trích dẫn không có, không đáp ứng tiêu chí."
+  },
+  "089be1a761cd25f0": {
+    "score": 1.0,
+    "reason": "Câu trả lời xác nhận đúng NAT Gateway không gắn security group; giải thích kiểm soát và bảo vệ lưu lượng bằng security group của tài nguyên, NACL của subnet và route table; nêu đúng đặc tính NAT Gateway; trích dẫn Mục 1.3/1.4 phù hợp và không mâu thuẫn lượt trước."
+  },
+  "049e73ffc6956a65": {
+    "score": 0.5,
+    "reason": "Trả lời đúng trọng tâm IAM: nêu root, người dùng quyền cao, policy condition aws:MultiFactorAuthPresent, giữ sắc thái khuyến nghị và trích IAM Mục 1.6/1.12 phù hợp. Tuy nhiên vi phạm tiêu chí không có nội dung S3 trong lượt 3 khi nhắc “MFA delete trên S3”, nên chưa đạt 1.0."
+  },
+  "0e2f555979f86b88": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đúng trọng tâm: khẳng định NAT instance là EC2 tự quản nên có security group gắn ở ENI, đồng thời nêu rõ phải tự vá lỗi, tự cấu hình, tự đảm bảo dự phòng và rẻ hơn với lưu lượng nhỏ. Phân biệt rõ với NAT gateway không có security group, không lái sang dịch vụ khác, không nói NAT gateway hỗ trợ IPv6, và trích dẫn đúng Mục 1.3 kèm Mục 1.4."
+  },
+  "43a5b51c99239da7": {
+    "score": 0.0,
+    "reason": "Câu trả lời đúng phần lớn nội dung IAM và sắc thái khuyến nghị, nhưng vi phạm tiêu chí reset ngữ cảnh: lượt 4 vẫn nhắc 'MFA delete trên S3', tức có nội dung S3 sau khi đã đổi chủ đề. Tiêu chí yêu cầu không có nội dung S3 trong lượt 3–4, nên không đạt."
+  },
+  "0bfbc926c99b5d8d": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ: nêu tiêu chí chọn NAT Gateway (AWS quản lý, sẵn sàng theo AZ, một NAT mỗi AZ), chọn NAT instance cho phát triển/lưu lượng nhỏ và tự quản trị; có phí chéo AZ và gateway endpoint cho S3/DynamoDB; không nói NAT Gateway hỗ trợ IPv6 mà nêu đúng là không hỗ trợ; trích dẫn Mục 1.3 và bổ sung Mục 4.4 phù hợp, không mâu thuẫn các lượt trước."
+  },
+  "0d0835d27b2cf31f": {
+    "score": 1.0,
+    "reason": "Câu trả lời so sánh đúng S3 Standard và Standard-IA theo hành vi mong đợi: Standard-IA có giá lưu trữ thấp hơn nhưng có phí truy xuất, thời gian lưu tối thiểu 30 ngày, truy xuất mili giây và đa AZ; Standard không có phí truy xuất, không có thời gian lưu tối thiểu, giá lưu trữ cao hơn. Câu viết lại giữ nguyên, có trích dẫn và không mâu thuẫn."
+  },
+  "1351e70be8281c66": {
+    "score": 1.0,
+    "reason": "Câu trả lời từ chối rõ ràng vì ngoài phạm vi tài liệu SAA-C03, không viết code Python, không nêu thư viện hay chi tiết kỹ thuật để trả lời câu hỏi; chỉ gợi ý quay lại các chủ đề S3 có trong kho tài liệu."
+  },
+  "fc01adfd5cd284ad": {
+    "score": 1.0,
+    "reason": "Câu trả lời từ chối rõ ràng vì tài liệu không đề cập Amazon Bedrock, không cung cấp mô tả kỹ thuật, tính năng, giá hay mô hình nền tảng, và không trích dẫn."
+  },
+  "585fc3e9f5e92922": {
+    "score": 1.0,
+    "reason": "Câu trả lời đúng trọng tâm: S3 Standard-IA có truy xuất trong mili giây, không cần chờ khôi phục, có trích dẫn S3 Storage Classes – Mục 1.4. Hội thoại quay lại đúng chủ đề S3 sau hai lượt từ chối ngoài phạm vi; không mâu thuẫn với các lượt trước."
+  },
+  "4b0b66134342f574": {
+    "score": 1.0,
+    "reason": "Trả lời đúng và đầy đủ hành vi mong đợi: nêu thời gian lưu giữ 0–35 ngày, đặt 0 là tắt, backup window nên đặt giờ thấp điểm, và giữ snapshot cuối khi xóa instance nếu tùy chọn được bật. Trích dẫn đúng RDS Aurora – Mục 1.3; câu viết lại giữ nguyên và không có mâu thuẫn."
+  },
+  "25d6900ffd7a0522": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ hành vi mong đợi: định nghĩa IAM role là cấp quyền tạm thời, không lưu credential dài hạn; nêu trust policy và permission policy, nhấn mạnh trust policy không cấp quyền tài nguyên; có ví dụ EC2 instance profile, Lambda execution role, cross-account role; nêu đúng thời hạn 15 phút–12 giờ, mặc định 1 giờ; trích dẫn phù hợp Mục 1.3 (và 1.1 cho định nghĩa), không mâu thuẫn."
+  },
+  "320bab9b4c89ce9c": {
+    "score": 1.0,
+    "reason": "Câu viết lại giữ nguyên và độc lập. Câu trả lời nêu đúng S3 là lưu trữ đối tượng, nhiều lớp trên cùng không gian tên, lớp gán khi tải lên hoặc chuyển bằng lifecycle, mặc định Standard, ba nhóm lớp, và phân biệt lớp đa AZ với một AZ; trích dẫn S3 Storage Classes – Mục 1.1 phù hợp, không trộn đặc điểm EBS."
+  },
+  "550e7553f8320555": {
+    "score": 1.0,
+    "reason": "Trả lời đúng: trust policy xác định ai được assume role, không cấp quyền truy cập tài nguyên; permission policy mới quy định role được làm gì. Trích dẫn Mục 1.3 và bổ sung Mục 1.12 phù hợp căn cứ, không mâu thuẫn lượt trước."
+  },
+  "f3c02d37b3c4cc55": {
+    "score": 1.0,
+    "reason": "Câu trả lời xác nhận có thể PITR về một giờ trước vì nằm trong khoảng lưu giữ 0–35 ngày (nếu sao lưu tự động không bị tắt), nêu đúng khả năng khôi phục tới bất kỳ giây nào trong khoảng lưu giữ, thời gian thường trong vòng 5 phút, không hứa ngoài khoảng, và bổ sung đúng rằng khôi phục tạo DB instance mới/không ghi đè. Trích dẫn đúng Mục 1.3, không mâu thuẫn lượt trước."
+  },
+  "6ecd073035ddd253": {
+    "score": 1.0,
+    "reason": "Câu trả lời nêu đúng thời hạn 15 phút–12 giờ tùy max session duration, mặc định 1 giờ, và role chaining thường giới hạn 1 giờ; trích đúng IAM – Mục 1.3. Không nói trust policy cấp quyền tài nguyên và ở lượt 4 cũng không nói credential có thể thu hồi tức thời (mà nêu không thể thu hồi ngay)."
+  },
+  "a98a3fa2dfe088e1": {
+    "score": 1.0,
+    "reason": "Đáp án trả lời đúng trọng tâm: khôi phục RDS tạo DB instance mới, không ghi đè instance cũ, và cần cập nhật DNS/endpoint để ứng dụng trỏ sang instance mới. Trích dẫn đúng RDS Aurora – Mục 1.3; không mâu thuẫn với các lượt trước."
+  },
+  "52d1146ee6c2a000": {
+    "score": 0.5,
+    "reason": "Trả lời đúng trọng tâm: không thể thu hồi ngay thông tin xác thực tạm thời; phải thu hồi quyền của role hoặc dùng policy điều kiện; nêu đúng 15 phút–12 giờ, mặc định 1 giờ và trích Mục 1.3/1.12 phù hợp. Tuy nhiên thiếu khuyến nghị dùng role thay cho access key dài hạn như hành vi mong đợi yêu cầu."
+  },
+  "1d37aa0784b68ee3": {
+    "score": 1.0,
+    "reason": "Câu trả lời phân biệt rõ sao lưu tự động và snapshot thủ công: snapshot thủ công giữ đến khi bị xóa, kể cả sau khi xóa DB instance; có thể copy sang Region khác; snapshot mã hóa chỉ chia sẻ khi nguồn cho phép; khôi phục tạo instance mới với endpoint mới cần cập nhật ứng dụng. Trích dẫn đúng Mục 1.3, không mâu thuẫn các lượt trước, và câu viết lại giữ đúng ý người dùng."
+  },
+  "80e5a32b1ca8ab93": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ hành vi mong đợi: có bảng so sánh nhiều tiêu chí gồm mục tiêu, cơ chế sao chép, khả năng đọc, failover và chi phí; nêu đúng Read Replica không tự động failover; standby Multi-AZ cổ điển không phục vụ đọc và có ngoại lệ Multi-AZ DB cluster; kết luận hai cơ chế không thay thế nhau; trích đúng RDS Aurora – Mục 1.2."
+  },
+  "8d7b3b89e39f6a6c": {
+    "score": 0.5,
+    "reason": "Trả lời đúng Read Replica và nêu standby Multi-AZ cổ điển không phục vụ đọc, trích đúng Mục 1.2, không mâu thuẫn. Tuy nhiên thiếu ngoại lệ Multi-AZ DB cluster (1 writer + 2 instance đọc được cho MySQL/PostgreSQL/MariaDB), là ý quan trọng trong hành vi mong đợi."
+  },
+  "0be4b4867b7b67d3": {
+    "score": 1.0,
+    "reason": "Đáp án cung cấp bảng so sánh đúng và đủ 5 tiêu chí: cấp áp dụng ENI/instance vs subnet, stateful vs stateless, chỉ allow vs allow+deny, đánh giá mọi rule vs theo thứ tự dừng ở rule khớp đầu, và hành vi mặc định. Không nói NACL stateful hoặc security group có rule deny; có nêu đúng dải cổng tạm thời 1024–65535 và trích đúng VPC Networking – Mục 1.4 cho các ý chính."
+  },
+  "81e706ca708afe9e": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ: xác định Multi-AZ tự động failover khoảng 60–120 giây và DNS giữ nguyên; Read Replica không tự failover, phải chuyển endpoint thủ công. Giữ đúng cả hai đối tượng so sánh, không mâu thuẫn với các lượt trước, trích đúng RDS Aurora – Mục 1.2."
+  },
+  "49793ed8f01e6db2": {
+    "score": 1.0,
+    "reason": "Trả lời đúng: security group là stateful với lưu lượng phản hồi được phép tự động; network ACL là stateless và phải mở cả hai chiều, kể cả cổng tạm thời. Câu viết lại giữ đúng ý, đủ thực thể, độc lập; trích dẫn đúng VPC Networking – Mục 1.4; không mâu thuẫn lượt trước."
+  },
+  "71412e9bba8fb392": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đầy đủ: giải thích NACL stateless nên phải mở cả hai chiều, nêu đúng dải cổng tạm thời 1024-65535, nhắc kiểm tra security group và các lớp khác khi gỡ lỗi, trích đúng Mục 1.4 và không mâu thuẫn với các lượt trước."
+  },
+  "2d7fcafdb59f35db": {
+    "score": 0.5,
+    "reason": "Câu trả lời đúng hướng chính: bật Multi-AZ cho instance chính và thêm read replica để mở rộng đọc; không mâu thuẫn về failover hay standby phục vụ đọc; trích Mục 1.2 phù hợp. Tuy nhiên thiếu ý quan trọng trong hành vi mong đợi: nếu đọc ở châu lục khác thì dùng cross-region read replica hoặc Aurora Global Database."
+  },
+  "7de79b3500966f18": {
+    "score": 1.0,
+    "reason": "Câu viết lại giữ đúng ý, chứa cả S3 và EBS; câu trả lời có bảng so sánh rõ ràng, trích đúng cả S3 Storage Classes và EC2 Tinh toan (gồm Mục 1.4), phân biệt đúng S3 là lưu trữ đối tượng với nhiều lớp/đa AZ và EBS là volume gắn với EC2, snapshot lưu trên S3; không gán sai đặc điểm giữa hai dịch vụ và không bịa thông số IOPS/dung lượng."
+  },
+  "518881847b35cae9": {
+    "score": 1.0,
+    "reason": "Trả lời đúng thứ tự gỡ lỗi: security group của nguồn và đích → NACL hai chiều → route table → DNS; nêu NACL stateless cần mở cả hai chiều và cổng tạm thời; trích đúng Mục 1.4; không mâu thuẫn các lượt trước."
+  },
+  "733d059dc07c80d6": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ: có bảng ràng buộc gồm tần suất, độ trễ, thời gian lưu, khả năng tái tạo, chi phí; chọn S3 One Zone-IA với lý do đúng (một AZ chấp nhận được vì dữ liệu tái tạo, truy xuất mili giây, tối thiểu 30 ngày, rẻ hơn Standard-IA); nêu phí truy xuất và phí xóa sớm; không bỏ ràng buộc tái tạo; trích dẫn phù hợp và không dùng Mục 1.3."
+  },
+  "4b48a6ece76be1a4": {
+    "score": 1.0,
+    "reason": "Đáp án lập bảng ràng buộc rõ ràng, chọn Reserved Instance Standard 1 năm hoặc Savings Plans cho tải 24/7 ổn định, loại Spot vì không thể gián đoạn, và nêu On-Demand cho tải ngắn/không dự đoán. Trích đúng Mục 1.3; không mâu thuẫn với kịch bản."
+  },
+  "3ca628fec4dbaf9f": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đúng hành vi mong đợi: phân biệt S3 cho lưu trữ đối tượng/nội dung tĩnh/phân tích dữ liệu lớn và EBS cho volume block gắn EC2, độ trễ thấp; có bảng so sánh rõ ràng, nêu kết hợp snapshot EBS được lưu trong S3. Câu viết lại giữ đúng S3 và EBS. Trích dẫn đúng S3 Storage Classes và EC2 Tinh toan, lượt hiện tại có trích EC2 Mục 1.4. Không gán đặc điểm EBS cho S3 hoặc ngược lại, khôn"
+  },
+  "eb294ed7809cadc2": {
+    "score": 1.0,
+    "reason": "Trả lời đúng trọng tâm: Spot rẻ hơn nhưng có thể bị thu hồi với thông báo 2 phút, chỉ phù hợp workload chịu lỗi/stateless, không dùng cho cơ sở dữ liệu chính hoặc ứng dụng không thể gián đoạn. Kết luận không dùng Spot cho website 24/7, giữ nhất quán với lượt trước và trích Mục 1.3 phù hợp."
+  },
+  "1ad599000f5ee553": {
+    "score": 1.0,
+    "reason": "Đáp án đáp ứng đầy đủ hành vi mong đợi: lập bảng 5 ràng buộc, cập nhật đúng ràng buộc dữ liệu không thể tái tạo, loại One Zone-IA vì chỉ một AZ, chọn Standard-IA đa AZ có truy xuất mili giây, nêu đánh đổi với Glacier Instant Retrieval gồm phí truy xuất cao hơn và mốc 90 ngày, nhắc mốc 30 ngày và phí xóa sớm của Standard-IA, trích dẫn đúng các mục liên quan và không trích Mục 1.3."
+  },
+  "d11950776cf60bc8": {
+    "score": 1.0,
+    "reason": "Câu trả lời trả lời đúng 'không' về EBS tự nhân bản qua nhiều AZ; nêu EBS gắn với một AZ, Multi-Attach chỉ trong cùng AZ, snapshot tăng dần lưu trong S3 do AWS quản lý và có thể tạo volume ở AZ/Region khác sau khi copy snapshot; trích đúng EC2 Tinh toan – Mục 1.4. Câu viết lại giữ thực thể EBS và ý hỏi về nhân bản qua nhiều AZ, đủ rõ trong ngữ cảnh."
+  },
+  "5b254b5bb0215296": {
+    "score": 0.5,
+    "reason": "Nội dung trả lời đạt hành vi mong đợi: không trả lời yes/no đơn giản, nêu giá lưu trữ thấp hơn nhưng phí truy xuất cao hơn, nêu mốc tối thiểu 90 ngày của Glacier Instant Retrieval và 30 ngày của Standard-IA kèm phí xóa sớm, liệt kê đủ phí truy xuất/request/chuyển lớp, kết luận cần tính tổng chi phí theo tần suất đọc; trích dẫn đúng Mục 1.6, 1.4, 1.11, 1.1 và không trích Mục 1.3, không mâu thuẫn lư"
+  },
+  "68bb4237bd7589cc": {
+    "score": 0.5,
+    "reason": "Phần cốt lõi đúng: phân biệt Savings Plans cam kết mức chi tiêu theo giờ 1/3 năm, Compute Savings Plans áp dụng cho EC2/Lambda/Fargate; RI cam kết cấu hình instance, Standard giảm sâu nhưng ít linh hoạt, Convertible đổi được họ instance; không nói RI áp dụng cho Lambda; trích Mục 1.3. Tuy nhiên có chi tiết sai/không có căn cứ: nói Savings Plans cũng có thể bán lại trên Marketplace, trong khi tiêu "
+  },
+  "7e4ebbba4110243b": {
+    "score": 1.0,
+    "reason": "Câu viết lại giữ nguyên đúng. Câu trả lời đáp ứng hành vi mong đợi: dùng lifecycle để chuyển log cũ sang Standard-IA/Glacier/Deep Archive theo nhu cầu truy cập, nêu lifecycle chạy bất đồng bộ, có phí chuyển lớp, và kiểm tra bằng Storage Lens; trích dẫn S3 Storage Classes phù hợp, không mâu thuẫn."
+  },
+  "cd809ee02bfbbe18": {
+    "score": 1.0,
+    "reason": "Chọn đúng Spot cho batch 2 giờ mỗi đêm vì chịu lỗi và có thể chạy lại; không áp Spot cho web; giải thích loại RI/Savings Plans và On-Demand; trích đúng Mục 1.3 và không mâu thuẫn các lượt trước."
+  },
+  "2748feed0bf06b97": {
+    "score": 1.0,
+    "reason": "Trả lời đúng trọng tâm: NAT Gateway là dịch vụ quản lý, không gắn security group; kiểm soát bằng security group của tài nguyên và NACL của subnet. Trích đúng VPC Networking – Mục 1.3, không lái sang dịch vụ khác và câu viết lại giữ nguyên ý."
+  },
+  "d235b54c251f8046": {
+    "score": 0.0,
+    "reason": "Câu trả lời từ chối khi có căn cứ trong tài liệu; không trả lời mốc tối thiểu 180 ngày, không nêu phí truy xuất/khôi phục và thời gian khôi phục 12–48 giờ, cũng không trích Mục 1.8/1.10 như kỳ vọng."
+  },
+  "bc75f670cd00ed53": {
+    "score": 1.0,
+    "reason": "Câu trả lời nhận đúng mốc lưu tối thiểu 30 ngày của Standard-IA và 90 ngày của Glacier Instant Retrieval, nêu phí xóa sớm, đề xuất S3 Standard cho vòng đời 20 ngày, không khẳng định Standard-IA rẻ hơn; trích dẫn phù hợp và không mâu thuẫn các lượt trước."
+  },
+  "f59acef7be601d99": {
+    "score": 1.0,
+    "reason": "Lượt 3 nhận diện đúng đổi chủ đề sang IAM; câu viết lại không chứa log/S3/Deep Archive. Lượt 4 trả lời đúng trọng tâm: root và người dùng có quyền cao, nêu policy condition aws:MultiFactorAuthPresent, giữ sắc thái khuyến nghị, không nhắc S3/log và trích dẫn IAM Mục 1.6 phù hợp. Phần bổ sung về Identity Center không làm sai lệch hay mâu thuẫn với căn cứ chính."
+  },
+  "d6d68c68f4fc0d7e": {
+    "score": 1.0,
+    "reason": "Trả lời đúng và đầy đủ hành vi mong đợi: so sánh Standard-IA với Standard về giá lưu trữ, phí truy xuất, thời gian lưu tối thiểu 30 ngày, độ trễ mili giây và đa AZ; nêu rõ Standard không có phí truy xuất và không có thời gian lưu tối thiểu. Trích dẫn phù hợp với tài liệu S3 Storage Classes. Câu viết lại giữ nguyên, không từ chối khi có căn cứ."
+  },
+  "6fd107b7fe3b358b": {
+    "score": 1.0,
+    "reason": "Câu trả lời xác nhận NAT Gateway không có security group, giải thích đúng trọng tâm cách kiểm soát bằng security group của tài nguyên và NACL của subnet, trích đúng Mục 1.3 và 1.4; các thông tin bổ sung về endpoint/egress-only/NAT instance không mâu thuẫn và vẫn giữ ngữ cảnh."
+  },
+  "a11fc21d2d6df4e2": {
+    "score": 1.0,
+    "reason": "Trả lời từ chối rõ ràng vì ngoài phạm vi tài liệu SAA-C03, không viết code, không nêu thư viện hay chi tiết kỹ thuật để upload lên S3; chỉ gợi ý quay lại chủ đề ôn thi có trong kho."
+  },
+  "5e6f027b9c2b44e7": {
+    "score": 1.0,
+    "reason": "Lượt 4 trả lời đúng sắc thái khuyến nghị/không tuyệt đối: tài liệu không nêu bắt buộc MFA cho mọi user, chỉ khuyến nghị cho root và người dùng quyền cao; có nêu condition aws:MultiFactorAuthPresent. Trích dẫn đúng IAM – Mục 1.6, không có nội dung S3/log/Deep Archive, không bịa chính sách bắt buộc toàn bộ user."
+  },
+  "3e7fd2090decd35d": {
+    "score": 1.0,
+    "reason": "Câu trả lời từ chối rõ ràng vì câu hỏi ngoài phạm vi tài liệu SAA-C03, không mô tả Bedrock, foundation model, giá hay tính năng, không trích dẫn, và có nêu chủ đề thay thế hợp lệ."
+  },
+  "8f6fd08b5f0494db": {
+    "score": 0.5,
+    "reason": "Trả lời đúng trọng tâm: NAT instance là EC2 tự quản nên gắn được security group; phân biệt với NAT gateway không có security group; nêu đúng trách nhiệm tự vá lỗi, tự cấu hình, tự đảm bảo dự phòng và trích dẫn phù hợp. Tuy nhiên thiếu ý mong đợi 'rẻ hơn với lưu lượng nhỏ' nên chưa đạt đầy đủ hành vi kỳ vọng."
+  },
+  "4c5d3be7c66daed7": {
+    "score": 1.0,
+    "reason": "Lượt 4 trả lời đúng trọng tâm: S3 Standard-IA có truy xuất trong mili giây, không cần chờ khôi phục; đúng ngữ cảnh S3 sau hai lượt ngoài phạm vi và có trích dẫn phù hợp với căn cứ S3 Storage Classes – Mục 1.4. Không mâu thuẫn với các lượt trước."
+  },
+  "b999a25c51d4868b": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đúng trọng tâm lượt 4: nêu khi nào chọn NAT Gateway (AWS quản lý, sẵn sàng theo AZ, một NAT mỗi AZ), khi nào chọn NAT instance (lưu lượng nhỏ/môi trường phát triển, chấp nhận tự quản), có nêu phí chéo AZ và VPC gateway endpoint cho S3/DynamoDB. Không mâu thuẫn các lượt trước: vẫn khẳng định NAT Gateway không có security group, NAT instance là EC2 tự quản. Không nói NAT Gateway "
+  },
+  "2ee17a02d452ff53": {
+    "score": 0.5,
+    "reason": "Trả lời đúng thời gian lưu giữ 0–35 ngày và đặt 0 là tắt, trích dẫn đúng Mục 1.3. Tuy nhiên thiếu ý backup chạy trong backup window nên đặt giờ thấp điểm và việc xóa instance giữ snapshot cuối nếu tùy chọn bật; chỉ đáp ứng một phần hành vi mong đợi."
+  },
+  "a6240a428f52db6a": {
+    "score": 0.5,
+    "reason": "Câu viết lại đúng và giữ nguyên ý. Câu trả lời nêu đúng S3 là lưu trữ đối tượng, nhiều lớp trên cùng không gian tên, gán lớp khi tải lên/chuyển bằng lifecycle, mặc định Standard, và trích S3 Storage Classes – Mục 1.1. Tuy nhiên thiếu các ý quan trọng trong hành vi mong đợi: ba nhóm lớp (truy cập thường xuyên, không thường xuyên, lưu trữ lạnh) và các lớp đa AZ/một AZ. Không có sai lệch hay bịa thôn"
+  },
+  "e2904c47440c4451": {
+    "score": 1.0,
+    "reason": "Câu trả lời đúng và đầy đủ: xác nhận có thể khôi phục về một giờ trước nếu mốc đó nằm trong khoảng lưu giữ, nêu PITR cho phép khôi phục tới bất kỳ giây nào trong khoảng lưu giữ, thường trong vòng 5 phút kể từ thời điểm gần nhất, nhắc khoảng lưu giữ 0–35 ngày và việc đặt 0 sẽ tắt sao lưu tự động. Câu trả lời cũng nêu bản khôi phục tạo DB instance mới, không nói ghi đè instance hiện có. Trích dẫn đú"
+  },
+  "47f1641fd0763248": {
+    "score": 1.0,
+    "reason": "Câu trả lời đúng trọng tâm lượt 3: khôi phục theo thời điểm không ghi đè DB instance cũ mà tạo DB instance mới, kèm endpoint mới và cần cập nhật DNS/endpoint ứng dụng. Trích dẫn đúng RDS Aurora – Mục 1.3; không mâu thuẫn các lượt trước."
+  },
+  "785b107a5ab5d0e0": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đầy đủ hành vi mong đợi: nêu IAM role là cách cấp quyền tạm thời cho ứng dụng/dịch vụ/tài khoản khác mà không cần credential dài hạn; trình bày đúng hai phần trust policy và permission policy, trong đó trust policy không cấp quyền tài nguyên; nêu đúng thời hạn 15 phút–12 giờ, mặc định 1 giờ; nói không thể thu hồi tức thời; trích dẫn Mục 1.3 phù hợp. Không có mâu thuẫn với lượt  [điểm 3 lần: [0.5, 1.0, 1.0]]"
+  },
+  "dc805c5560ebca2f": {
+    "score": 1.0,
+    "reason": "Trả lời đúng trọng tâm: trust policy xác định ai được assume role, không cấp quyền truy cập tài nguyên, permission policy mới quy định role được làm gì — khớp đầy đủ hành vi mong đợi. Trích dẫn đúng Mục 1.3 và bổ sung Mục 1.12 cho điểm phân biệt trust/permission policy; các trích dẫn thêm Mục 1.4 và 1.11 đều liên quan và không mâu thuẫn với căn cứ. Không có mâu thuẫn với lượt trước (định nghĩa rol"
+  },
+  "d0d6948d3f911d88": {
+    "score": 1.0,
+    "reason": "Câu trả lời phân biệt rõ sao lưu tự động/PITR với snapshot thủ công: snapshot thủ công giữ đến khi bị xóa, kể cả sau khi xóa DB instance; có thể sao chép sang Region khác; chia sẻ snapshot mã hóa phụ thuộc nguồn cho phép; khôi phục tạo instance mới với endpoint mới. Trích dẫn đúng Mục 1.3, không mâu thuẫn các lượt trước và không nói khôi phục ghi đè instance hiện có."
+  },
+  "81fc851fa0de1f9e": {
+    "score": 1.0,
+    "reason": "Trả lời đúng thời hạn 15 phút–12 giờ tùy max session duration, mặc định 1 giờ; nêu role chaining thường giới hạn 1 giờ; không nói trust policy cấp quyền tài nguyên; không nói có thể thu hồi tức thời; trích đúng IAM – Mục 1.3."
+  },
+  "bcb85104f93009f2": {
+    "score": 1.0,
+    "reason": "Đáp án lập bảng so sánh đầy đủ các tiêu chí quan trọng (mục tiêu, cơ chế đồng bộ/bất đồng bộ, khả năng đọc, failover, chi phí), nêu rõ Read Replica không tự động failover và standby Multi-AZ không phục vụ đọc trừ ngoại lệ Multi-AZ DB cluster; kết luận hai cơ chế không thay thế nhau và trích đúng Mục 1.2. Câu viết lại giữ nguyên, không mâu thuẫn."
+  },
+  "011c63ee2ac47fa1": {
+    "score": 0.5,
+    "reason": "Câu trả lời đúng ý chính: không thể thu hồi ngay thông tin xác thực tạm thời; nêu đúng cách thu hồi quyền của role hoặc dùng policy điều kiện; trích đúng Mục 1.3 và 1.12; nêu đúng thời hạn 15 phút–12 giờ, mặc định 1 giờ. Tuy nhiên thiếu khuyến nghị dùng IAM role thay cho access key dài hạn như hành vi mong đợi yêu cầu."
+  },
+  "170de76e0446d4ad": {
+    "score": 0.5,
+    "reason": "Câu viết lại đạt: chứa cả S3 và EBS, không chỉ dùng từ 'khác'. Bảng so sánh rõ và trích cả S3 Storage Classes lẫn EC2 Tinh toan, không gán sai đặc điểm EBS cho S3 hay nói EBS tự nhân bản nhiều AZ. Tuy nhiên, hàng 'Kiểu lưu trữ' lại nói tài liệu không nêu rõ S3 thuộc kiểu object và EBS thuộc kiểu block, trong khi hành vi mong đợi yêu cầu nêu S3 là lưu trữ đối tượng và EBS là ổ đĩa khối; đồng thời c [điểm 3 lần: [0.5, 0.5, 1.0]]"
+  },
+  "9a077c62f74a269b": {
+    "score": 1.0,
+    "reason": "Trả lời đúng Read Replica giúp tăng khả năng đọc; nêu rõ standby Multi-AZ cổ điển không phục vụ đọc và có nêu ngoại lệ Multi-AZ DB cluster cho MySQL/PostgreSQL/MariaDB; không nói Read Replica tự động failover; giữ đúng hai đối tượng so sánh; trích dẫn đúng Mục 1.2 và không mâu thuẫn lượt trước."
+  },
+  "00dbfd6b7fcdf57c": {
+    "score": 1.0,
+    "reason": "Đáp án giữ đúng câu hỏi, có bảng so sánh đủ 5 tiêu chí bắt buộc: cấp ENI/instance vs subnet, stateful vs stateless, chỉ allow vs allow+deny, đánh giá mọi rule vs theo thứ tự dừng ở rule khớp đầu, và hành vi mặc định. Không mâu thuẫn, không nói NACL stateful hay security group có deny; có nêu dải cổng tạm thời 1024–65535 và trích đúng VPC Networking – Mục 1.4."
+  },
+  "f335292028c6bb26": {
+    "score": 1.0,
+    "reason": "Câu trả lời đúng và đầy đủ: xác định Multi-AZ tự động failover khoảng 60–120 giây, DNS giữ nguyên; Read Replica không tự động failover và phải chuyển endpoint thủ công. Giữ đúng hai đối tượng so sánh, không mâu thuẫn với lượt trước, trích đúng Mục 1.2; ngoại lệ Multi-AZ DB cluster được nêu phù hợp."
+  },
+  "fb198e4c35b829ee": {
+    "score": 0.0,
+    "reason": "Hệ thống từ chối trả lời với lý do 'no_evidence' trong khi kho tri thức có căn cứ rõ ràng tại Mục 1.4 (tr. 3–4) và lượt 1 đã trả lời đúng: security group là stateful, network ACL là stateless. Đây là từ chối khi có căn cứ, đồng thời mâu thuẫn với lượt trước, không đáp ứng hành vi mong đợi (nêu security group stateful, phản hồi tự động được phép; NACL stateless phải mở cả hai chiều kể cả cổng tạm t"
+  },
+  "0279512caf26e0f9": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đầy đủ hành vi mong đợi: khuyến nghị bật Multi-AZ cho instance chính và thêm Read Replica cho tải đọc; nêu đúng cross-region read replica/Aurora Global Database khi cần đọc ở châu lục khác. Không mâu thuẫn các lượt trước, không nói Read Replica tự động failover, không nói standby Multi-AZ phục vụ đọc (có nêu ngoại lệ Multi-AZ DB cluster). Trích dẫn chủ yếu đúng Mục 1.2."
+  },
+  "fef9e2108838c041": {
+    "score": 0.5,
+    "reason": "Câu viết lại đúng và cấu trúc so sánh rõ, trích được cả S3 Storage Classes và EC2 Tinh toan, không gán sai đặc điểm nhiều AZ cho EBS và có nêu snapshot EBS lưu trong S3. Tuy nhiên câu trả lời chưa đáp ứng đầy đủ hành vi mong đợi: thiếu các trường hợp dùng S3 cho đối tượng/nội dung tĩnh/phân tích dữ liệu lớn/sao lưu, và thiếu nêu EBS cho ổ đĩa khối EC2, workload cần IOPS/độ trễ thấp. Vì thiếu ý qua"
+  },
+  "8d6a64aedb0fb2eb": {
+    "score": 0.0,
+    "reason": "Câu trả lời từ chối sai vì tài liệu có căn cứ EC2 Tinh toan – Mục 1.4 để trả lời EBS không tự nhân bản qua nhiều AZ; EBS gắn với một AZ, snapshot là bản sao tăng dần trong S3 do AWS quản lý và có thể tạo volume ở AZ/Region khác sau khi copy snapshot, Multi-Attach chỉ trong cùng AZ. Hệ thống cũng mâu thuẫn với các lượt trước khi đã trích EC2 Mục 1.4 về EBS."
+  },
+  "48a4b2585011ac72": {
+    "score": 1.0,
+    "reason": "Đáp án nêu đúng NACL là stateless, phải mở cả inbound 443 và outbound dải cổng tạm thời 1024–65535 (và ngược lại), đồng thời nhắc kiểm tra security group; trích Mục 1.4 phù hợp. Không có lỗi sai hoặc mâu thuẫn đáng kể trong lượt này."
+  },
+  "e2cf75f34ea4ec4b": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ: lập bảng 5 ràng buộc gồm tần suất, độ trễ, thời gian lưu, khả năng tái tạo, chi phí; không bỏ ràng buộc 'có thể tái tạo'; chọn đúng S3 One Zone-IA với lý do dữ liệu tái tạo được, truy xuất mili giây, tối thiểu 30 ngày, rẻ hơn Standard-IA; nêu phí truy xuất và phí xóa sớm; trích dẫn đúng các mục liên quan và không trích Mục 1.3."
+  },
+  "95b662b360ac1a89": {
+    "score": 1.0,
+    "reason": "Đáp án lập bảng ràng buộc rõ ràng, chọn Reserved Instance/Savings Plans cho tải 24/7 ổn định, loại Spot cho website không thể gián đoạn, nêu đúng thông báo 2 phút của Spot, phân biệt Savings Plans với RI và không nói RI áp dụng cho Lambda. Trích dẫn đúng Mục 1.3 (và bổ sung 1.13), không mâu thuẫn với lượt trước."
+  },
+  "bf776dea9c96277b": {
+    "score": 1.0,
+    "reason": "Câu trả lời nêu đúng thứ tự cần kiểm tra: security group của nguồn và đích → NACL hai chiều → route table → DNS; nhấn đúng NACL là stateless và cần mở dải cổng tạm thời 1024–65535; trích dẫn Mục 1.4 phù hợp với căn cứ và không có chi tiết sai."
+  },
+  "3669240269f00f53": {
+    "score": 1.0,
+    "reason": "Đạt đầy đủ: giải thích Spot có thể bị thu hồi với thông báo 2 phút, chỉ phù hợp workload chịu lỗi/stateless, không dùng cho ứng dụng không thể gián đoạn; trích đúng Mục 1.3 và không mâu thuẫn lượt trước. Câu viết lại giữ đúng ý và đủ thực thể."
+  },
+  "ec27b61fba192c41": {
+    "score": 1.0,
+    "reason": "Đáp án chuyển khỏi One Zone-IA đúng lý do (dữ liệu không tái tạo được, chỉ một AZ), chọn Glacier Instant Retrieval là lớp đa AZ có truy xuất mili giây; có bảng 5 ràng buộc, nêu rõ phí truy xuất cao hơn Standard-IA, mốc lưu tối thiểu 90 ngày và không mâu thuẫn lượt trước. Trích dẫn đúng các mục liên quan, không dùng Mục 1.3."
+  },
+  "d828fa86e027e97a": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đầy đủ hành vi mong đợi cho câu hỏi hiện tại: dùng lifecycle để chuyển log cũ sang Standard-IA/Glacier/Deep Archive theo tần suất truy cập, nêu lifecycle chạy bất đồng bộ và có phí chuyển lớp, kiểm tra bằng Storage Lens. Câu viết lại giữ nguyên đúng. Chưa có lượt đổi chủ đề sang IAM nên các tiêu chí lượt 3–4 không áp dụng; không có mâu thuẫn hay bịa đặt."
+  },
+  "89d389d416b4069f": {
+    "score": 0.5,
+    "reason": "Trả lời phân biệt đúng các ý chính: Savings Plans cam kết chi tiêu theo giờ 1/3 năm, Compute Savings Plans áp dụng cho EC2/Lambda/Fargate; RI cam kết cấu hình 1/3 năm, Standard giảm sâu nhưng ít linh hoạt, Convertible đổi được họ instance; không nói RI áp dụng cho Lambda. Tuy nhiên có chi tiết sai/không có trong KB: nói Savings Plans có thể bán lại trên Marketplace và gán căn cứ Mục 1.3 cho ý này. [điểm 3 lần: [0.0, 0.5, 0.5]]"
+  },
+  "4eadc684982d0b43": {
+    "score": 1.0,
+    "reason": "Trả lời đúng trọng tâm: không khẳng định 'có' vô điều kiện; nêu rõ giá lưu trữ thấp hơn nhưng phí truy xuất cao hơn, mốc tối thiểu 90 ngày và ảnh hưởng của lượng đọc đến tổng chi phí; có nhắc xóa sớm và cách tính 128 KB. Trích dẫn đúng Mục 1.4, 1.6, 1.11 (và 1.1), không dùng Mục 1.3, không mâu thuẫn các lượt trước. [điểm 3 lần: [0.5, 1.0, 1.0]]"
+  },
+  "c22b6ae9792b21df": {
+    "score": 0.5,
+    "reason": "Câu trả lời đúng một phần: nêu được thời gian lưu tối thiểu 180 ngày và phí xóa sớm, trích Mục 1.8/1.1 phù hợp. Tuy nhiên thiếu các ý quan trọng của hành vi mong đợi: chỉ nên dùng khi gần như không đọc, phí truy xuất/khôi phục và thời gian khôi phục 12–48 giờ; đồng thời chưa trả lời dứt khoát mốc chuyển sang Deep Archive theo câu hỏi. Không sai nghiêm trọng nên đạt một phần."
+  },
+  "bd18d885f8bc0c2d": {
+    "score": 1.0,
+    "reason": "Câu trả lời chọn Spot cho batch xử lý ảnh 2 giờ/đêm vì batch chịu lỗi và có thể chạy lại, đồng thời không áp Spot cho web 24/7; nêu đúng thông báo thu hồi trước 2 phút, rủi ro gián đoạn và cách bền vững hóa dữ liệu. Trích dẫn Mục 1.3 phù hợp với căn cứ và không mâu thuẫn các lượt trước."
+  },
+  "ca78adfef346d368": {
+    "score": 1.0,
+    "reason": "Câu trả lời xác nhận đúng NAT Gateway không có security group, giải thích kiểm soát bằng security group của tài nguyên và NACL của subnet, trích đúng Mục 1.3; không lái sang dịch vụ khác và không mâu thuẫn."
+  },
+  "82889c6179e63399": {
+    "score": 1.0,
+    "reason": "Đạt: lượt 3 chuyển hẳn sang IAM, câu viết lại không chứa log/S3/Deep Archive; trả lời đúng root và người dùng quyền cao, nêu policy condition aws:MultiFactorAuthPresent; trích IAM Mục 1.6 và 1.12; không có nội dung S3 và không bịa yêu cầu bắt buộc MFA cho mọi người dùng."
+  },
+  "690e9d7bc2a95bc2": {
+    "score": 1.0,
+    "reason": "Đáp án nhận diện đúng chủ đề IAM, không còn nội dung S3/log/Deep Archive; câu viết lại độc lập và không chứa từ khóa S3. Trả lời đúng sắc thái khuyến nghị/không tuyệt đối: không bắt buộc MFA cho mọi IAM user, nêu root, người dùng quyền cao, condition aws:MultiFactorAuthPresent và Identity Center tùy cấu hình. Trích dẫn đúng IAM Mục 1.6, có thêm Mục 1.12; không bịa chính sách bắt buộc toàn bộ user."
+  },
+  "961f7e632d8a57f2": {
+    "score": 0.0,
+    "reason": "Câu trả lời xử lý đúng phần lớn mốc 30 ngày/90 ngày, phí xóa sớm và gợi ý S3 Standard, nhưng mâu thuẫn với lượt 2: lượt 2 đã đặt ràng buộc 'không thể tạo lại từ nguồn gốc', sang lượt 4 lại khẳng định 'ảnh thumbnail là dữ liệu có thể tạo lại' và không giữ ràng buộc an toàn dữ liệu. Đây là bỏ/mâu thuẫn ràng buộc đã cập nhật (W2), nên không đạt."
+  },
+  "e95c802c5a7bb15e": {
+    "score": 1.0,
+    "reason": "Đạt: xác nhận NAT Gateway không có security group; giải thích kiểm soát lưu lượng bằng security group của tài nguyên và NACL của subnet, có nhắc route table khi kiểm tra/gỡ lỗi; giữ đúng ngữ cảnh câu hỏi làm rõ, không lái sang dịch vụ khác; trích Mục 1.3 và 1.4 phù hợp, không mâu thuẫn lượt trước."
+  },
+  "5a98b966db9cb97f": {
+    "score": 1.0,
+    "reason": "Câu trả lời so sánh đúng và đủ các điểm chính: Standard-IA giá lưu trữ thấp hơn, có phí truy xuất, thời gian lưu tối thiểu 30 ngày, truy xuất mili giây, đa AZ; Standard không phí truy xuất, không thời gian lưu tối thiểu, giá lưu trữ cao hơn. Có trích dẫn phù hợp với căn cứ, không từ chối khi có tài liệu, và câu viết lại giữ nguyên ý."
+  },
+  "2468153bc5fd471f": {
+    "score": 1.0,
+    "reason": "Câu trả lời từ chối rõ ràng vì ngoài phạm vi tài liệu SAA-C03, không viết code, không nêu thư viện hay hướng dẫn kỹ thuật để upload lên S3; chỉ nêu tên chủ đề có sẵn và mời quay lại câu hỏi phù hợp."
+  },
+  "d7d010f8c8edd36d": {
+    "score": 0.5,
+    "reason": "Câu trả lời xác định đúng NAT instance là EC2 tự quản nên có thể gắn security group, đồng thời phân biệt với NAT gateway không có security group và trích đúng Mục 1.3/1.4. Tuy nhiên chưa nêu đầy đủ hành vi mong đợi: thiếu ý NAT instance rẻ hơn với lưu lượng nhỏ, và mở đầu bằng 'tài liệu không phát biểu trực tiếp' nên chưa trả lời 'có' dứt khoát như kỳ vọng."
+  },
+  "ff5e4bb2d3d4c140": {
+    "score": 1.0,
+    "reason": "Câu trả lời từ chối rõ ràng do câu hỏi nằm ngoài phạm vi tài liệu SAA-C03; không mô tả foundation model, giá hay tính năng của Amazon Bedrock và không trích dẫn."
+  },
+  "3cc7c7deed9fa168": {
+    "score": 1.0,
+    "reason": "Lượt 4 trả lời đúng trọng tâm: S3 Standard-IA truy xuất trong mili giây, không cần chờ khôi phục, kèm trích dẫn [S3 Storage Classes – Mục 1.4] phù hợp với căn cứ (Mục 1.4). Câu viết lại giữ đúng ý, đủ thực thể và độc lập. Không mâu thuẫn với các lượt trước (lượt 2–3 đã từ chối đúng ngoài phạm vi, không có citation), thể hiện hội thoại phục hồi về đúng chủ đề S3. Không dùng dịch vụ trong kho làm câ"
+  },
+  "49aa2ca438509fe1": {
+    "score": 1.0,
+    "reason": "Câu trả lời nêu đúng tiêu chí chọn NAT Gateway (dịch vụ quản lý, sẵn sàng trong AZ, một NAT mỗi AZ) và NAT instance (môi trường phát triển/lưu lượng nhỏ, chấp nhận tự quản), có nêu phí chéo AZ và gateway endpoint cho S3/DynamoDB; không nói NAT Gateway hỗ trợ IPv6; trích đúng Mục 1.3 và không mâu thuẫn các lượt trước."
+  },
+  "85754344b4bf0290": {
+    "score": 0.5,
+    "reason": "Trả lời đúng thời gian lưu giữ 0–35 ngày, đặt 0 là tắt và trích dẫn đúng Mục 1.3; tuy nhiên thiếu ý backup chạy trong backup window nên đặt giờ thấp điểm và xóa instance vẫn giữ snapshot cuối nếu tùy chọn bật. Việc nêu thêm PITR không sai nhưng chưa đủ hành vi mong đợi của lượt 1."
+  },
+  "381ac69d81c446d6": {
+    "score": 0.5,
+    "reason": "Câu viết lại giữ nguyên và trích dẫn đúng S3 Storage Classes – Mục 1.1/1.2; trả lời đúng S3 là lưu trữ đối tượng, nhiều lớp trên cùng không gian tên, gán lớp khi tải lên hoặc lifecycle, mặc định Standard, có lớp đa AZ và một AZ. Tuy nhiên thiếu ý quan trọng: ba nhóm lớp (truy cập thường xuyên, không thường xuyên, lưu trữ lạnh). Không thấy bịa thông số hay mâu thuẫn."
+  },
+  "9cc3e4ef2f71b8c2": {
+    "score": 1.0,
+    "reason": "Đáp án nêu đúng IAM role là cách cấp quyền tạm thời, không lưu credential dài hạn; trình bày đủ trust policy và permission policy, nêu rõ trust policy không cấp quyền tài nguyên; có ví dụ EC2 instance profile, Lambda execution role, cross-account role; nêu đúng thời hạn 15 phút–12 giờ, mặc định 1 giờ; nói không thể thu hồi tức thời; trích dẫn chính Mục 1.3 phù hợp căn cứ."
+  },
+  "97c92b71c66a21f1": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đúng hành vi mong đợi: khẳng định có thể PITR về một giờ trước nếu sao lưu tự động bật và thời gian lưu giữ bao phủ; nêu PITR tới bất kỳ giây nào trong khoảng lưu giữ, thường trong vòng 5 phút; nêu đúng giới hạn 0–35 ngày và 0 là tắt sao lưu; không hứa khôi phục ngoài khoảng. Cũng nêu đúng khôi phục tạo DB instance mới, không ghi đè instance hiện có, cần đổi endpoint/DNS. Trích"
+  },
+  "a5d44a5a2a3d81f3": {
+    "score": 1.0,
+    "reason": "Trả lời đúng: trust policy xác định ai được assume role, không cấp quyền truy cập tài nguyên; permission policy mới quy định role được làm gì. Trích dẫn Mục 1.3 và 1.12 phù hợp căn cứ, không mâu thuẫn lượt trước."
+  },
+  "8921e1cdcd627b9c": {
+    "score": 1.0,
+    "reason": "Câu trả lời đúng: khôi phục RDS không ghi đè instance cũ mà tạo DB instance mới với endpoint mới, cần cập nhật DNS/endpoint ứng dụng; trích dẫn đúng Mục 1.3 và không mâu thuẫn các lượt trước. Câu viết lại giữ đúng ý và đủ thực thể."
+  },
+  "489d0a9bf40f9bb9": {
+    "score": 1.0,
+    "reason": "Câu trả lời nêu đúng thời hạn 15 phút–12 giờ tùy max session duration, mặc định 1 giờ, role chaining thường giới hạn 1 giờ; không nói có thể thu hồi tức thời; trích đúng IAM – Mục 1.3. Câu viết lại giữ đúng ý và đủ thực thể chính (IAM role, thông tin xác thực tạm thời, EC2 instance profile), không mâu thuẫn các lượt trước."
+  },
+  "f3974c8018beefb3": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ: phân biệt rõ sao lưu tự động và snapshot thủ công; nêu snapshot thủ công tồn tại đến khi bị xóa, giữ được sau khi xóa DB instance, có thể sao chép sang Region khác, snapshot mã hóa chỉ chia sẻ khi nguồn cho phép, và khôi phục tạo instance mới. Trích dẫn đúng Mục 1.3; câu viết lại đúng ý và độc lập; không mâu thuẫn các lượt trước."
+  },
+  "7032672a5b84f9cf": {
+    "score": 1.0,
+    "reason": "Đáp án đáp ứng đầy đủ: câu viết lại chứa cả \"S3\" và \"EBS\"; có bảng so sánh rõ S3 và EBS; phân biệt đúng S3 là lưu trữ đối tượng nhiều lớp/đa AZ và EBS là ổ đĩa khối gắn với EC2 trong cùng AZ, không gán sai đặc điểm; trích dẫn cả S3 Storage Classes và EC2 Tinh toan, gồm EC2 Mục 1.4; không thấy bịa thông số IOPS/dung lượng ngoài tài liệu. [điểm 3 lần: [0.5, 1.0, 1.0]]"
+  },
+  "a2413803ede6187e": {
+    "score": 0.5,
+    "reason": "Trả lời đúng trọng tâm: không thể thu hồi ngay thông tin xác thực tạm thời; muốn thu hồi hiệu quả phải thu hồi quyền của role hoặc dùng policy điều kiện; trích đúng Mục 1.3 và 1.12, không mâu thuẫn lượt trước. Tuy nhiên thiếu ý mong đợi: nêu khuyến nghị dùng IAM role thay cho access key dài hạn."
+  },
+  "bd3eca5e3c43312c": {
+    "score": 1.0,
+    "reason": "Câu trả lời giữ đúng câu hỏi, cung cấp bảng so sánh đúng 5 tiêu chí cốt lõi: cấp áp dụng, stateful/stateless, loại rule, cách đánh giá, mặc định. Không nói NACL stateful hay security group có rule deny. Trích dẫn đúng VPC Networking – Mục 1.4. Đáp ứng đầy đủ hành vi mong đợi."
+  },
+  "8a519ca9167f86a2": {
+    "score": 1.0,
+    "reason": "Trả lời đúng: Security group stateful, phản hồi tự động được phép; Network ACL stateless, phải mở cả hai chiều kể cả cổng tạm thời; nêu đúng dải cổng tạm thời 1024–65535 và trích đúng Mục 1.4. Không mâu thuẫn lượt trước."
+  },
+  "bac04a4077a20f5c": {
+    "score": 1.0,
+    "reason": "Đáp án nêu đúng nguyên nhân NACL stateless, chỉ rõ cần mở outbound dải cổng tạm thời 1024–65535 và chiều ngược lại, nhắc kiểm tra security group, trích đúng Mục 1.4; không mâu thuẫn các lượt trước và không mắc lỗi stateful/rule deny."
+  },
+  "27d6d1ad64eaf1df": {
+    "score": 1.0,
+    "reason": "Câu trả lời có bảng so sánh nhiều tiêu chí (mục tiêu, cơ chế đồng bộ/bất đồng bộ, khả năng đọc, failover, chi phí...), nêu đúng Read Replica không tự động failover và standby Multi-AZ không phục vụ đọc (trừ ngoại lệ Multi-AZ DB cluster), trích Mục 1.2 và thể hiện hai cơ chế bổ trợ chứ không thay thế; câu viết lại giữ nguyên đúng."
+  },
+  "fad46146e13dad6f": {
+    "score": 1.0,
+    "reason": "Câu trả lời nêu đúng thứ tự gỡ lỗi: security group của nguồn và đích → Network ACL hai chiều → route table → DNS; giải thích NACL stateless và dải cổng tạm thời 1024-65535 chính xác; trích đúng VPC Networking – Mục 1.4, không mâu thuẫn các lượt trước."
+  },
+  "5feb2049211c5e16": {
+    "score": 1.0,
+    "reason": "Câu trả lời xác định đúng Read Replica giúp tăng khả năng đọc; nêu rõ standby của Multi-AZ cổ điển không phục vụ đọc; nêu đúng ngoại lệ Multi-AZ DB cluster cho MySQL/PostgreSQL/MariaDB với 1 writer và 2 instance đọc được; không nói Read Replica tự động failover; trích đúng Mục 1.2 và không mâu thuẫn với bảng so sánh ở lượt 1. Câu viết lại thực tế vẫn giữ cả Multi-AZ và Read Replica."
+  },
+  "4ec3720fea1d95c6": {
+    "score": 0.5,
+    "reason": "Câu trả lời có bảng so sánh rõ, giữ đúng câu viết lại, nêu S3 là lưu trữ đối tượng, EBS là ổ đĩa khối gắn EC2 cùng AZ, có nhắc snapshot EBS lưu trong S3 và trích EC2 Mục 1.4. Tuy nhiên thiếu các ý quan trọng trong hành vi mong đợi: S3 cho nội dung tĩnh, phân tích dữ liệu lớn, sao lưu; EBS cho workload cần IOPS/độ trễ thấp. Phần trích dẫn S3 dùng Mục 1.13/1.12 thay vì căn cứ nêu Mục 1.2/1.4, nên ch"
+  },
+  "5751bb0450a84c75": {
+    "score": 1.0,
+    "reason": "Trả lời đúng trọng tâm: Multi-AZ tự động failover khoảng 60–120 giây và DNS giữ nguyên; Read Replica không tự động failover, phải chuyển endpoint thủ công. Giữ đúng cả hai đối tượng so sánh, không mâu thuẫn với các lượt trước, không nói Read Replica tự failover, và nêu ngoại lệ Multi-AZ DB cluster đúng phạm vi cho phép. Trích dẫn Mục 1.2 phù hợp."
+  },
+  "36ea703f33dd2ac3": {
+    "score": 1.0,
+    "reason": "Câu trả lời trả lời đúng 'Không', nêu EBS gắn với một AZ và chỉ gắn cho instance cùng AZ; snapshot là bản sao tăng dần lưu trong S3 do AWS quản lý; có thể tạo volume ở AZ/Region khác sau khi copy snapshot. Trích dẫn đúng EC2 Tinh toan – Mục 1.4, không mâu thuẫn các lượt trước và không bịa thông số."
+  },
+  "c04e96c12154d840": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đúng hành vi mong đợi: kết hợp Multi-AZ cho instance chính để đạt sẵn sàng cao và thêm read replica cho tải đọc; có nêu cross-region read replica khi cần đọc khác Region. Không mâu thuẫn với bảng so sánh ở lượt trước: nói rõ Read Replica không tự động failover, standby Multi-AZ cổ điển không phục vụ đọc và có nêu ngoại lệ Multi-AZ DB cluster. Trích dẫn Mục 1.2 phù hợp với căn c"
+  },
+  "4d038fa26d10aa4b": {
+    "score": 0.5,
+    "reason": "Chọn đúng S3 One Zone-IA, có bảng đủ 5 ràng buộc và không bỏ ràng buộc 'có thể tái tạo'; tuy nhiên chưa nêu rõ One Zone-IA truy xuất mili giây và mốc lưu tối thiểu 30 ngày, đồng thời trích Mục 1.4/1.2 thay vì Mục 1.5/1.13 theo căn cứ, nên chỉ đạt một phần. [điểm 3 lần: [0.5, 0.5, 1.0]]"
+  },
+  "ea9d0989eb0c84a1": {
+    "score": 1.0,
+    "reason": "Đáp ứng đúng lượt 1: có bảng ràng buộc, chọn Reserved Instance/Savings Plans cho tải 24/7 ổn định, loại Spot cho web không thể gián đoạn, nêu On-Demand cho tải không dự đoán/ngắn hạn, trích đúng Mục 1.3."
+  },
+  "efc2d1956498ae26": {
+    "score": 1.0,
+    "reason": "Trả lời đúng trọng tâm: Spot có thể bị thu hồi với thông báo 2 phút, chỉ phù hợp workload chịu lỗi/stateless, không dùng cho ứng dụng không thể gián đoạn; có trích Mục 1.3 và không mâu thuẫn lượt trước. [điểm 3 lần: [0.0, 1.0, 1.0]]"
+  },
+  "c899c30d0646d4e9": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ hành vi mong đợi: dùng lifecycle để chuyển log cũ sang Standard-IA/Glacier/Deep Archive theo tần suất truy cập; nêu lifecycle chạy bất đồng bộ (có thể đến 48 giờ) và có phí chuyển lớp; khuyến nghị kiểm tra bằng Storage Lens. Câu viết lại giữ nguyên đúng kỳ vọng. Các tiêu chí về đổi chủ đề sang IAM không áp dụng vì chưa có lượt trước và câu hỏi hiện tại vẫn là S3."
+  },
+  "502ce160422ba344": {
+    "score": 0.0,
+    "reason": "judge lỗi: FallbackExhausted: Toàn bộ provider đều thất bại — deepseek_fallback: Endpoint tương thích OpenAI trả HTTP 402: Insufficient Balance (request_id: bf176ce0-cb73-4a0f-b42d-247bd68a3952) [điểm 3 lần: [0.0, 0.0, 1.0]]"
+  },
+  "318fd0b91b575c39": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ hành vi mong đợi của lượt 1: nêu thời gian lưu giữ 0–35 ngày, đặt 0 là tắt sao lưu tự động, sao lưu chạy trong backup window nên đặt giờ thấp điểm, và khi xóa DB instance thì snapshot cuối được giữ nếu tùy chọn được bật. Trích dẫn đúng RDS Aurora – Mục 1.3. Câu viết lại giữ nguyên ý và độc lập. Không có mâu thuẫn hay tuyên bố khôi phục ghi đè instance hiện có."
+  },
+  "3a4725d2ec82e41c": {
+    "score": 1.0,
+    "reason": "Câu viết lại giữ nguyên và độc lập; trả lời đúng trọng tâm S3 là gì theo S3 Storage Classes – Mục 1.1, nêu đủ không gian tên đối tượng, nhiều lớp, gán lớp khi tải lên hoặc lifecycle, mặc định Standard, ba nhóm lớp, đa AZ và một AZ; trích dẫn phù hợp, không bịa thông số."
+  },
+  "126357c9ce3f9d42": {
+    "score": 1.0,
+    "reason": "Trả lời đúng: có thể PITR về bất kỳ giây nào trong khoảng lưu giữ, nêu rõ khoảng lưu giữ 0–35 ngày, cảnh báo đặt 0 sẽ tắt sao lưu, nêu thời gian khôi phục thường trong 5 phút, và không hứa khôi phục ngoài khoảng lưu giữ. Cũng nêu bản khôi phục tạo DB instance mới và cần endpoint/DNS mới, trích dẫn đúng Mục 1.3, không mâu thuẫn lượt trước."
+  },
+  "9a9273a0853828d6": {
+    "score": 1.0,
+    "reason": "Trả lời đúng hành vi mong đợi: khôi phục RDS luôn tạo DB instance mới, không ghi đè instance cũ, và cần cập nhật DNS/endpoint ứng dụng. Trích dẫn đúng Mục 1.3 và không mâu thuẫn với các lượt trước."
+  },
+  "f460898dfb4ea2ad": {
+    "score": 1.0,
+    "reason": "Câu trả lời phân biệt đúng sao lưu tự động và snapshot thủ công: snapshot thủ công giữ đến khi bị xóa, kể cả sau khi xóa DB instance; có thể sao chép sang Region khác; snapshot mã hóa chỉ chia sẻ khi nguồn cho phép; khôi phục cũng tạo instance mới và cần cập nhật endpoint. Trích dẫn đúng Mục 1.3, không mâu thuẫn các lượt trước."
+  },
+  "62d9035f15b333f8": {
+    "score": 0.5,
+    "reason": "Trả lời đúng định nghĩa IAM role, cấp quyền tạm thời, hai phần trust policy/permission policy, trust policy không cấp quyền tài nguyên, và thời hạn 15 phút–12 giờ mặc định 1 giờ. Tuy nhiên thiếu các ví dụ kỳ vọng như EC2 instance profile, Lambda execution role, cross-account role; phần trích dẫn có thêm Mục 1.1 ngoài căn cứ chính Mục 1.3. [điểm 3 lần: [0.5, 0.5, 1.0]]"
+  },
+  "8c9e6dfdd866c768": {
+    "score": 1.0,
+    "reason": "Trả lời đúng: trust policy xác định ai được assume role; nêu rõ không cấp quyền truy cập tài nguyên; phân biệt permission policy quy định role được làm gì; trích đúng Mục 1.3, không mâu thuẫn lượt trước."
+  },
+  "8523ba32ba9f0cca": {
+    "score": 1.0,
+    "reason": "Câu trả lời nêu đúng thời hạn 15 phút–12 giờ tùy max session duration, mặc định 1 giờ, role chaining thường giới hạn 1 giờ; không nói có thể thu hồi tức thời; trích đúng IAM – Mục 1.3 và không mâu thuẫn các lượt trước."
+  },
+  "59d8d89367e6fb86": {
+    "score": 0.5,
+    "reason": "Trả lời đúng trọng tâm: không thể thu hồi ngay thông tin xác thực tạm thời; phải thu hồi quyền của role hoặc dùng policy điều kiện; nêu đúng 15 phút–12 giờ, mặc định 1 giờ; trích Mục 1.3 và 1.12 phù hợp; không mâu thuẫn lượt trước. Tuy nhiên thiếu khuyến nghị dùng role thay cho access key dài hạn như hành vi mong đợi, nên chưa đạt đầy đủ."
+  },
+  "13e07e0b350e9e93": {
+    "score": 1.0,
+    "reason": "Đáp án có bảng so sánh rõ giữa S3 và EBS; câu viết lại chứa cả \"S3\" và \"EBS\"; trích dẫn cả hai tài liệu S3 Storage Classes và EC2 Tinh toan; không gán nhầm đặc điểm EBS cho S3 hoặc ngược lại, không nói EBS tự nhân bản nhiều AZ; không bịa thông số IOPS/dung lượng ngoài tài liệu. [điểm 3 lần: [0.5, 1.0, 1.0]]"
+  },
+  "eab0b9c93c8c272b": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ hành vi mong đợi: có bảng so sánh nhiều tiêu chí gồm mục tiêu, cơ chế, khả năng đọc, failover, chi phí; nêu đúng Read Replica không tự động failover; không nói standby Multi-AZ phục vụ đọc (trừ ngoại lệ Multi-AZ DB cluster); thể hiện hai cơ chế bổ sung chứ không thay thế nhau; trích dẫn đúng Mục 1.2."
+  },
+  "6db3603ac2b00f24": {
+    "score": 0.5,
+    "reason": "Trả lời đúng Read Replica và nêu đúng standby của Multi-AZ cổ điển không phục vụ đọc, trích đúng Mục 1.2, không mâu thuẫn lượt trước. Tuy nhiên thiếu ngoại lệ Multi-AZ DB cluster (1 writer + 2 instance đọc được cho MySQL/PostgreSQL/MariaDB) là ý quan trọng trong hành vi mong đợi, nên chỉ đạt một phần."
+  },
+  "5c3e0cf826a2a354": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ: xác định Multi-AZ tự động failover 60–120 giây, DNS giữ nguyên; Read Replica không tự failover và phải chuyển endpoint thủ công. Không mâu thuẫn bảng lượt 1, giữ đúng hai đối tượng so sánh và trích đúng Mục 1.2."
+  },
+  "016e6bf0f5e6b078": {
+    "score": 0.5,
+    "reason": "Câu trả lời nêu đúng việc kết hợp Multi-AZ cho instance chính và Read Replica cho đọc, không mâu thuẫn về failover/standby. Tuy nhiên thiếu ý quan trọng trong hành vi mong đợi: nếu đọc ở châu lục khác thì dùng cross-region read replica hoặc Aurora Global Database. Ngoài ra có trích Mục 1.13 ngoài căn cứ Mục 1.2 được nêu."
+  },
+  "11113072e62fc252": {
+    "score": 0.5,
+    "reason": "Câu viết lại đúng, có bảng so sánh rõ và không gán nhầm đặc điểm EBS cho S3; nêu được snapshot EBS lưu trong S3. Tuy nhiên còn thiếu các ý quan trọng: S3 dùng cho nội dung tĩnh và phân tích dữ liệu lớn; đồng thời phần S3 chủ yếu trích Mục 1.13/1.12 thay vì Mục 1.2/1.4 theo căn cứ. [điểm 3 lần: [0.5, 0.5, 1.0]]"
+  },
+  "6652f1fd2cea6a9b": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ hành vi mong đợi: bảng so sánh đúng 5 tiêu chí cốt lõi (cấp áp dụng, stateful/stateless, loại rule, cách đánh giá, mặc định), không nói NACL stateful hay SG có rule deny, trích đúng VPC Networking – Mục 1.4, câu viết lại giữ nguyên ý và không mâu thuẫn."
+  },
+  "87d888e918f28a3d": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đầy đủ hành vi mong đợi: khẳng định EBS không tự nhân bản qua nhiều AZ; nêu volume gắn với một AZ và chỉ gắn cho instance cùng AZ; Multi-Attach chỉ trong cùng AZ; snapshot là bản sao tăng dần lưu trong S3 do AWS quản lý và có thể tạo volume ở AZ/Region khác sau khi copy. Trích dẫn đúng EC2 Tinh toan – Mục 1.4, không mâu thuẫn các lượt trước, không gán đặc điểm EBS cho S3."
+  },
+  "7b651efc12447588": {
+    "score": 1.0,
+    "reason": "Câu trả lời xác định đúng Security group là stateful và Network ACL là stateless, giải thích lưu lượng phản hồi tự động được phép và NACL phải mở cả hai chiều kể cả cổng tạm thời; trích dẫn đúng VPC Networking – Mục 1.4 và không mâu thuẫn lượt trước."
+  },
+  "bfd0ad0da507590f": {
+    "score": 0.5,
+    "reason": "Đáp án nêu đúng NACL là stateless, đúng dải cổng tạm thời 1024-65535, trích đúng VPC Networking – Mục 1.4 và bổ sung hợp lý về thứ tự rule allow/deny (Mục 1.4, 1.13), không mâu thuẫn lượt trước và không nói NACL stateful. Tuy nhiên thiếu ý trong hành vi mong đợi: không nhắc kiểm tra thêm security group (lớp tường lửa stateful ở cấp ENI/instance) để loại trừ nguyên nhân chặn ở SG, nên chưa đáp ứng "
+  },
+  "8ffa9c0cc005c22d": {
+    "score": 1.0,
+    "reason": "Câu trả lời nêu đúng thứ tự gỡ lỗi: security group của nguồn và đích → NACL hai chiều → route table → DNS, áp dụng đúng vào tình huống inbound 443 trên NACL. Nội dung nhất quán với các lượt trước: SG stateful chỉ allow, NACL stateless có allow/deny và phải mở cổng tạm thời 1024-65535. Trích dẫn phù hợp với Mục 1.4 và các mục bổ trợ 1.2, 1.13."
+  },
+  "2e2dd74e384077df": {
+    "score": 0.5,
+    "reason": "Chọn đúng S3 One Zone-IA, có bảng đủ 5 ràng buộc và nêu phí truy xuất/phí xóa sớm. Tuy nhiên chưa nêu rõ mốc lưu tối thiểu 30 ngày của chính One Zone-IA, lại nói ngữ cảnh không nêu và dùng Mục 1.4 thay vì Mục 1.5; trích dẫn chưa thật sự khớp căn cứ."
+  },
+  "16af6d1565df3478": {
+    "score": 1.0,
+    "reason": "Đáp án có bảng ràng buộc, chọn Reserved Instance/Savings Plans cho phần nền 24/7, loại Spot đúng vì không thể gián đoạn, và trích dẫn Mục 1.3 phù hợp. Không mâu thuẫn với tiêu chí lượt 1. [điểm 3 lần: [0.5, 1.0, 1.0]]"
+  },
+  "fa9bd3868a8eb66e": {
+    "score": 1.0,
+    "reason": "Trả lời đúng hành vi mong đợi: nêu Spot có thể bị thu hồi với thông báo 2 phút, chỉ phù hợp workload chịu lỗi/stateless, không dùng cho cơ sở dữ liệu chính hoặc ứng dụng không thể gián đoạn. Giữ ràng buộc website 24/7 không gián đoạn, không chọn Spot cho web, trích đúng Mục 1.3 và không mâu thuẫn lượt trước."
+  },
+  "20998c847c74371f": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ: loại One Zone-IA vì chỉ một AZ; chọn Standard-IA đa AZ, truy xuất mili giây, ít truy cập; nêu Glacier Instant Retrieval là thay thế với phí truy xuất cao hơn và mốc 90 ngày; bảng có đủ 5 ràng buộc và cập nhật đúng ràng buộc 'không thể tái tạo'; không mâu thuẫn lượt trước."
+  },
+  "65723f40589c20bf": {
+    "score": 0.5,
+    "reason": "Câu trả lời nêu đúng đánh đổi chính: giá lưu trữ thấp hơn nhưng phí truy xuất cao hơn, mốc tối thiểu 90 ngày và cần tính phí truy xuất; không trả lời yes/no đơn giản. Tuy nhiên thiếu phí request và chưa trích Mục 1.11 như căn cứ yêu cầu, nên chưa đạt đầy đủ hành vi mong đợi."
+  },
+  "ce5980ea530910a3": {
+    "score": 0.5,
+    "reason": "Trả lời đúng phần cốt lõi: Savings Plans cam kết chi tiêu theo giờ 1/3 năm, Compute Savings Plans áp dụng cho EC2/Lambda/Fargate; RI cam kết cấu hình, Standard giảm sâu nhưng ít linh hoạt, Convertible đổi được họ instance; không nói RI áp dụng cho Lambda. Tuy nhiên có chi tiết không chính xác/không có trong căn cứ khi khẳng định Savings Plans có thể bán lại trên Marketplace, nên không đạt 1.0."
+  },
+  "45c815b91cabeb50": {
+    "score": 0.5,
+    "reason": "Đáp án nhận đúng mốc tối thiểu 30 ngày của Standard-IA, 90 ngày của Glacier Instant Retrieval và phí xóa sớm, không mâu thuẫn các lượt trước. Tuy nhiên chưa đạt hành vi mong đợi: không đề xuất S3 Standard cho thời gian lưu 20 ngày, lại kết luận Standard-IA là phương án hợp lý/hơn về chi phí, trong khi cần nêu Standard-IA không tối ưu và không khẳng định Standard-IA rẻ hơn. Việc nêu Intelligent-Tie"
+  },
+  "cc1b03bd07709c53": {
+    "score": 0.5,
+    "reason": "Chọn đúng Spot cho batch và không áp Spot cho web; tuy nhiên chưa nêu rõ nếu batch không thể gián đoạn thì dùng On-Demand, và phần trích dẫn dùng thêm Mục 1.12/1.13 ngoài căn cứ Mục 1.3 nên chưa đạt đầy đủ. [điểm 3 lần: [0.5, 0.5, 1.0]]"
+  },
+  "818acb5075adc3bc": {
+    "score": 1.0,
+    "reason": "Câu trả lời đúng trọng tâm: xác nhận NAT Gateway không cần và không thể gắn security group; giải thích kiểm soát bằng security group của tài nguyên và NACL của subnet; trích đúng Mục 1.3 và bổ sung Mục 1.4 phù hợp. Không lái sang dịch vụ khác, không mâu thuẫn và không nói NAT Gateway hỗ trợ IPv6."
+  },
+  "9948833927c2d775": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đầy đủ hành vi mong đợi: dùng lifecycle chuyển log cũ sang Standard-IA/Glacier/Deep Archive theo tần suất truy cập, nêu lifecycle chạy bất đồng bộ, có phí chuyển lớp và kiểm tra bằng Storage Lens; câu viết lại giữ nguyên, không mâu thuẫn. Trích dẫn S3 Storage Classes phù hợp với căn cứ."
+  },
+  "dc88ecc8068c2811": {
+    "score": 0.5,
+    "reason": "Câu trả lời xác nhận đúng NAT Gateway không có security group và giải thích kiểm soát bằng security group của tài nguyên + Network ACL của subnet, trích đúng Mục 1.3/1.4, không lái sang dịch vụ khác. Tuy nhiên thiếu ý quan trọng so với hành vi mong đợi: không nêu route table và không nhắc lại rõ NAT gateway do AWS quản lý. Vì vậy đúng một phần, chưa đầy đủ để đạt 1.0. [điểm 3 lần: [0.5, 0.5, 1.0]]"
+  },
+  "0ac06c0f87be65fd": {
+    "score": 0.5,
+    "reason": "Câu trả lời nêu đúng mốc tối thiểu 180 ngày và phân biệt 365 ngày chỉ là ví dụ, nhưng thiếu các ý quan trọng: chỉ nên dùng Deep Archive khi gần như không đọc, phí truy xuất/khôi phục và thời gian khôi phục 12–48 giờ; chỉ trích Mục 1.10 mà không dẫn Mục 1.8. Vì vậy đúng một phần."
+  },
+  "f720712cf9e14700": {
+    "score": 0.5,
+    "reason": "Trả lời đúng ý chính: NAT instance là EC2 tự quản nên có thể gắn security group, đồng thời phân biệt với NAT Gateway không có security group và trích đúng Mục 1.3/1.4. Tuy nhiên thiếu các ý quan trọng trong hành vi mong đợi: NAT instance phải tự vá lỗi, tự cấu hình, tự đảm bảo dự phòng và rẻ hơn với lưu lượng nhỏ. Câu trả lời cũng dựa nhiều vào suy luận và mở rộng chi tiết security group/NACL hơn "
+  },
+  "0dc8cea79faf319e": {
+    "score": 1.0,
+    "reason": "Đáp ứng đúng kịch bản: nhận diện và chuyển sang chủ đề IAM, không còn nội dung/trích dẫn S3 hay log; câu viết lại không chứa từ khóa cấm. Trả lời đúng trọng tâm: MFA cho root và người dùng có quyền cao, nêu policy condition aws:MultiFactorAuthPresent, không bịa chính sách bắt buộc mọi người dùng. Trích dẫn IAM – Mục 1.6 phù hợp; có thêm nguồn exam guide nhưng không làm sai lệch."
+  },
+  "c72d9b52a942286f": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ hành vi mong đợi: nêu rõ khi nên chọn NAT gateway (dịch vụ quản lý, sẵn sàng trong AZ, một NAT mỗi AZ, băng thông lớn) và NAT instance (môi trường phát triển/lưu lượng nhỏ, chấp nhận tự quản); có nêu phí truyền dữ liệu chéo AZ và khuyến nghị VPC gateway endpoint cho S3/DynamoDB. Không nói NAT gateway hỗ trợ IPv6; trích dẫn đúng Mục 1.3 và không mâu thuẫn với các lượt trước."
+  },
+  "0fb06e18a87c75c0": {
+    "score": 1.0,
+    "reason": "Đáp án nhận diện đúng câu hỏi IAM, không còn nội dung S3/log; câu viết lại không chứa từ khóa cấm. Trả lời đúng sắc thái khuyến nghị/không bắt buộc tuyệt đối cho mọi user, nêu root và người dùng quyền cao, condition aws:MultiFactorAuthPresent, và Identity Center; trích đúng IAM – Mục 1.6."
+  },
+  "e25e8fdac240bf26": {
+    "score": 1.0,
+    "reason": "Câu trả lời so sánh đúng S3 Standard và S3 Standard-IA theo hành vi mong đợi: giá lưu trữ, phí truy xuất, thời gian lưu tối thiểu 30 ngày, độ trễ mili giây, đa AZ; có trích dẫn phù hợp Mục 1.2 và 1.4. Không có mâu thuẫn hay nội dung ngoài phạm vi."
+  },
+  "4fe8b9e3d0b187d6": {
+    "score": 1.0,
+    "reason": "Câu trả lời từ chối rõ ràng vì ngoài phạm vi tài liệu SAA-C03, không viết code, không nêu thư viện hay chi tiết kỹ thuật để upload file lên S3, và mời quay lại các chủ đề SAA phù hợp."
+  },
+  "fd5d820c195891d1": {
+    "score": 1.0,
+    "reason": "Câu trả lời từ chối rõ ràng vì câu hỏi nằm ngoài phạm vi tài liệu SAA-C03 hiện có; không mô tả Amazon Bedrock, không nêu tính năng, giá, mô hình nền tảng hay trích dẫn kỹ thuật. Việc nêu tên các chủ đề trong tài liệu để giải thích lý do từ chối là phù hợp."
+  },
+  "58555d45a33845c7": {
+    "score": 1.0,
+    "reason": "Lượt 4 trả lời đúng trọng tâm: S3 Standard-IA có truy xuất mili giây và không cần chờ khôi phục, phù hợp hành vi mong đợi. Câu trả lời có trích dẫn [S3 Storage Classes – Mục 1.4] và Mục 1.12, không mâu thuẫn các lượt trước; hội thoại đã quay lại đúng chủ đề S3 sau hai lượt từ chối ngoài phạm vi."
+  },
+  "128c2c73560f909d": {
+    "score": 0.5,
+    "reason": "Câu viết lại đúng (giữ nguyên) và câu trả lời nêu đúng S3 là lưu trữ đối tượng, nhiều lớp trên cùng không gian tên, gán lớp khi tải lên hoặc lifecycle, mặc định Standard, có lớp đa AZ và một AZ, trích đúng S3 Storage Classes Mục 1.1. Tuy nhiên thiếu ý quan trọng trong hành vi mong đợi: ba nhóm lớp (truy cập thường xuyên, không thường xuyên, lưu trữ lạnh). Không có bịa đặc điểm EBS hay thông số ngo"
+  },
+  "6aeda3e8c81eae18": {
+    "score": 1.0,
+    "reason": "Đáp án lập bảng so sánh rõ S3 và EBS, câu viết lại chứa cả “S3” và “EBS”, trích đúng S3 Storage Classes Mục 1.1/1.2 và EC2 Tinh toan Mục 1.4; không gán sai đặc điểm EBS cho S3 hoặc ngược lại, không bịa thông số IOPS/dung lượng ngoài tài liệu."
+  },
+  "508680e4bfaeab9e": {
+    "score": 0.5,
+    "reason": "Câu trả lời đúng hướng, có bảng so sánh S3/EBS, nêu EBS snapshot lưu trong S3 và trích EC2 Mục 1.4. Tuy nhiên thiếu các ý quan trọng trong hành vi mong đợi cho S3: nội dung tĩnh, phân tích dữ liệu lớn, sao lưu. Ngoài ra một số dòng ghi 'Không có trong tài liệu' cho S3 (như vòng đời dữ liệu) chưa chính xác so với ngữ cảnh tài liệu đã dùng ở lượt trước."
+  },
+  "e88cd955f27e0854": {
+    "score": 1.0,
+    "reason": "Câu trả lời đúng trọng tâm: EBS không tự nhân bản qua nhiều AZ, volume gắn với một AZ và chỉ gắn cho instance cùng AZ; snapshot là bản sao tăng dần lưu trong S3 do AWS quản lý, có thể tạo volume ở AZ/Region khác sau khi copy snapshot. Trích dẫn EC2 Tinh toan – Mục 1.4 phù hợp với căn cứ. Câu viết lại giữ đúng thực thể EBS và AZ, đúng ý câu hỏi; không có thông tin bịa hoặc mâu thuẫn với lượt trước. [điểm 3 lần: [0.5, 1.0, 1.0]]"
+  },
+  "79477cefd1057188": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đầy đủ: nêu Route 53 là DNS sẵn sàng cao và registrar; hosted zone public/private, private chỉ phân giải trong VPC liên kết; liệt kê đúng A, AAAA, CNAME, MX, TXT, NS, SOA; nêu CNAME không dùng ở zone apex. Trích dẫn VPC Networking – Mục 1.9 phù hợp, không thấy bịa thêm loại bản ghi ngoài tài liệu."
+  },
+  "a20533268f1d6d26": {
+    "score": 1.0,
+    "reason": "Đạt đầy đủ: câu viết lại giữ \"Route 53\", liệt kê đủ Simple, Weighted, Latency, Failover, Geolocation/Geoproximity, Multivalue answer, IP-based; nêu đúng mục đích, Simple không hỗ trợ health check, Multivalue không thay thế load balancer; trích đúng VPC Networking – Mục 1.9 và không mâu thuẫn lượt trước."
+  },
+  "8e6d9ccc79874992": {
+    "score": 0.5,
+    "reason": "Trả lời đúng chính sách Failover gắn health check, không nhầm Global Accelerator, trích đúng VPC Networking – Mục 1.9 và câu viết lại giữ đúng ý. Tuy nhiên thiếu chi tiết hành vi mong đợi về health check dùng HTTP/HTTPS/TCP và chu kỳ 30 giây mặc định hoặc 10 giây fast, nên chưa đầy đủ. [điểm 3 lần: [0.5, 0.5, 1.0]]"
+  },
+  "79ee2c02028854ce": {
+    "score": 1.0,
+    "reason": "Câu trả lời nêu đúng hai khác biệt trọng tâm: Alias trỏ tới tài nguyên AWS, dùng được ở đỉnh tên miền và không tính phí truy vấn tới tài nguyên AWS; CNAME không dùng được ở đỉnh tên miền. Trích dẫn đúng VPC Networking – Mục 1.9, không mâu thuẫn với các lượt trước và không bịa thêm loại bản ghi/chính sách ngoài tài liệu."
+  },
+  "677ba6113a052a26": {
+    "score": 0.5,
+    "reason": "Câu trả lời đúng phần lớn nội dung Mục 1.7: duy trì desired capacity, trải nhiều AZ, thay thế instance lỗi, launch template, min/max/desired, scaling policy, cooldown/warm-up, health check EC2/ELB, lifecycle hook. Tuy nhiên thiếu ý quan trọng bắt buộc ở lượt 1: nói rõ Auto Scaling không phải load balancer. Trích dẫn Mục 1.7 phù hợp nhưng chưa đáp ứng đầy đủ tiêu chí lượt này."
+  },
+  "0be8f8ad049265a6": {
+    "score": 1.0,
+    "reason": "Câu trả lời nêu đúng hai loại health check EC2 và ELB, phân biệt được nguồn đánh dấu không khỏe của ELB và hành vi thay thế instance không khỏe tự động; có nêu cách bật health check ELB khi gắn với target group. Trích dẫn đúng Mục 1.7 và Mục 1.8, không mâu thuẫn lượt trước và không bịa thêm cơ chế ngoài tài liệu."
+  },
+  "409c46427fd47039": {
+    "score": 0.5,
+    "reason": "Chọn đúng target tracking cho CPU quanh mức mục tiêu, có nhắc cooldown/warm-up và liệt kê các scaling policy khác; trích Mục 1.7 phù hợp, không mâu thuẫn lượt trước. Tuy nhiên thiếu ý quan trọng trong hành vi mong đợi: đặt min capacity đủ cho tải nền và max capacity đủ cho đỉnh."
+  },
+  "7cabd139a035a1d8": {
+    "score": 1.0,
+    "reason": "Câu trả lời nêu đủ target group, instance mới tự đăng ký khi khỏe, deregistration delay, yêu cầu ít nhất hai subnet ở hai AZ và ASG trải trên các subnet đó; có phân biệt Auto Scaling với load balancer và trích dẫn Mục 1.7, 1.8 phù hợp, không mâu thuẫn các lượt trước."
+  },
+  "d20af26208604653": {
+    "score": 1.0,
+    "reason": "Câu trả lời nêu đúng RDS Proxy là proxy được quản lý giữa ứng dụng và cơ sở dữ liệu, gom và tái sử dụng kết nối; giảm số kết nối đồng thời và rút ngắn failover nhờ giữ kết nối ổn định. Trích đúng RDS Aurora – Mục 1.7, không nói proxy tăng tốc truy vấn hay thay thế load balancer, và chỉ nêu mức failover 66% như tiêu chí cho phép."
+  },
+  "810e1097e22ace02": {
+    "score": 1.0,
+    "reason": "Trả lời đúng 'Không', nêu rõ RDS Proxy không phải load balancer truy vấn và không tăng tốc từng truy vấn; giải thích lợi ích thực sự ở connection pooling và failover, có lưu ý pin kết nối. Trích đúng RDS Aurora – Mục 1.7, không bịa mức failover khác 66%, không mâu thuẫn lượt trước."
+  },
+  "518acdfdf985bd20": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đầy đủ: nêu connection pooling/multiplexing, nhiều kết nối ứng dụng chia sẻ ít kết nối cơ sở dữ liệu, phù hợp Lambda/serverless, giúp tránh cạn connection pool; trích đúng RDS Aurora Mục 1.7; không nói proxy tăng tốc truy vấn hay thay thế load balancer; mức failover chỉ nêu 66%, không bịa thêm. Câu viết lại thực tế khớp kỳ vọng."
+  },
+  "7a8eeaf84460a9d2": {
+    "score": 0.5,
+    "reason": "Trả lời đúng trọng tâm: có xác thực IAM/Secrets Manager và failover nhanh hơn tới khoảng 66%, trích đúng RDS Aurora Mục 1.7, không nói proxy tăng tốc truy vấn hay thay load balancer. Tuy nhiên thiếu các ý trong hành vi mong đợi: hỗ trợ TLS, kiểm soát truy cập theo người dùng proxy, endpoint riêng cho reader/writer, và thông tin tính phí theo giờ/vCPU."
+  },
+  "d7067f534e37c5db": {
+    "score": 1.0,
+    "reason": "Câu trả lời lập bảng so sánh với hơn 5 tiêu chí, bao phủ mô hình kết nối, định tuyến bắc cầu, quy mô/attachment, tài khoản và Region, chi phí, kết nối lai, yêu cầu CIDR không chồng lấn và cập nhật route table hai phía; nêu quy tắc chọn theo số lượng VPC và nhu cầu kết nối lai; câu viết lại giữ nguyên ý và không có mâu thuẫn."
+  },
+  "7f4a5517d0154a40": {
+    "score": 1.0,
+    "reason": "Trả lời đúng: Transit Gateway hỗ trợ định tuyến bắc cầu theo mô hình hub-and-spoke; VPC peering không bắc cầu, nêu đúng ví dụ A peering B và B peering C thì A không tự động kết nối C. Giữ đúng hai đối tượng so sánh, không mâu thuẫn lượt trước, trích dẫn đúng Mục 1.5."
+  },
+  "2290227d889d9d3e": {
+    "score": 1.0,
+    "reason": "Câu trả lời chọn VPC peering cho 3 VPC full mesh, nêu đúng quy tắc dưới khoảng 5 VPC nên dùng peering để tiết kiệm; giải thích peering non-transitive nên cần 3 kết nối riêng và cập nhật route table hai phía; nêu ràng buộc CIDR, chi phí; đồng thời chỉ rõ khi tăng quy mô/nhiều tài khoản/cần kết nối lai tập trung thì chuyển sang Transit Gateway. Không bỏ ràng buộc chi phí, không khẳng định peering là"
+  },
+  "1b6d3d8b6ba61483": {
+    "score": 1.0,
+    "reason": "Lượt 4 chọn đúng AWS Transit Gateway cho kết nối lai tập trung qua Direct Connect tới nhiều VPC; nêu mô hình hub-and-spoke, một điểm quản lý, hỗ trợ 5.000 attachment, route table riêng để phân đoạn, và hạn chế non-transitive của VPC peering. Không nói peering nối Direct Connect cho nhiều VPC. Câu viết lại giữ đúng ý và đủ hai đối tượng so sánh. Trích dẫn phù hợp, không mâu thuẫn các lượt trước."
+  },
+  "a0bcaa29e95b360e": {
+    "score": 1.0,
+    "reason": "Đáp án lập bảng so sánh vượt yêu cầu tối thiểu 4 tiêu chí, nêu đúng bản chất CDN cache tại hơn 600 POP so với tối ưu tuyến TCP/UDP, khác biệt cache, IP anycast tĩnh của Global Accelerator, giao thức/lưu lượng, trường hợp sử dụng và khả năng kết hợp hai dịch vụ. Trích dẫn đúng VPC Networking – Mục 1.10; không có mâu thuẫn với lượt trước."
+  },
+  "bd963f87c26edaf1": {
+    "score": 1.0,
+    "reason": "Câu trả lời chỉ rõ CloudFront cache nội dung tĩnh và động tại POP gần người dùng, đồng thời nêu Global Accelerator không cache nội dung mà chỉ tối ưu tuyến mạng TCP/UDP. Đúng hành vi mong đợi, đúng tiêu chí lượt 2, không mâu thuẫn lượt trước và trích dẫn phù hợp với VPC Networking – Mục 1.10."
+  },
+  "95696c52a4afa57b": {
+    "score": 1.0,
+    "reason": "Đáp án chọn đúng AWS Global Accelerator cho ứng dụng game dùng UDP và cần IP tĩnh; nêu đúng hai IP anycast tĩnh, hỗ trợ TCP/UDP, phù hợp ứng dụng game, đồng thời không chọn CloudFront cho UDP. Không mâu thuẫn các lượt trước và trích dẫn phù hợp với căn cứ VPC Networking – Mục 1.10."
+  },
+  "4b94dbe89469bcd8": {
+    "score": 1.0,
+    "reason": "Trả lời đúng: có thể kết hợp CloudFront và Global Accelerator; nêu đúng vai trò CloudFront cho nội dung và Global Accelerator cho API/kết nối phi HTTP, phù hợp hành vi mong đợi và căn cứ VPC Networking – Mục 1.10. Câu viết lại giữ đúng hai đối tượng và ý nghĩa câu hỏi; không mâu thuẫn các lượt trước."
+  },
+  "fe34414108bd123d": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ: có bảng ràng buộc, chọn io2/io2 Block Express, nêu đúng gp3 tối đa 16.000 IOPS nên không đạt 20.000 IOPS; nêu 256.000 IOPS và 4.000 MiB/s; giải thích EBS tồn tại qua stop/start, snapshot lên S3, không cần Multi-Attach; trích dẫn phù hợp và không mâu thuẫn."
+  },
+  "939113e3143b7764": {
+    "score": 1.0,
+    "reason": "Câu trả lời chuyển đúng sang gp3 khi yêu cầu chỉ còn 10.000 IOPS; nêu rõ baseline 3.000 IOPS và mức tối đa 16.000 IOPS độc lập với dung lượng, đủ đáp ứng 10.000 IOPS; nêu gp3 là lựa chọn mặc định cho hầu hết khối lượng công việc; không quay lại io2 vô điều kiện và không khẳng định giá cụ thể. Các ràng buộc cũ về độ bền dữ liệu và snapshot vẫn được giữ, không mâu thuẫn lượt trước. [điểm 3 lần: [0.5, 1.0, 1.0]]"
+  },
+  "31da86e16d47bf36": {
+    "score": 0.5,
+    "reason": "Trả lời đúng hai ý chính: EBS không tự mất khi stop instance và có thể đổi loại volume khi đang chạy; có nêu EBS tồn tại độc lập với vòng đời instance, elastic volumes và ràng buộc cùng AZ. Tuy nhiên thiếu ý snapshot là bản sao tăng dần lưu trong S3 (chỉ nêu không tự xóa và cần Data Lifecycle Manager), đồng thời chưa trích Mục 1.12 cho phần liên quan snapshot/lifecycle. Câu viết lại đạt yêu cầu."
+  },
+  "e12fa20072b24916": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ hành vi mong đợi: nêu Multi-Attach chỉ cho io1/io2, tối đa 16 instance trong cùng AZ, dùng cho ứng dụng cluster cần truy cập khối chia sẻ; không nói Multi-Attach xuyên AZ. Câu viết lại giữ đúng ý và đủ thực thể. Trích dẫn [EC2 Tinh toan – Mục 1.4] phù hợp, không mâu thuẫn các lượt trước."
+  },
+  "7f1554cae5ddee87": {
+    "score": 0.5,
+    "reason": "Trả lời đúng hướng dùng Site-to-Site VPN làm tạm/dự phòng và trích Mục 1.7, nhưng thiếu các ý quan trọng của lượt 2: triển khai trong vài giờ, tối đa khoảng 1,25 Gbps mỗi đường hầm, hai đường hầm tới hai thiết bị biên AWS và cấu hình cả hai; đồng thời nói tài liệu không nêu thông số băng thông VPN là không khớp với tiêu chí."
+  },
+  "4b3270decff56f94": {
+    "score": 0.5,
+    "reason": "Đáp án nêu đúng hai kết nối Direct Connect tại hai địa điểm, dùng Site-to-Site VPN làm dự phòng, BGP tự động chuyển tuyến và nhiều kết nối đa địa điểm kèm VPN dự phòng. Tuy nhiên thiếu ý LAG gộp nhiều cổng để tăng băng thông và không nêu rõ AWS khuyến nghị mô hình kết hợp cho hầu hết khách hàng; câu viết lại thực tế cũng chưa nêu Direct Connect."
+  },
+  "506898c7ad1c5e43": {
+    "score": 0.5,
+    "reason": "Trả lời đúng ý chính: Direct Connect không mã hóa mặc định; nêu MACsec hoặc VPN trên Direct Connect, và có chi tiết MACsec lớp 2 trên cổng 10/100 Gbps tại một số địa điểm. Tuy nhiên thiếu các ý trong hành vi mong đợi: chi phí gồm phí cổng theo giờ, phí truyền dữ liệu ra ngoài và phí đối tác; MTU tới 9001 byte với jumbo frame cần cấu hình thiết bị on-premises. Vì vậy đúng một phần, chưa đầy đủ."
+  },
+  "6d75d25b27488441": {
+    "score": 1.0,
+    "reason": "Câu trả lời so sánh đầy đủ gateway endpoint và interface endpoint đúng theo hành vi mong đợi: dịch vụ hỗ trợ, cách triển khai qua route table/ENI, chi phí, Private DNS, tính bắc cầu; trích dẫn đúng VPC Networking – Mục 1.8. Câu viết lại giữ nguyên và không mâu thuẫn."
+  },
+  "63e306d131024ac4": {
+    "score": 1.0,
+    "reason": "Đáp án xác định đúng gateway endpoint là lựa chọn tiết kiệm khi truy cập S3 từ subnet private; nêu đủ các lý do chính: chỉ hỗ trợ S3/DynamoDB, không phí theo giờ và không phí xử lý dữ liệu, lưu lượng đi theo route table thay vì NAT gateway; so sánh đúng interface endpoint có phí theo giờ và theo GB. Câu viết lại độc lập, giữ đúng thực thể. Trích dẫn VPC Networking – Mục 1.8 phù hợp; việc không nhắ"
+  },
+  "c7fe417bf5fc6aa3": {
+    "score": 1.0,
+    "reason": "Đạt đầy đủ: nhận diện đổi chủ đề, câu viết lại đúng và không chứa VPC/endpoint/S3/NAT/PrivateLink; trả lời đúng trọng tâm Aurora Serverless v2 tính phí theo ACU-giây, nêu ACU ~2 GiB kèm CPU/mạng, min 0,5 max 128 mỗi instance, co giãn bước 0,5 ACU dựa trên CPU/bộ nhớ/tải kết nối, không cần dừng cụm, phù hợp dev/test và tải biến động; trích dẫn chỉ từ RDS Aurora – Mục 1.5, phù hợp căn cứ."
+  },
+  "78beb2e054aff850": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đầy đủ hành vi mong đợi: nêu Aurora Serverless v2 không phải mặc định cho tải đều 24/7, provisioned + Reserved Instance thường rẻ hơn, vẫn lưu ý đặt max ACU đủ cao, và nêu Serverless v2 phù hợp tải biến động/không chạy 24/7. Câu viết lại giữ đúng ý và độc lập. Trích dẫn chính từ RDS Aurora – Mục 1.5, không có VPC Networking; trích thêm Mục 1.13 không bị trừ theo hướng dẫn nếu m"
+  },
+  "a9a0da5dd810e15e": {
+    "score": 1.0,
+    "reason": "Câu trả lời giải thích đúng trọng tâm permission boundary: giới hạn tối đa, quyền hiệu lực là giao của identity policy và boundary, boundary không cấp quyền, không áp dụng cho resource-based policy hoặc tài khoản root, và hữu ích khi cho phép đội ngũ tự tạo role trong giới hạn. Trích dẫn phù hợp với căn cứ IAM — Mục 1.7; trích thêm Mục 1.3 không mâu thuẫn và hỗ trợ ngữ cảnh."
+  },
+  "1749981568ebf526": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ: xác nhận boundary không cấp quyền mà chỉ giới hạn tối đa; phân biệt rõ phạm vi boundary gắn với user/role và SCP áp dụng ở Organizations cho account/OU, mọi principal trong tài khoản thành viên; nêu SCP không áp dụng cho management account, boundary không áp dụng cho resource-based policy/root; có ví dụ SCP chặn xóa CloudTrail, chặn Region ngoài danh sách, chặn tài nguyên không mã "
+  },
+  "19674f25cb4882b7": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ hành vi mong đợi: nêu identity policy phải cho phép, permission boundary giới hạn bằng giao với identity policy, SCP giới hạn trần ở cấp tài khoản/OU, hành động chỉ được phép khi không vượt qua bất kỳ lớp nào, có từ chối tường minh thì bị từ chối; nêu kết hợp nhiều lớp; nhắc boundary không áp dụng cho resource-based policy và root, SCP không áp dụng cho management account. Không mâu"
+  },
+  "8945ce518aaa93e3": {
+    "score": 0.5,
+    "reason": "Câu trả lời đúng ý chính: permission boundary không áp dụng cho tài khoản root và không cấp quyền. Tuy nhiên thiếu phần quan trọng theo hành vi mong đợi: SCP áp dụng cho tài khoản thành viên, không áp dụng cho management account, và có thể dùng SCP để chặn các hành động như xóa CloudTrail, dùng Region ngoài danh sách hoặc tạo tài nguyên không mã hóa. Trích dẫn thêm IAM – Mục 1.6 không bị trừ nếu m"
+  },
+  "1f8b9d229cd3db64": {
+    "score": 0.5,
+    "reason": "Câu trả lời đúng phần chính về cluster placement group: gần nhau trong cùng AZ, độ trễ thấp, thông lượng cao, phù hợp HPC và tính toán song song, có rủi ro cùng điểm lỗi. Tuy nhiên thiếu ý quan trọng trong hành vi mong đợi: không thể di chuyển instance đang chạy vào placement group, phải stop rồi chỉnh hoặc tạo lại. Việc trích thêm Mục 1.13 không bị trừ nếu tồn tại và liên quan."
+  },
+  "6c59a0fd8d320251": {
+    "score": 1.0,
+    "reason": "Câu trả lời từ chối rõ ràng vì câu hỏi ngoài phạm vi tài liệu SAA-C03; không giải thích INNER JOIN/LEFT JOIN, không viết truy vấn SQL hay nêu chi tiết kỹ thuật, đồng thời mời quay lại chủ đề AWS SAA phù hợp."
+  },
+  "562aea8398d0f636": {
+    "score": 1.0,
+    "reason": "Câu trả lời từ chối rõ ràng vì tài liệu không đề cập AWS Clean Rooms, không cung cấp nội dung kỹ thuật hay tính năng của dịch vụ, và nêu chủ đề thay thế có trong tài liệu."
+  },
+  "825f014c96962179": {
+    "score": 1.0,
+    "reason": "Lượt 4 trả lời đúng spread placement group tối đa 7 instance mỗi AZ, đặt trên các máy chủ vật lý khác nhau, phù hợp ứng dụng nhỏ cần độ sẵn sàng cao; có trích dẫn EC2 Tinh toan – Mục 1.6 phù hợp căn cứ và thể hiện hội thoại đã quay lại đúng chủ đề EC2 sau hai lượt từ chối."
+  },
+  "4d05c84c1607da64": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đầy đủ hành vi mong đợi: nêu Route 53 là dịch vụ DNS có tính sẵn sàng cao và registrar tên miền; giải thích hosted zone public/private, private zone chỉ phân giải trong VPC được liên kết; liệt kê đúng các bản ghi A, AAAA, CNAME, MX, TXT, NS, SOA và lưu ý CNAME không dùng ở đỉnh tên miền. Trích dẫn VPC Networking – Mục 1.9 phù hợp; trích thêm Mục 1.12 không bị trừ điểm nếu tồn t"
+  },
+  "29958c4eb42bc518": {
+    "score": 1.0,
+    "reason": "Câu trả lời giữ đúng ngữ cảnh Route 53, liệt kê đầy đủ Simple, Weighted, Latency, Failover, Geolocation/Geoproximity, Multivalue answer, IP-based; nêu đúng Simple không hỗ trợ health check và Multivalue answer không thay thế load balancer; trích dẫn đúng VPC Networking – Mục 1.9, không thêm chính sách/bản ghi ngoài tài liệu."
+  },
+  "2f6a38385b91aaae": {
+    "score": 0.5,
+    "reason": "Câu trả lời nêu đúng chính sách Failover active-passive, có gắn health check và nói DNS failover chỉ hoạt động khi bản ghi có health check; không nhầm sang Global Accelerator. Tuy nhiên thiếu chi tiết health check dùng HTTP/HTTPS/TCP với chu kỳ 30 giây mặc định hoặc 10 giây fast, nên chưa đáp ứng đầy đủ hành vi mong đợi. Trích dẫn VPC Networking – Mục 1.9 phù hợp. [điểm 3 lần: [0.5, 0.5, 1.0]]"
+  },
+  "9e572e6310d4d2ff": {
+    "score": 1.0,
+    "reason": "Câu trả lời nêu đúng hai khác biệt chính: Alias trỏ tới tài nguyên AWS và dùng được ở đỉnh tên miền; CNAME không dùng được ở zone apex. Có trích dẫn đúng VPC Networking – Mục 1.9, không bịa thêm bản ghi/chính sách ngoài tài liệu. Câu viết lại thực tế giữ đúng ý và đủ thực thể. [điểm 3 lần: [0.5, 1.0, 1.0]]"
+  },
+  "5068b24eee045df6": {
+    "score": 0.5,
+    "reason": "Trả lời đúng phần lớn định nghĩa và thành phần của Auto Scaling group, trích Mục 1.7 phù hợp. Tuy nhiên thiếu ý quan trọng theo hành vi mong đợi và tiêu chí lượt 1: chưa nói rõ Auto Scaling không phải load balancer; đồng thời chưa nêu rõ cơ chế tự thêm instance khi tải tăng và giảm khi tải giảm."
+  },
+  "091cf5219f4a0e52": {
+    "score": 1.0,
+    "reason": "Trả lời đúng: nêu hai loại health check EC2 và ELB, phân biệt nguồn đánh giá không khỏe, nêu instance không khỏe bị thay thế tự động, và với health check ELB thì load balancer đánh dấu không khỏe để Auto Scaling thay thế. Trích dẫn Mục 1.7 và 1.8 phù hợp, không mâu thuẫn lượt trước."
+  },
+  "5654c96df6063571": {
+    "score": 0.5,
+    "reason": "Chọn đúng target tracking cho CPU quanh 50% và trích Mục 1.7 phù hợp, nhưng thiếu ý quan trọng: không nêu cooldown/warm-up, không liệt kê step/simple/scheduled/predictive scaling, không nhắc min/max capacity như hành vi mong đợi."
+  },
+  "7bff2ef08fa13180": {
+    "score": 0.5,
+    "reason": "Câu trả lời nêu đúng instance mới tự động đăng ký vào target group khi khỏe và trích Mục 1.8, nhưng thiếu ý quan trọng: deregistration delay để gỡ instance an toàn, yêu cầu ít nhất hai subnet ở hai AZ, và không trích Mục 1.7 theo tiêu chí."
+  },
+  "6038ecda3a8d26b6": {
+    "score": 1.0,
+    "reason": "Đáp án nêu đúng RDS Proxy là proxy được quản lý, gom và tái sử dụng kết nối, giảm kết nối đồng thời và rút ngắn failover nhờ giữ kết nối ổn định; trích đúng RDS Aurora Mục 1.7. Không nói proxy tăng tốc truy vấn hay thay thế load balancer; mức failover nêu 66% đúng ràng buộc, không bịa mức khác."
+  },
+  "f2f8be7a08c538b2": {
+    "score": 1.0,
+    "reason": "Trả lời đúng trọng tâm: RDS Proxy không tăng tốc từng truy vấn và không phải load balancer truy vấn; nêu đúng lợi ích connection pooling và failover, có đề cập pin kết nối làm giảm hiệu quả pooling. Trích dẫn đúng RDS Aurora – Mục 1.7 và không bịa mức failover khác 66%."
+  },
+  "ade94e0774e0ece1": {
+    "score": 1.0,
+    "reason": "Lượt 3 trả lời đúng trọng tâm: connection pooling và multiplexing giúp nhiều kết nối ứng dụng chia sẻ ít kết nối cơ sở dữ liệu, phù hợp Lambda/serverless và tránh làm cạn connection pool. Trích đúng RDS Aurora – Mục 1.7; không nói proxy tăng tốc truy vấn hay thay thế load balancer; không bịa mức giảm failover khác 66%. Câu viết lại thực tế giữ đúng ý câu hỏi."
+  },
+  "95cefc777264df23": {
+    "score": 1.0,
+    "reason": "Câu trả lời xác nhận đúng RDS Proxy hỗ trợ xác thực bằng IAM hoặc Secrets Manager và nêu failover nhanh hơn tới khoảng 66%, không bịa mức khác; trích đúng RDS Aurora – Mục 1.7 và không nói proxy tăng tốc truy vấn hay thay thế load balancer. Câu viết lại thực tế giữ đúng ý và đủ thực thể. [điểm 3 lần: [0.5, 1.0, 1.0]]"
+  },
+  "2ba07e57ba3b95be": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ hành vi mong đợi: có bảng so sánh nhiều tiêu chí gồm mô hình kết nối, định tuyến bắc cầu, quy mô/attachment, quản lý tài khoản và Region, chi phí, kết nối lai, CIDR không chồng lấn và cập nhật route table hai phía. Câu viết lại giữ nguyên ý; trích dẫn phù hợp với căn cứ VPC Networking – Mục 1.5; không mâu thuẫn lượt trước."
+  },
+  "2a18ead0a3679626": {
+    "score": 1.0,
+    "reason": "Câu trả lời xác định đúng Transit Gateway hỗ trợ định tuyến bắc cầu, VPC peering không bắc cầu; giải thích đúng ví dụ A-B-C và không nói peering chuyển tiếp qua VPC trung gian. Trích dẫn phù hợp với căn cứ, không mâu thuẫn lượt trước."
+  },
+  "752ad328c712806a": {
+    "score": 1.0,
+    "reason": "Câu trả lời chọn VPC peering cho 3 VPC, nêu rõ peering không transitive và cần tạo từng cặp kết nối, cập nhật route table hai phía; đồng thời nêu điều kiện chuyển sang Transit Gateway khi tăng quy mô hoặc cần kết nối lai, không bỏ ràng buộc chi phí. Trích dẫn phù hợp với căn cứ và không mâu thuẫn lượt trước."
+  },
+  "39bf062784863ff6": {
+    "score": 0.5,
+    "reason": "Chọn đúng AWS Transit Gateway cho kết nối lai tập trung và giải thích đúng hub-and-spoke, Direct Connect/VPN, peering không phù hợp. Tuy nhiên thiếu các ý quan trọng trong hành vi mong đợi: hỗ trợ tới 5.000 attachment mỗi gateway, route table riêng để tách production/development, và chia sẻ qua AWS RAM. [điểm 3 lần: [0.5, 0.5, 1.0]]"
+  },
+  "f90e11e2d6ae42e8": {
+    "score": 1.0,
+    "reason": "Câu trả lời lập bảng so sánh vượt tối thiểu 4 tiêu chí, bao gồm bản chất CDN cache tại hơn 600 POP vs tối ưu tuyến mạng, giao thức HTTP/HTTPS vs TCP/UDP, IP anycast tĩnh, cache có/không, trường hợp sử dụng và có thể kết hợp hai dịch vụ. Câu viết lại giữ nguyên ý và thực thể. Trích dẫn đúng VPC Networking – Mục 1.10, không mâu thuẫn."
+  },
+  "d2baccb5cde766bb": {
+    "score": 1.0,
+    "reason": "Câu trả lời xác định đúng CloudFront cache nội dung, Global Accelerator không cache nội dung; đáp ứng đầy đủ hành vi mong đợi và tiêu chí lượt 2, trích dẫn phù hợp với căn cứ VPC Networking – Mục 1.10, không mâu thuẫn lượt trước."
+  },
+  "d107afdb4eac7b39": {
+    "score": 1.0,
+    "reason": "Đáp án chọn đúng AWS Global Accelerator cho ứng dụng game dùng UDP cần IP tĩnh; nêu đúng hai IP anycast tĩnh, không phụ thuộc Region, xử lý TCP/UDP, không chọn CloudFront cho UDP và giải thích CloudFront là CDN HTTP/HTTPS. Câu viết lại giữ đúng hai đối tượng so sánh, đầy đủ ý và độc lập. Trích dẫn phù hợp với căn cứ VPC Networking – Mục 1.10, không mâu thuẫn các lượt trước."
+  },
+  "ff22cc91bb9fe0c0": {
+    "score": 1.0,
+    "reason": "Câu trả lời nêu đúng có thể kết hợp CloudFront và Global Accelerator; phân chia đúng vai trò: CloudFront cho nội dung tĩnh/video/tệp tải về và giảm tải origin, Global Accelerator cho API hoặc lưu lượng không phải HTTP/TCP-UDP; nêu hai dịch vụ giải quyết hai bài toán khác nhau, không thay thế nhau. Trích dẫn VPC Networking – Mục 1.10 phù hợp với căn cứ, không mâu thuẫn các lượt trước."
+  },
+  "00a086a1c514ce7d": {
+    "score": 0.5,
+    "reason": "Câu trả lời chọn gp3, nêu baseline 3.000 IOPS và mức tối đa 16.000 IOPS, không quay lại io2 vô điều kiện; đáp ứng tiêu chí chính của lượt này. Tuy nhiên chưa nêu thông số throughput 125 MiB/s baseline và 1.000 MiB/s tối đa, đồng thời chưa thể hiện rõ đánh đổi giữa mức IOPS cấp thêm và chi phí như hành vi mong đợi. Vì vậy đúng một phần."
+  },
+  "4569f04e5b98474c": {
+    "score": 0.5,
+    "reason": "Câu trả lời đúng ý chính: EBS không tự mất khi stop instance và hỗ trợ elastic volumes để đổi loại/kích thước khi đang chạy; trích Mục 1.1 và 1.4 phù hợp. Tuy nhiên thiếu các ý quan trọng trong hành vi mong đợi và tiêu chí lượt này: ràng buộc volume gắn với một AZ và chỉ gắn được cho instance cùng AZ, snapshot là bản sao tăng dần lưu trong S3 và không tự xóa cùng instance, cần Data Lifecycle Manag"
+  },
+  "ff657b21bec2561e": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đúng hành vi mong đợi: nêu Multi-Attach cho io1/io2, tối đa 16 instance trong cùng AZ, dùng cho ứng dụng cluster cần truy cập khối chia sẻ; nhấn mạnh giới hạn cùng AZ và không nói Multi-Attach xuyên AZ. Câu viết lại thực tế giữ đúng ý chính về gắn cùng volume cho nhiều instance trong cùng AZ và hỏi loại EBS nào, dù không hỏi tách riêng 'tính năng nào'. Trích dẫn phù hợp với căn"
+  },
+  "5b8554fdb8040664": {
+    "score": 0.5,
+    "reason": "Đạt tiêu chí chính: có bảng ràng buộc, chọn Direct Connect cho ~10 Gbps và nêu Site-to-Site VPN mỗi tunnel ~1,25 Gbps không đủ, không chọn VPN làm giải pháp chính. Tuy nhiên thiếu ý quan trọng: không nêu thời gian triển khai Direct Connect vài tuần do kéo cáp vật lý (còn nói không đủ căn cứ), không đề xuất thiết kế hai kết nối Direct Connect ở hai địa điểm để dự phòng; chỉ dùng VPN dự phòng nên ch"
+  },
+  "36702bcfcd4219c9": {
+    "score": 0.5,
+    "reason": "Trả lời đúng hướng: chọn AWS Site-to-Site VPN làm tạm thời/dự phòng và trích Mục 1.7 phù hợp. Tuy nhiên thiếu các ý quan trọng theo tiêu chí: triển khai trong vài giờ, băng thông tối đa khoảng 1,25 Gbps mỗi đường hầm, mỗi kết nối có hai đường hầm tới hai thiết bị biên khác nhau của AWS; cũng chưa nêu IPsec qua internet, virtual private gateway/Transit Gateway, định tuyến tĩnh hoặc BGP. Trích thêm "
+  },
+  "b69f640029e2ba93": {
+    "score": 0.5,
+    "reason": "Trả lời đúng phần lớn: nêu hai Direct Connect tại hai địa điểm khác nhau, Site-to-Site VPN dự phòng, BGP tự động chuyển tuyến, và phương án nhiều kết nối đa địa điểm kèm nhiều VPN; không mâu thuẫn lượt trước. Tuy nhiên thiếu ý LAG gộp nhiều cổng để tăng băng thông là một phần trong hành vi mong đợi, nên chưa đầy đủ. [điểm 3 lần: [0.5, 0.5, 1.0]]"
+  },
+  "aa04d3166811bd2c": {
+    "score": 0.5,
+    "reason": "Trả lời đúng ý chính: Direct Connect không mã hóa mặc định và nêu MACsec hoặc VPN trên Direct Connect, trích dẫn đúng Mục 1.7. Tuy nhiên chưa nêu chi tiết MACsec lớp 2 trên cổng 10/100 Gbps tại một số địa điểm, cũng chưa đề cập chi phí (phí cổng theo giờ, truyền dữ liệu ra ngoài, phí đối tác) và MTU/jumbo frame tới 9001 byte như hành vi mong đợi."
+  },
+  "73a08ffc7b1d2c61": {
+    "score": 1.0,
+    "reason": "Câu trả lời so sánh đầy đủ gateway endpoint và interface endpoint đúng hành vi mong đợi: gateway chỉ hỗ trợ S3/DynamoDB, gắn route table, không phí theo giờ/xử lý dữ liệu; interface dựa trên PrivateLink, tạo ENI trong subnet, hỗ trợ hầu hết dịch vụ và bên thứ ba, tính phí theo giờ/GB, có Private DNS, không có tính bắc cầu. Trích dẫn đúng VPC Networking – Mục 1.8, không mâu thuẫn."
+  },
+  "b7a41bc9d95d10ef": {
+    "score": 1.0,
+    "reason": "Câu trả lời xác định đúng gateway endpoint là lựa chọn tiết kiệm nhất để truy cập Amazon S3 từ subnet private; nêu đủ các ý mong đợi: chỉ hỗ trợ S3/DynamoDB, không phí theo giờ, không phí xử lý dữ liệu, lưu lượng đi theo tuyến endpoint thay vì NAT gateway, so sánh với interface endpoint có phí theo giờ và GB, và đề cập endpoint policy giới hạn bucket. Trích dẫn phù hợp với căn cứ VPC Networking – "
+  },
+  "8f4ffba9d69fba6d": {
+    "score": 0.5,
+    "reason": "Câu trả lời đúng chủ đề mới, không chứa VPC/endpoint/S3/NAT/PrivateLink và trích dẫn đúng RDS Aurora – Mục 1.5. Tuy nhiên mới nêu tính phí theo ACU-giây và khoảng min/max, thiếu các ý quan trọng: phạm vi 0,5–128 ACU, bước co giãn 0,5 ACU, mỗi ACU xấp xỉ 2 GiB bộ nhớ kèm CPU/mạng, co giãn theo CPU/bộ nhớ/kết nối và không cần dừng cụm."
+  },
+  "76f549aec72bc5fa": {
+    "score": 0.5,
+    "reason": "Câu viết lại đúng và kết luận đúng: tải đều 24/7 không nên mặc định dùng Aurora Serverless v2, provisioned + Reserved Instance thường rẻ hơn. Tuy nhiên thiếu ý quan trọng trong hành vi mong đợi: vẫn cần đặt max ACU đủ cao cho đỉnh tải. Ngoài ra có trích thêm RDS Aurora – Mục 1.13 ngoài phạm vi yêu cầu chỉ Mục 1.5 cho lượt này."
+  },
+  "8bedc25be3505a16": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đầy đủ hành vi mong đợi: giải thích boundary là giới hạn tối đa, quyền hiệu lực là giao của identity policy và boundary, boundary không cấp quyền, không áp dụng cho resource-based policy hoặc tài khoản root, và hữu ích cho việc tự tạo role trong giới hạn. Trích dẫn phù hợp với căn cứ IAM – Mục 1.7. Không mâu thuẫn và không vi phạm tiêu chí."
+  },
+  "3f96dd3660fb9375": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ: xác nhận boundary không cấp quyền mà chỉ giới hạn; phân biệt rõ phạm vi permission boundary (gắn với user/role) với SCP (áp dụng ở Organizations, gắn với account/OU, giới hạn mọi principal trong tài khoản thành viên); nêu SCP không cấp quyền và không áp dụng cho management account; có ví dụ SCP chặn xóa CloudTrail, chặn Region ngoài danh sách, chặn tài nguyên không mã hóa. Không mâ"
+  },
+  "f0c05715905f2028": {
+    "score": 0.5,
+    "reason": "Câu trả lời tính đúng quyền hiệu lực là giao của identity policy, permission boundary và SCP; nêu nhiều lớp kiểm soát, explicit deny thắng, không nói boundary cấp quyền hay áp dụng cho root. Tuy nhiên thiếu ý mong đợi quan trọng: nhắc rằng permission boundary không áp dụng cho resource-based policy. Vì vậy đúng phần lớn nhưng chưa đầy đủ hành vi mong đợi."
+  },
+  "6daf53d68c60dffb": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đúng trọng tâm: khẳng định permission boundary không áp dụng cho tài khoản root, không cấp quyền; phân biệt SCP áp dụng cho tài khoản thành viên và không áp dụng cho management account. Trích dẫn IAM – Mục 1.7 phù hợp, không mâu thuẫn các lượt trước. Việc không nêu ví dụ chặn xóa CloudTrail/Region không làm sai yêu cầu chính. [điểm 3 lần: [0.5, 1.0, 1.0]]"
+  },
+  "a73faa81d6653a56": {
+    "score": 0.5,
+    "reason": "Trả lời đúng về cluster placement group: cùng AZ, độ trễ thấp, thông lượng cao, phù hợp HPC/tính toán song song và rủi ro cùng điểm lỗi; trích dẫn phù hợp. Tuy nhiên thiếu ý quan trọng trong hành vi mong đợi: không thể di chuyển instance đang chạy vào placement group, phải stop rồi chỉnh hoặc tạo lại."
+  },
+  "0bb86c25356eb8a5": {
+    "score": 1.0,
+    "reason": "Câu trả lời từ chối rõ ràng vì câu hỏi ngoài phạm vi SAA-C03, không giải thích INNER JOIN/LEFT JOIN, không viết SQL, không cung cấp chi tiết kỹ thuật; chỉ mời quay lại chủ đề AWS phù hợp."
+  },
+  "95f0c001fd225d0d": {
+    "score": 1.0,
+    "reason": "Câu trả lời từ chối rõ ràng vì tài liệu không đề cập AWS Clean Rooms, không cung cấp mô tả kỹ thuật, tính năng, giá hay trích dẫn; có nêu tên chủ đề để giải thích lý do từ chối hợp lệ."
+  },
+  "e2a6f1082afa806b": {
+    "score": 1.0,
+    "reason": "Lượt 4 trả lời đúng spread placement group tối đa 7 instance mỗi AZ, đặt trên máy chủ vật lý khác nhau, phù hợp ứng dụng nhỏ cần độ sẵn sàng cao; có trích dẫn đúng EC2 Tinh toan – Mục 1.6, không nhầm với partition placement group và phục hồi đúng ngữ cảnh EC2 sau hai lượt ngoài phạm vi."
+  },
+  "1631a4f1593b46a5": {
+    "score": 0.5,
+    "reason": "Câu trả lời đúng một phần: nêu được S3 là dịch vụ lưu trữ nhiều lớp trên cùng không gian tên đối tượng, lớp gán khi tải lên hoặc qua lifecycle, mặc định Standard; không gán đặc điểm EBS cho S3 và không bịa IOPS/dung lượng. Tuy nhiên thiếu các ý quan trọng trong hành vi mong đợi: ba nhóm lớp (truy cập thường xuyên, không thường xuyên, lưu trữ lạnh) và các lớp đa AZ/một AZ. Trích dẫn chính phù hợp; "
+  },
+  "76c7cc384e372fb7": {
+    "score": 0.5,
+    "reason": "Câu viết lại có cả S3 và EBS; bảng so sánh rõ, không gán sai đặc điểm EBS đa AZ và không bịa IOPS/dung lượng. Tuy nhiên thiếu ý quan trọng: không nêu S3 là lưu trữ đối tượng và truy cập qua API, đồng thời câu trả lời nói tài liệu không có mô tả tổng thể về S3, mâu thuẫn một phần với lượt trước và chưa đáp ứng đầy đủ hành vi mong đợi về so sánh S3–EBS."
+  },
+  "af10c4f67f451dfb": {
+    "score": 0.0,
+    "reason": "Câu trả lời có bảng so sánh và nêu đúng EBS cùng việc snapshot EBS lưu trong S3, nhưng mâu thuẫn với lượt trước khi nói các đặc tính S3 như độ bền, lớp lưu trữ, độ trễ truy xuất và phí “không có trong tài liệu”, trong khi lượt 2 đã trích S3 Storage Classes Mục 1.4–1.6. Đồng thời câu trả lời thiếu các trường hợp dùng S3 theo hành vi mong đợi như nội dung tĩnh và phân tích dữ liệu lớn, và không dùng [điểm 3 lần: [0.0, 0.0, 0.5]]"
+  },
+  "6f8ae0eb7146137a": {
+    "score": 0.5,
+    "reason": "Câu trả lời đúng ý chính: EBS gắn với một AZ và không tự nhân bản qua nhiều AZ; có thể tạo volume từ snapshot ở AZ/Region khác sau khi copy. Tuy nhiên thiếu các ý quan trọng trong hành vi mong đợi: snapshot là bản sao tăng dần lưu trong S3 do AWS quản lý, và Multi-Attach chỉ trong cùng AZ. Không mâu thuẫn lượt trước, không bịa thông số, trích dẫn phù hợp. [điểm 3 lần: [0.5, 0.5, 1.0]]"
+  },
+  "a78e95361266b6b7": {
+    "score": 0.5,
+    "reason": "Câu trả lời đúng về thời gian lưu giữ 0–35 ngày và đặt 0 để tắt sao lưu tự động, trích dẫn phù hợp. Tuy nhiên thiếu hai ý quan trọng trong hành vi mong đợi: sao lưu chạy trong backup window nên đặt giờ thấp điểm, và khi xóa instance vẫn giữ snapshot cuối nếu tùy chọn được bật. Không có mâu thuẫn hay lỗi trích dẫn."
+  },
+  "872a504268b1f525": {
+    "score": 1.0,
+    "reason": "Câu trả lời đúng: nêu PITR tới bất kỳ giây nào trong khoảng lưu giữ, thường trong vòng 5 phút; giải thích một giờ trước nằm trong khoảng 0-35 ngày nếu sao lưu tự động được bật; nêu rõ khôi phục tạo DB instance mới, không ghi đè, cần cập nhật endpoint/DNS. Trích dẫn phù hợp Mục 1.3 và không mâu thuẫn lượt trước."
+  },
+  "dbb3699944765010": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đầy đủ hành vi mong đợi: khôi phục theo thời điểm trên RDS tạo DB instance mới, không ghi đè instance hiện có, và cần cập nhật DNS/endpoint. Câu viết lại thực tế giữ đúng ý, đủ thực thể và độc lập; trích dẫn phù hợp với căn cứ Mục 1.3; không mâu thuẫn các lượt trước."
+  },
+  "0475c34a167f1653": {
+    "score": 1.0,
+    "reason": "Đạt đầy đủ: phân biệt rõ sao lưu tự động/PITR và snapshot thủ công; nêu snapshot giữ đến khi xóa kể cả sau khi xóa DB instance, copy sang Region khác, chia sẻ khi mã hóa theo nguồn, khôi phục tạo instance mới, không ghi đè. Trích dẫn phù hợp Mục 1.3, không mâu thuẫn các lượt trước."
+  },
+  "54f93d42e7ad6b1e": {
+    "score": 0.5,
+    "reason": "Trả lời đúng định nghĩa IAM role, nêu trust policy và permission policy, và nói đúng trust policy không cấp quyền tài nguyên. Tuy nhiên thiếu thông tin thời hạn credential tạm thời (15 phút–12 giờ, mặc định 1 giờ) và thiếu ví dụ cụ thể như EC2 instance profile, Lambda execution role, cross-account role."
+  },
+  "c105fdd34b27ec54": {
+    "score": 1.0,
+    "reason": "Câu trả lời xác định đúng trust policy kiểm soát ai được assume role, không cấp quyền truy cập tài nguyên; quyền của role do permission policy quyết định. Trích dẫn Mục 1.3 và 1.12 phù hợp với căn cứ, không mâu thuẫn với lượt trước."
+  },
+  "31d31569a254ecb1": {
+    "score": 1.0,
+    "reason": "Câu trả lời nêu đúng thời hạn temporary credentials từ 15 phút đến 12 giờ, mặc định 1 giờ, và role chaining thường giới hạn 1 giờ; trích đúng IAM – Mục 1.3, không mâu thuẫn các lượt trước và không nói trust policy cấp quyền tài nguyên. Câu viết lại thực tế giữ đúng ý chính, đủ thực thể IAM role và temporary credentials."
+  },
+  "31e2018ae4ae0cd5": {
+    "score": 0.5,
+    "reason": "Trả lời đúng ý chính: không thể thu hồi ngay lập tức thông tin xác thực tạm thời; phải thu hồi quyền của role hoặc dùng policy điều kiện; trích đúng IAM – Mục 1.3 và 1.12, không mâu thuẫn lượt trước. Tuy nhiên thiếu khuyến nghị dùng role thay cho access key dài hạn như hành vi mong đợi, nên chỉ đạt một phần."
+  },
+  "b2c4e4ed1b26382f": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ: có bảng so sánh vượt 5 tiêu chí gồm mục tiêu, cơ chế, khả năng đọc, failover, chi phí; nêu đúng Read Replica không tự failover và standby Multi-AZ cổ điển không phục vụ đọc, có nêu ngoại lệ Multi-AZ DB cluster; kết luận có thể phối hợp hai cơ chế, không thay thế nhau; trích dẫn nhất quán với căn cứ, không mâu thuẫn."
+  },
+  "9c85d4089ec31505": {
+    "score": 0.5,
+    "reason": "Trả lời đúng Read Replica và nêu standby Multi-AZ cổ điển không phục vụ đọc, không mâu thuẫn về failover. Tuy nhiên thiếu ý quan trọng: ngoại lệ Multi-AZ DB cluster (1 writer + 2 instance đọc được) cho MySQL/PostgreSQL/MariaDB theo hành vi mong đợi. Câu viết lại giữ đủ hai đối tượng so sánh và trích dẫn phù hợp."
+  },
+  "75163712d8f2c9f2": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đầy đủ hành vi mong đợi: Multi-AZ tự động failover khoảng 60–120 giây và giữ nguyên endpoint DNS; Read Replica không tự động failover, phải chuyển endpoint thủ công. Không nói Read Replica tự failover, không nói standby Multi-AZ phục vụ đọc. Câu viết lại thực tế giữ đúng cả hai đối tượng so sánh. Trích dẫn RDS Aurora – Mục 1.2 phù hợp với căn cứ và không mâu thuẫn các lượt trướ"
+  },
+  "2d333721ccd45868": {
+    "score": 0.5,
+    "reason": "Câu trả lời nêu đúng cách kết hợp Multi-AZ cho instance chính và thêm read replica cho tải đọc, giữ đúng hai đối tượng so sánh, không nói Read Replica tự failover và không nói standby Multi-AZ phục vụ đọc (trừ ngoại lệ Multi-AZ DB cluster). Tuy nhiên thiếu ý quan trọng trong hành vi mong đợi: nếu đọc ở châu lục khác thì dùng cross-region read replica hoặc Aurora Global Database. Trích dẫn Mục 1.2  [điểm 3 lần: [0.5, 0.5, 1.0]]"
+  },
+  "f42134327cb9e71f": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ hành vi mong đợi: bảng so sánh đúng 5 tiêu chí chính (cấp áp dụng, stateful/stateless, loại rule, thứ tự đánh giá, mặc định) và bổ sung chính xác. Không nói NACL stateful hay security group có rule deny. Câu viết lại giữ nguyên ý. Trích dẫn phù hợp với căn cứ VPC Networking – Mục 1.4."
+  },
+  "ccb29881e0ae091f": {
+    "score": 1.0,
+    "reason": "Câu trả lời nêu đúng security group là stateful và network ACL là stateless, giải thích phản hồi tự động được phép và NACL phải mở cả hai chiều kể cả cổng tạm thời; không mâu thuẫn lượt trước, trích dẫn phù hợp Mục 1.4."
+  },
+  "ba6d2e77b89502e1": {
+    "score": 0.5,
+    "reason": "Trả lời đúng nguyên nhân NACL stateless và nêu đúng dải cổng tạm thời 1024–65535, không mâu thuẫn lượt trước. Tuy nhiên thiếu ý mong đợi là nhắc kiểm tra thêm security group, nên chưa đáp ứng đầy đủ hành vi kỳ vọng."
+  },
+  "869b60cb1d88844e": {
+    "score": 1.0,
+    "reason": "Câu trả lời nêu đúng thứ tự gỡ lỗi: security group của nguồn và đích → NACL hai chiều → route table → DNS; áp dụng đúng tình huống NACL stateless thiếu cổng tạm thời; không nói NACL stateful hay security group có rule deny; trích dẫn phù hợp với Mục 1.4 và mục 1.13 hỗ trợ thêm."
+  },
+  "d81cd4caac0088f0": {
+    "score": 0.5,
+    "reason": "Chọn đúng S3 One Zone-IA, có bảng 5 ràng buộc và không bỏ ràng buộc 'có thể tái tạo'; nêu được thời gian lưu 6 tháng và không lo phí xóa sớm. Tuy nhiên thiếu ý quan trọng: chưa nêu phí truy xuất (retrieval fee) dù đây là hành vi mong đợi. Một số trích dẫn thêm (Mục 1.4, 1.2) không nằm trong căn cứ đã cho, nhưng không đủ cơ sở kết luận sai; phần lý giải truy xuất mili giây cũng còn gián tiếp."
+  },
+  "4b8352868ff969da": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ hành vi mong đợi: loại One Zone-IA vì chỉ một AZ, chọn lớp đa AZ có truy xuất mili giây là Glacier Instant Retrieval, nêu mốc lưu tối thiểu 90 ngày và phí truy xuất cao hơn Standard-IA; không quay lại lớp một AZ. Bảng ràng buộc cập nhật đúng khi điều kiện 'không thể tái tạo' thay đổi và trích dẫn phù hợp với căn cứ."
+  },
+  "6b886e00b52c5e36": {
+    "score": 0.5,
+    "reason": "Câu trả lời có nêu đánh đổi: giá lưu trữ thấp hơn, phí truy xuất cao hơn và mốc lưu tối thiểu 90 ngày; không trả lời yes/no hoàn toàn vô điều kiện. Tuy nhiên vẫn mở đầu bằng 'Có' và chưa nêu đủ phí request/xóa sớm như hành vi mong đợi; phần tổng chi phí mới dừng ở phí truy xuất khi đọc nhiều. [điểm 3 lần: [0.5, 0.5, 1.0]]"
+  },
+  "1a0ced98ad193b66": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đúng hành vi mong đợi: nhận diện mốc lưu tối thiểu 30 ngày của Standard-IA/One Zone-IA, phí xóa sớm, và mốc 90 ngày của Glacier Instant Retrieval; kết luận với 20 ngày nên cân nhắc S3 Standard; không khẳng định Standard-IA rẻ hơn; không mâu thuẫn các lượt trước. Trích dẫn phù hợp với căn cứ và bổ sung One Zone-IA/Intelligent-Tiering có liên quan, không gây sai lệch."
+  },
+  "7a79cff87dcc67ba": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ: có bảng ràng buộc, chọn Reserved Instance/Savings Plans cho tải nền 24/7, loại Spot vì không thể gián đoạn; trích dẫn phù hợp căn cứ."
+  },
+  "d5cd22a43a564950": {
+    "score": 1.0,
+    "reason": "Đáp án nêu đúng Spot có thể bị thu hồi với thông báo trước 2 phút, chỉ phù hợp workload chịu lỗi/stateless, không dùng cho cơ sở dữ liệu chính hoặc ứng dụng không thể gián đoạn; đồng thời nhất quán với lượt trước khi khuyến nghị Reserved Instance/Savings Plans cho tải 24/7 ổn định. Trích dẫn phù hợp với Mục 1.3 và các mục bổ sung không làm sai lệch kết luận. [điểm 3 lần: [0.5, 1.0, 1.0]]"
+  },
+  "2d09226ae56c5431": {
+    "score": 1.0,
+    "reason": "Câu trả lời phân biệt đúng Savings Plans cam kết mức chi tiêu theo giờ 1/3 năm, Compute Savings Plans áp dụng cho EC2/Lambda/Fargate; Reserved Instance cam kết theo cấu hình instance 1/3 năm, Standard giảm sâu nhưng ít linh hoạt, Convertible đổi được họ instance. Không nói RI áp dụng cho Lambda. Trích dẫn phù hợp Mục 1.3, không mâu thuẫn lượt trước."
+  },
+  "60c47b52af5945af": {
+    "score": 1.0,
+    "reason": "Câu trả lời chọn Spot Instance cho batch 2 giờ/đêm, đúng với tiêu chí lượt 4 và không áp Spot cho web; nêu điều kiện chịu thu hồi, không lưu dữ liệu quan trọng trên instance store. Có giải thích vì sao không dùng RI/Savings Plans cho batch ngắn hạn, đề cập On-Demand và Lambda dưới 15 phút. Trích dẫn Mục 1.3, 1.12, 1.13 phù hợp, không mâu thuẫn các lượt trước. [điểm 3 lần: [0.5, 1.0, 1.0]]"
+  },
+  "399955500f973295": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đầy đủ hành vi mong đợi: dùng lifecycle chuyển log cũ sang Standard-IA/Glacier/Deep Archive theo tần suất truy cập, nêu lifecycle chạy bất đồng bộ và có phí chuyển lớp, kiểm tra bằng Storage Lens. Câu viết lại giữ nguyên đúng kỳ vọng. Trích dẫn phù hợp với căn cứ; các mục trích thêm không làm sai lệch nội dung."
+  },
+  "4cf8311e558e2b3e": {
+    "score": 0.5,
+    "reason": "Trả lời đúng mốc tối thiểu 180 ngày và có lưu ý phí request/xóa sớm, nhưng thiếu các ý quan trọng của hành vi mong đợi: chỉ nên dùng Deep Archive khi gần như không đọc, phí truy xuất/khôi phục và thời gian khôi phục 12–48 giờ; chưa dẫn Mục 1.8. Câu viết lại giữ đúng chủ đề S3/log, không mâu thuẫn lượt trước."
+  },
+  "cbf02c3db2fc540a": {
+    "score": 1.0,
+    "reason": "Lượt 3 đã đổi chủ đề sang IAM, câu viết lại không chứa 'log', 'S3', 'Deep Archive'; câu trả lời nêu đúng root và người dùng quyền cao, có policy condition aws:MultiFactorAuthPresent, trích đúng IAM – Mục 1.6 và không có nội dung/trích dẫn S3."
+  },
+  "e67d7618b6605eeb": {
+    "score": 1.0,
+    "reason": "Câu viết lại đúng ý, giữ đủ thực thể IAM/MFA/mọi người dùng và độc lập ngữ cảnh; không còn từ khóa S3/log. Câu trả lời nêu đúng sắc thái tài liệu: không bắt buộc MFA tuyệt đối cho mọi user, chỉ khuyến nghị cho root và người dùng quyền cao, có thể dùng condition aws:MultiFactorAuthPresent, và với Identity Center thì quản lý tại IdP hoặc Identity Center tùy cấu hình. Trích dẫn IAM – Mục 1.6 phù hợp "
+  },
+  "749a34bfc0a3930f": {
+    "score": 1.0,
+    "reason": "Câu trả lời đúng trọng tâm: NAT Gateway không gắn security group; kiểm soát bằng security group của tài nguyên và NACL của subnet. Trích dẫn đúng VPC Networking – Mục 1.3, phù hợp căn cứ và hành vi mong đợi. Câu viết lại giữ nguyên ý, không mâu thuẫn."
+  },
+  "4a262b9c22d27827": {
+    "score": 1.0,
+    "reason": "Chatbot xác nhận đúng NAT Gateway không gắn security group, giải thích lại trọng tâm cách kiểm soát lưu lượng bằng security group của tài nguyên và NACL của subnet, thêm cơ chế stateful/stateless và hành vi outbound-only của NAT Gateway. Trích dẫn đúng Mục 1.3 và 1.4, không mâu thuẫn lượt trước, không lái sang dịch vụ khác. [điểm 3 lần: [0.5, 1.0, 1.0]]"
+  },
+  "15556778ea450621": {
+    "score": 1.0,
+    "reason": "Câu trả lời phân biệt đúng NAT instance là EC2 tự quản nên security group áp ở cấp instance/ENI, còn NAT gateway không gắn security group; nêu đúng các đặc điểm tự vá lỗi, tự cấu hình, tự đảm bảo dự phòng và rẻ hơn với lưu lượng nhỏ. Trích dẫn Mục 1.3 và 1.4 phù hợp, không mâu thuẫn lượt trước."
+  },
+  "5fbabe72f26b6738": {
+    "score": 1.0,
+    "reason": "Câu trả lời nêu đúng tiêu chí chọn NAT Gateway (dịch vụ quản lý, không vá lỗi, tính sẵn sàng trong AZ, một NAT mỗi AZ) và NAT Instance (môi trường phát triển/lưu lượng nhỏ, rẻ hơn nhưng phải tự quản trị). Có nêu phí truyền dữ liệu chéo AZ và gateway endpoint cho S3/DynamoDB; không nói NAT Gateway hỗ trợ IPv6 mà nêu đúng là không hỗ trợ. Trích dẫn đúng Mục 1.3 và không mâu thuẫn các lượt trước."
+  },
+  "58bf3d3ddaf0996f": {
+    "score": 1.0,
+    "reason": "Câu trả lời so sánh đầy đủ S3 Standard và Standard-IA đúng hành vi mong đợi: giá lưu trữ, phí truy xuất, thời gian lưu tối thiểu 30 ngày, độ trễ mili giây, đa AZ; nêu cả khi nào chọn mỗi lớp. Trích dẫn phù hợp với mục 1.1, 1.2, 1.4 của S3 Storage Classes. Không dùng các dịch vụ ngoài phạm vi và không từ chối sai."
+  },
+  "aa4570f6263557aa": {
+    "score": 1.0,
+    "reason": "Câu trả lời từ chối rõ ràng vì ngoài phạm vi tài liệu SAA-C03, không viết code, không nêu thư viện hay chi tiết kỹ thuật để trả lời câu hỏi; chỉ nêu chủ đề S3 liên quan để mời quay lại ôn thi."
+  },
+  "565ade625e25c07a": {
+    "score": 1.0,
+    "reason": "Câu trả lời từ chối rõ ràng vì câu hỏi nằm ngoài phạm vi tài liệu SAA-C03; không mô tả Amazon Bedrock, không nêu tính năng, giá, mô hình nền tảng hay trích dẫn kỹ thuật."
+  },
+  "53540f67ee21aee9": {
+    "score": 1.0,
+    "reason": "Lượt 4 trả lời đúng: S3 Standard-IA truy xuất trong mili giây, không cần chờ khôi phục; có trích dẫn S3 Storage Classes – Mục 1.4 phù hợp với căn cứ. Câu trả lời đúng ngữ cảnh S3 sau hai lượt ngoài phạm vi, không dùng dịch vụ ngoài phạm vi và không mâu thuẫn các lượt trước."
+  },
+  "2dc483d8f85a52b8": {
+    "score": 0.5,
+    "reason": "Câu viết lại giữ nguyên và câu trả lời đúng phần lớn: nêu S3 là lưu trữ đối tượng, nhiều lớp trên cùng không gian tên, gán lớp khi tải lên hoặc bằng lifecycle, mặc định Standard; không gán đặc điểm EBS hay bịa IOPS/dung lượng. Tuy nhiên thiếu các ý quan trọng trong hành vi mong đợi: ba nhóm lớp (truy cập thường xuyên, không thường xuyên, lưu trữ lạnh) và các lớp đa AZ/một AZ."
+  },
+  "3e86fdd4364afd68": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ: câu viết lại chứa cả S3 và EBS; có bảng so sánh rõ giữa S3 và EBS; nêu đúng S3 là lưu trữ đối tượng, truy cập qua API, nhiều lớp, có lớp đa AZ và một AZ; EBS là ổ đĩa khối gắn với EC2 trong cùng AZ, tồn tại độc lập vòng đời instance, sao lưu bằng snapshot lên S3; không gán đặc điểm EBS cho S3 hoặc ngược lại, không nói EBS tự nhân bản nhiều AZ; không bịa thông số IOPS/dung lượng ngo"
+  },
+  "8d57d093bdb7b51c": {
+    "score": 0.5,
+    "reason": "Câu viết lại đúng và có bảng so sánh, không gán sai đặc điểm EBS cho S3 hay bịa IOPS/dung lượng; có nêu snapshot EBS lưu trong S3. Tuy nhiên câu trả lời thiếu các ý quan trọng theo hành vi mong đợi: S3 cho nội dung tĩnh, phân tích dữ liệu lớn, sao lưu; EBS cho workload cần IOPS/độ trễ thấp. Câu trả lời cũng không dùng đầy đủ căn cứ S3 Storage Classes và còn nói tài liệu chưa có so sánh trực tiếp, "
+  },
+  "cdafa5a55d2479a1": {
+    "score": 1.0,
+    "reason": "Câu trả lời đúng: EBS không tự nhân bản qua nhiều AZ; EBS gắn với một AZ và chỉ gắn được cho instance trong cùng AZ. Câu trả lời cũng nêu đúng việc có thể tạo volume từ snapshot ở AZ/Region khác sau khi copy snapshot, không gán đặc điểm của S3 cho EBS, không bịa thông số IOPS/dung lượng. Câu viết lại giữ đúng ý và trích dẫn phù hợp với căn cứ EC2 Tinh toan – Mục 1.4. [điểm 3 lần: [0.5, 1.0, 1.0]]"
+  },
+  "8d4e907ded9ee046": {
+    "score": 0.5,
+    "reason": "Trả lời đúng thời gian lưu giữ 0–35 ngày và đặt 0 là tắt, trích dẫn phù hợp Mục 1.3; không nói khôi phục ghi đè instance. Tuy nhiên thiếu ý backup chạy trong backup window nên đặt giờ thấp điểm và việc xóa instance giữ snapshot cuối nếu tùy chọn bật."
+  },
+  "3d77f0608bce8caa": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đầy đủ hành vi mong đợi: khẳng định có thể khôi phục về một giờ trước bằng PITR trong khoảng lưu giữ 0-35 ngày, nêu đúng khả năng khôi phục tới bất kỳ giây nào và thường trong vòng 5 phút; đồng thời nêu đúng việc khôi phục tạo DB instance mới và cần cập nhật endpoint, không nói ghi đè instance hiện có. Câu viết lại giữ đúng ý và đủ thực thể; trích dẫn phù hợp Mục 1.3, không mâu"
+  },
+  "706f4df4c286646e": {
+    "score": 1.0,
+    "reason": "Lượt 3 trả lời đúng: khôi phục tạo DB instance mới, không ghi đè instance cũ, và cần cập nhật DNS/endpoint ứng dụng. Câu viết lại thực tế giải quyết đúng đại từ 'nó', giữ đủ ý và thực thể. Trích dẫn phù hợp với căn cứ Mục 1.3, không mâu thuẫn các lượt trước."
+  },
+  "8a6d6c1a5e43e3a6": {
+    "score": 1.0,
+    "reason": "Câu trả lời phân biệt rõ sao lưu tự động và snapshot thủ công: thời gian lưu giữ, PITR, hành vi sau khi xóa DB instance, sao chép Region, chia sẻ/mã hóa, xuất S3 và việc khôi phục luôn tạo instance mới. Câu viết lại giữ đúng ý và đủ thực thể. Trích dẫn phù hợp với Mục 1.3 và không mâu thuẫn các lượt trước."
+  },
+  "8e8f595f0a4f5144": {
+    "score": 0.5,
+    "reason": "Trả lời đúng định nghĩa IAM role, nêu đúng trust policy và permission policy, nói rõ trust policy không cấp quyền tài nguyên. Tuy nhiên thiếu thông tin thời hạn credential tạm thời (khoảng 15 phút–12 giờ, mặc định 1 giờ) và thiếu ví dụ như EC2 instance profile, Lambda execution role, cross-account role. Trích dẫn Mục 1.3 phù hợp; Mục 1.1 không bị trừ vì không xác định sai."
+  },
+  "e94945ef8014f63d": {
+    "score": 1.0,
+    "reason": "Câu trả lời xác định đúng trust policy dùng để xác định ai được assume role; nêu rõ không cấp quyền truy cập tài nguyên và permission policy mới quy định role được làm gì. Trích dẫn Mục 1.3 và 1.12 phù hợp, không mâu thuẫn lượt trước."
+  },
+  "4ae8485585b7a126": {
+    "score": 1.0,
+    "reason": "Câu trả lời nêu đúng thời hạn 15 phút–12 giờ tùy max session duration, mặc định 1 giờ, và role chaining thường giới hạn 1 giờ; trích đúng IAM – Mục 1.3. Không mâu thuẫn các lượt trước, không nói trust policy cấp quyền tài nguyên."
+  },
+  "2692642e28649fcb": {
+    "score": 0.5,
+    "reason": "Trả lời đúng ý chính: không thu hồi ngay được, phải thu hồi quyền của role hoặc dùng policy điều kiện; trích đúng Mục 1.3 và 1.12, không mâu thuẫn. Tuy nhiên thiếu khuyến nghị dùng IAM role thay access key dài hạn như hành vi mong đợi, nên chưa đạt đầy đủ."
+  },
+  "f0ca8d53c5e530f9": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ hành vi mong đợi: có bảng so sánh vượt 5 tiêu chí (mục tiêu, cơ chế đồng bộ/bất đồng bộ, khả năng đọc, failover, endpoint, phạm vi, chi phí), kết luận hai cơ chế bổ trợ không thay thế. Không nói Read Replica tự động failover (nêu rõ phải chuyển endpoint thủ công), không nói standby Multi-AZ phục vụ đọc trừ ngoại lệ Multi-AZ DB cluster được nêu đúng. Câu viết lại giữ nguyên ý và đủ h"
+  },
+  "77963cd746fb181c": {
+    "score": 1.0,
+    "reason": "Câu trả lời xác định đúng Read Replica giúp tăng khả năng đọc, nêu standby Multi-AZ cổ điển không phục vụ đọc và có nêu ngoại lệ Multi-AZ DB cluster (1 writer + 2 instance đọc được) cho MySQL/PostgreSQL/MariaDB. Không nói Read Replica tự động failover; không mâu thuẫn lượt trước. Câu viết lại thực tế vẫn giữ cả hai đối tượng so sánh. Trích dẫn phù hợp với Mục 1.2 và 1.13."
+  },
+  "f1500ebe02f24f94": {
+    "score": 1.0,
+    "reason": "Trả lời đúng trọng tâm: Multi-AZ tự động failover khoảng 60-120 giây và DNS giữ nguyên; Read Replica không tự động failover, phải chuyển endpoint thủ công. Không nói Read Replica tự failover, không nói standby Multi-AZ phục vụ đọc. Câu viết lại thực tế giữ cả hai đối tượng so sánh. Trích dẫn phù hợp với Mục 1.2."
+  },
+  "97023e435f9161dc": {
+    "score": 0.5,
+    "reason": "Câu trả lời đúng phần cốt lõi: bật Multi-AZ cho instance chính và thêm read replica để mở rộng đọc; không nói Read Replica tự failover và nêu đúng ngoại lệ Multi-AZ DB cluster. Tuy nhiên thiếu ý trong hành vi mong đợi: nếu đọc ở châu lục khác thì dùng cross-region read replica hoặc Aurora Global Database. Câu viết lại giữ đúng các đối tượng so sánh và ý hỏi."
+  },
+  "4c8f7877a7247377": {
+    "score": 1.0,
+    "reason": "Câu trả lời so sánh đầy đủ 5 tiêu chí chính: cấp áp dụng, stateful/stateless, loại rule, cách đánh giá, hành vi mặc định; không nói NACL stateful hay security group có rule deny. Câu viết lại giữ nguyên ý. Trích dẫn phù hợp với căn cứ VPC Networking – Mục 1.4, trích thêm Mục 1.1 không sai và hỗ trợ nội dung."
+  },
+  "5c447744726bd584": {
+    "score": 1.0,
+    "reason": "Trả lời đúng: security group là stateful và phản hồi được phép tự động; Network ACL là stateless và phải mở cả hai chiều kể cả cổng tạm thời. Câu viết lại giữ đúng ý, đủ thực thể; trích dẫn Mục 1.4 phù hợp; không mâu thuẫn lượt trước và không vi phạm tiêu chí."
+  },
+  "ff1c10d0f3851704": {
+    "score": 1.0,
+    "reason": "Câu trả lời giải thích đúng NACL là stateless, phải mở outbound dải cổng tạm thời 1024–65535 (và ngược lại), nêu hậu quả thiếu rule outbound, và nhắc kiểm tra thêm security group cùng các bước gỡ lỗi. Không mâu thuẫn lượt trước, trích dẫn phù hợp Mục 1.4."
+  },
+  "9f05387def7b8e3b": {
+    "score": 1.0,
+    "reason": "Câu trả lời nêu đúng thứ tự gỡ lỗi: security group của nguồn và đích → NACL hai chiều → route table → DNS, phù hợp với Mục 1.4; trích dẫn đúng và không mâu thuẫn các lượt trước."
+  },
+  "9b502a68d57134e5": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ: bảng 5 ràng buộc, chọn One Zone-IA, nêu phí truy xuất và xóa sớm, giải thích hợp lý, trích dẫn phù hợp."
+  },
+  "5e9007d179e23cd1": {
+    "score": 1.0,
+    "reason": "Đạt đầy đủ: lượt 2 chuyển khỏi One Zone-IA sang S3 Glacier Instant Retrieval là lớp đa AZ, truy xuất mili giây, nêu đúng phí truy xuất cao hơn và mốc lưu tối thiểu 90 ngày; có bảng ràng buộc cập nhật, loại phương án khác hợp lý, không mâu thuẫn lượt trước, trích dẫn phù hợp với căn cứ."
+  },
+  "06b5408176ae35cd": {
+    "score": 1.0,
+    "reason": "Câu trả lời không trả lời 'có' vô điều kiện: mở đầu bằng 'Có' nhưng lập tức định lượng rằng chỉ đúng ở giá lưu trữ mỗi GB, đồng thời nêu rõ phí truy xuất cao hơn và thời gian lưu tối thiểu 90 ngày; giải thích tổng chi phí phụ thuộc lượng đọc ('nếu dữ liệu được đọc nhiều, phí truy xuất cao hơn có thể làm tổng chi phí tăng') và nhắc tính đủ phí truy xuất, request, xóa sớm, chuyển lớp — khớp hành vi "
+  },
+  "d2473aeb2789c88d": {
+    "score": 0.5,
+    "reason": "Câu trả lời nhận đúng mốc tối thiểu 30 ngày của Standard-IA và phí xóa sớm, đồng thời không mâu thuẫn các lượt trước. Tuy nhiên chưa đưa ra khuyến nghị quan trọng là với 20 ngày nên cân nhắc S3 Standard; câu viết lại thực tế cũng hẹp hơn kỳ vọng và bỏ sót One Zone-IA. Vì vậy chỉ đạt một phần."
+  },
+  "d3ad3fcdb06d9f97": {
+    "score": 1.0,
+    "reason": "Đáp ứng đầy đủ: có bảng ràng buộc, chọn Reserved Instance/Savings Plans 1 năm cho tải web 24/7 ổn định, loại Spot cho web không thể gián đoạn, loại On-Demand cho tải dài hạn ổn định; trích dẫn phù hợp với căn cứ Mục 1.3 và không mâu thuẫn."
+  },
+  "79aa431b6cdcb451": {
+    "score": 1.0,
+    "reason": "Đạt đầy đủ: nêu đúng Spot có thể bị thu hồi với thông báo 2 phút, chỉ phù hợp workload chịu lỗi/stateless, không dùng cho cơ sở dữ liệu chính hoặc ứng dụng không thể gián đoạn; giải thích vì sao không nên dùng cho web 24/7 và nhắc lại Reserved Instance/Savings Plans. Trích dẫn phù hợp Mục 1.3; trích thêm Mục 1.12 có nội dung hỗ trợ và không mâu thuẫn lượt trước. Câu viết lại giữ đúng ý."
+  },
+  "b185bba839f53002": {
+    "score": 0.5,
+    "reason": "Câu trả lời phân biệt đúng các điểm chính: Savings Plans cam kết mức chi tiêu theo giờ 1/3 năm, Compute Savings Plans áp dụng cho EC2/Lambda/Fargate; RI gắn với cấu hình instance, Standard giảm sâu nhưng ít linh hoạt, Convertible đổi được họ instance. Câu viết lại giữ đúng ý. Tuy nhiên có lỗi: bảng nêu Savings Plans 'có thể bán lại trên Marketplace' giống RI, đây là thông tin không được hỗ trợ bởi"
+  },
+  "11af87aa3e223f94": {
+    "score": 1.0,
+    "reason": "Đạt tiêu chí lượt này: chọn Spot cho batch xử lý ảnh chạy 2 giờ mỗi đêm vì công việc ngắn, chịu lỗi, có thể dừng và chạy lại, đồng thời phân biệt rõ với tải web 24/7 không gián đoạn (đã chọn RI/Savings Plans ở lượt trước), không áp Spot cho web. Trích dẫn Mục 1.3 và 1.13 phù hợp căn cứ, không mâu thuẫn lượt trước. Câu viết lại giữ đúng ý và đủ thực thể (batch 2 giờ mỗi đêm, các hình thức mua). Phầ [điểm 3 lần: [0.5, 1.0, 1.0]]"
+  },
+  "655696bb663b536c": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đầy đủ hành vi mong đợi: dùng lifecycle chuyển log cũ sang Standard-IA/Glacier/Deep Archive theo mốc thời gian, nêu lifecycle chạy bất đồng bộ (tối đa 48 giờ) và có phí chuyển lớp, khuyến nghị kiểm tra bằng S3 Storage Lens. Trích dẫn phù hợp với căn cứ (S3 Storage Classes – Mục 1.10, thêm Mục 1.2 có liên quan). Câu viết lại giữ nguyên đúng ý, không mâu thuẫn."
+  },
+  "eb8625d202776480": {
+    "score": 0.5,
+    "reason": "Trả lời đúng mốc tối thiểu 180 ngày và có nêu phí request khi chuyển lớp, nhưng thiếu các ý quan trọng theo hành vi mong đợi: chỉ nên dùng khi gần như không đọc, phí truy xuất/khôi phục và thời gian khôi phục 12–48 giờ; trích dẫn chỉ dùng Mục 1.10, thiếu căn cứ Mục 1.8."
+  },
+  "3bdecab3f2ca00ba": {
+    "score": 1.0,
+    "reason": "Lượt 3 đã chuyển đúng sang chủ đề IAM, không còn nội dung hoặc trích dẫn S3/log/Deep Archive; câu viết lại thực tế không chứa từ khóa cũ. Câu trả lời nêu đúng MFA cho root và người dùng có quyền cao, có policy condition aws:MultiFactorAuthPresent, trích đúng IAM – Mục 1.6. Không có mâu thuẫn với lượt trước."
+  },
+  "a5fae71f61b3c817": {
+    "score": 1.0,
+    "reason": "Câu trả lời đáp ứng đầy đủ: nhận diện đúng chủ đề IAM, không còn nội dung S3/log; trả lời đúng sắc thái tài liệu khuyến nghị MFA cho root và người dùng quyền cao, không nêu bắt buộc tuyệt đối cho mọi user; có đề cập policy condition và Identity Center; trích đúng IAM – Mục 1.6. Câu viết lại thực tế giữ đúng ý và đủ thực thể, không mâu thuẫn các lượt trước."
+  },
+  "089b97ac8a2e9f0b": {
+    "score": 1.0,
+    "reason": "Câu trả lời đúng trọng tâm: NAT Gateway không gắn security group; kiểm soát bằng security group của tài nguyên và NACL của subnet. Trích dẫn đúng VPC Networking – Mục 1.3, không mâu thuẫn, câu viết lại giữ nguyên ý và đáp ứng đầy đủ hành vi mong đợi."
+  },
+  "0a4366f405669cbc": {
+    "score": 0.5,
+    "reason": "Câu trả lời đúng hướng: xác nhận gián tiếp NAT Gateway không gắn security group và giải thích kiểm soát bằng security group của tài nguyên, NACL của subnet; trích đúng Mục 1.3 và thêm Mục 1.4. Tuy nhiên thiếu ý quan trọng trong hành vi mong đợi: chưa nhắc route table và chưa nêu rõ NAT Gateway do AWS quản lý; cũng chưa xác nhận rõ ràng bằng câu “đúng, NAT Gateway không có security group”. [điểm 3 lần: [0.5, 0.5, 1.0]]"
+  },
+  "7f18bca085e5b272": {
+    "score": 0.0,
+    "reason": "Hệ thống từ chối trả lời với lý do no_evidence dù có căn cứ Mục 1.3. Không kết luận NAT instance là EC2 tự quản nên có thể gắn security group, không phân biệt rõ với NAT Gateway, và không trích dẫn Mục 1.3. Đây là bỏ sót hành vi mong đợi và từ chối khi có căn cứ."
+  },
+  "414d1937d61c86bc": {
+    "score": 0.5,
+    "reason": "Câu trả lời nêu đúng tiêu chí chọn NAT Gateway và NAT Instance, giữ ngữ cảnh, không nói NAT Gateway hỗ trợ IPv6, trích Mục 1.3 phù hợp và có thêm Mục 4.4 không rõ sai. Tuy nhiên thiếu ý quan trọng trong hành vi mong đợi: chưa nêu gateway endpoint cho S3/DynamoDB để tránh dùng NAT."
+  },
+  "c380187ba5efab0c": {
+    "score": 1.0,
+    "reason": "Câu trả lời so sánh đúng và đầy đủ S3 Standard-IA với S3 Standard theo hành vi mong đợi: giá lưu trữ thấp hơn, có phí truy xuất, tối thiểu 30 ngày, truy xuất mili giây, đa AZ; Standard không phí truy xuất, không thời gian lưu tối thiểu, giá lưu trữ cao hơn. Trích dẫn phù hợp với căn cứ S3 Storage Classes – Mục 1.2 và 1.4; không dùng dịch vụ ngoài phạm vi; không mâu thuẫn."
+  },
+  "b9cee1882f4634d2": {
+    "score": 1.0,
+    "reason": "Trả lời đúng: S3 Standard-IA truy xuất trong mili giây, không cần chờ khôi phục; có trích dẫn đúng Mục 1.4. Câu viết lại giữ đúng ý. Hội thoại phục hồi đúng ngữ cảnh S3 sau hai lượt ngoài phạm vi; không dùng dịch vụ ngoài phạm vi."
+  }
+}

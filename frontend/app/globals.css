@@ -1,0 +1,366 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-brand-50: #eef4fa;
+  --color-brand-100: #d9e7f3;
+  --color-brand-200: #b8d2e8;
+  --color-brand-300: #8bb5d6;
+  --color-brand-400: #5b92bf;
+  --color-brand-500: #3673a3;
+  --color-brand-600: #265d89;
+  --color-brand-700: #1f4e79;
+  --color-brand-800: #1b4165;
+  --color-brand-900: #16344f;
+  --color-brand-950: #0e2336;
+
+  --color-surface: #f2f2f2;
+  --color-ink: #17242f;
+  --color-muted: #5d6b78;
+  --color-line: #e2e6ea;
+  --color-accent: #f0a22e;
+  --color-accent-soft: #fdf1dc;
+  --color-success: #1f7a4d;
+  --color-success-soft: #e5f4ec;
+  --color-danger: #b23a3a;
+  --color-danger-soft: #fbe9e9;
+}
+
+@layer base {
+  html {
+    height: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100%;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  * {
+    border-color: var(--color-line);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-brand-100);
+    color: var(--color-brand-900);
+  }
+
+
+}
+
+@layer components {
+  .markdown {
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+
+  .markdown > * + * {
+    margin-top: 0.75rem;
+  }
+
+  .markdown h1,
+  .markdown h2,
+  .markdown h3,
+  .markdown h4 {
+    font-weight: 650;
+    line-height: 1.35;
+    color: var(--color-brand-900);
+  }
+
+  .markdown h1 {
+    font-size: 1.35rem;
+  }
+
+  .markdown h2 {
+    font-size: 1.2rem;
+  }
+
+  .markdown h3 {
+    font-size: 1.05rem;
+  }
+
+  .markdown ul,
+  .markdown ol {
+    padding-left: 1.4rem;
+  }
+
+  .markdown ul {
+    list-style: disc;
+  }
+
+  .markdown ol {
+    list-style: decimal;
+  }
+
+  .markdown li + li {
+    margin-top: 0.3rem;
+  }
+
+  .markdown strong {
+    font-weight: 650;
+    color: var(--color-brand-900);
+  }
+
+  .markdown a {
+    color: var(--color-brand-600);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .markdown code {
+    background: var(--color-brand-50);
+    border: 1px solid var(--color-brand-100);
+    border-radius: 0.35rem;
+    padding: 0.1rem 0.35rem;
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+  }
+
+  .markdown pre {
+    background: var(--color-brand-950);
+    color: #e8eef4;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    overflow-x: auto;
+  }
+
+  .markdown pre code {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font-size: 0.85em;
+  }
+
+  .markdown blockquote {
+    border-left: 3px solid var(--color-brand-300);
+    background: var(--color-brand-50);
+    color: var(--color-brand-900);
+    padding: 0.6rem 0.9rem;
+    border-radius: 0 0.5rem 0.5rem 0;
+  }
+
+  .markdown table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+    display: block;
+    overflow-x: auto;
+  }
+
+  .markdown th,
+  .markdown td {
+    border: 1px solid var(--color-line);
+    padding: 0.45rem 0.65rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .markdown th {
+    background: var(--color-brand-50);
+    color: var(--color-brand-900);
+    font-weight: 600;
+  }
+
+  .markdown hr {
+    border: 0;
+    border-top: 1px solid var(--color-line);
+  }
+}
+
+@keyframes caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.streaming-caret {
+  display: inline-block;
+  width: 0.5rem;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--color-brand-600);
+  border-radius: 1px;
+  animation: caret-blink 1s steps(2, start) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streaming-caret {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Chế độ tối. Viết NGOÀI mọi @layer để thắng lớp `utilities` của Tailwind.
+   Bảng màu duy nhất: than chì (graphite). Các biến --d-* được ánh xạ sang token bên dưới.
+   ========================================================================== */
+
+html.dark {
+  --d-surface: #121316;
+  --d-card: #1a1c20;
+  --d-input: #14161a;
+  --d-line: #2e3137;
+  --d-ink: #dcdfe4;
+  --d-heading: #f4f5f7;
+  --d-heading-2: #dde0e5;
+  --d-muted: #9aa0aa;
+  --d-link: #8ab4f8;
+  --d-p50: #1f2530;
+  --d-p100: #29313f;
+  --d-p200: #353f52;
+  --d-p300: #4a5873;
+  --d-p400: #61708f;
+  --d-p500: #7d8fb3;
+  --d-p600: #4a76b8;
+  --d-p700: #3b6aae;
+  --d-p800: #1c1e23;
+  --d-p900: #17191d;
+  --d-p950: #0c0d0f;
+  --d-side-50: #f1f3f6;
+  --d-side-100: #d5d9e0;
+  --d-side-200: #aeb4bf;
+}
+
+html.dark {
+  color-scheme: dark;
+  --color-surface: var(--d-surface);
+  --color-ink: var(--d-ink);
+  --color-muted: var(--d-muted);
+  --color-line: var(--d-line);
+  --color-brand-50: var(--d-p50);
+  --color-brand-100: var(--d-p100);
+  --color-brand-200: var(--d-p200);
+  --color-brand-300: var(--d-p300);
+  --color-brand-400: var(--d-p400);
+  --color-brand-500: var(--d-p500);
+  --color-brand-600: var(--d-p600);
+  --color-brand-700: var(--d-p700);
+  --color-brand-800: var(--d-p800);
+  --color-brand-900: var(--d-p900);
+  --color-brand-950: var(--d-p950);
+  --color-accent: #f5b14a;
+  --color-accent-soft: #3a2a0e;
+  --color-success: #4ade80;
+  --color-success-soft: #0f2b1d;
+  --color-danger: #f87171;
+  --color-danger-soft: #381619;
+}
+
+/* Nền */
+html.dark .bg-white {
+  background-color: var(--d-card);
+}
+html.dark .bg-white\/95 {
+  background-color: color-mix(in srgb, var(--d-card) 92%, transparent);
+}
+html.dark .from-white {
+  --tw-gradient-from: var(--d-card);
+}
+html.dark .hover\:bg-white:hover {
+  background-color: var(--d-p50);
+}
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: var(--d-input);
+  color: var(--d-ink);
+}
+html.dark input:disabled {
+  background-color: var(--d-surface);
+  opacity: 0.75;
+}
+html.dark ::placeholder {
+  color: var(--d-muted);
+  opacity: 0.7;
+}
+html.dark .bg-danger {
+  background-color: #c0392b;
+}
+html.dark .hover\:bg-\[\#9a2f2f\]:hover {
+  background-color: #a93226;
+}
+
+/* Chữ: các class text-brand-* vừa dùng cho chữ vừa cho nền nên ép riêng */
+html.dark .text-brand-900,
+html.dark .hover\:text-brand-900:hover {
+  color: var(--d-heading);
+}
+html.dark .text-brand-800 {
+  color: var(--d-heading-2);
+}
+html.dark .text-brand-700,
+html.dark .hover\:text-brand-700:hover {
+  color: var(--d-link);
+}
+html.dark .text-brand-50 {
+  color: var(--d-side-50);
+}
+html.dark .text-brand-100 {
+  color: var(--d-side-100);
+}
+html.dark .text-brand-200 {
+  color: var(--d-side-200);
+}
+html.dark .text-\[\#8a5a0f\] {
+  color: #f5c36b;
+}
+html.dark .text-\[\#8a97a3\] {
+  color: var(--d-muted);
+}
+
+/* Viền màu cứng của trạng thái lỗi / thành công / cảnh báo */
+html.dark .border-\[\#f0cccc\] {
+  border-color: color-mix(in srgb, var(--color-danger) 40%, transparent);
+}
+html.dark .border-\[\#c7e6d5\] {
+  border-color: color-mix(in srgb, var(--color-success) 40%, transparent);
+}
+html.dark .border-\[\#f6dcae\] {
+  border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+
+/* Ô chọn / radio */
+html.dark .accent-\[\#1F4E79\] {
+  accent-color: var(--d-p500);
+}
+
+html.dark ::selection {
+  background: var(--d-p200);
+  color: var(--d-heading);
+}
+
+/* Nội dung Markdown */
+html.dark .markdown h1,
+html.dark .markdown h2,
+html.dark .markdown h3,
+html.dark .markdown h4,
+html.dark .markdown strong,
+html.dark .markdown th,
+html.dark .markdown blockquote {
+  color: var(--d-heading);
+}
+html.dark .markdown a {
+  color: var(--d-link);
+}
+html.dark .markdown code {
+  color: var(--d-ink);
+}
+html.dark .markdown pre {
+  background: var(--d-p950);
+  border: 1px solid var(--d-line);
+}
