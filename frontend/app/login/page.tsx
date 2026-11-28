@@ -4,8 +4,8 @@ import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState, type FormEvent } from "react";
 
-import { API_URL } from "@/lib/api";
 import { Button, Input, Label } from "@/components/ui";
+import { API_URL } from "@/lib/api";
 import { createBrowserSupabase } from "@/lib/supabase/client";
 
 type Mode = "signin" | "signup" | "forgot";
@@ -16,7 +16,7 @@ function translateAuthError(message: string): string {
     return "Email hoặc mật khẩu không đúng. Bạn kiểm tra lại giúp nhé.";
   }
   if (lower.includes("email not confirmed")) {
-    return "Email chưa được xác nhận. Hãy mở hộp thư và bấm liên kết xác nhận trước khi đăng nhập.";
+    return "Email chưa được xác nhận. Hãy mở hộp thư Gmail và bấm nút kích hoạt tài khoản trước khi đăng nhập.";
   }
   if (lower.includes("user already registered")) {
     return "Email này đã có tài khoản. Hãy chuyển sang đăng nhập.";
@@ -47,9 +47,9 @@ function translateCallbackError(code: string | null): string | null {
     case "reset_link_expired":
       return "Liên kết đặt lại mật khẩu đã hết hạn hoặc đã được sử dụng. Hãy yêu cầu gửi lại.";
     case "invalid_link":
-      return "Liên kết xác thực không hợp lệ.";
+      return "Liên kết xác thực không hợp lệ hoặc đã hết hạn.";
     default:
-      return "Đăng nhập bằng Google thất bại. Vui lòng thử lại.";
+      return "Xác thực tài khoản thất bại. Vui lòng thử lại.";
   }
 }
 
@@ -60,12 +60,17 @@ function safeNext(raw: string | null): string {
   return raw;
 }
 
+const PHONE_RE = /^[0-9+\-\s()]{8,20}$/;
+
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [mode, setMode] = useState<Mode>("signin");
+  const [fullName, setFullName] = useState("");
+  const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(() =>
@@ -92,7 +97,7 @@ function LoginForm() {
     }
     const trimmedEmail = email.trim();
     if (!trimmedEmail) {
-      setError("Bạn nhập email để tiếp tục.");
+      setError("Bạn nhập địa chỉ email để tiếp tục.");
       return;
     }
 
@@ -118,8 +123,66 @@ function LoginForm() {
         }
         setNotice(
           body.message ??
-          "Nếu email tồn tại trong hệ thống, liên kết đặt lại mật khẩu đã được gửi tới hộp thư của bạn.",
+            "Nếu email tồn tại trong hệ thống, liên kết đặt lại mật khẩu đã được gửi tới hộp thư của bạn.",
         );
+      } catch {
+        setError("Không kết nối được máy chủ. Vui lòng kiểm tra backend đang chạy.");
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
+
+    if (mode === "signup") {
+      const trimmedName = fullName.trim();
+      const trimmedPhone = phone.trim();
+      if (!trimmedName) {
+        setError("Vui lòng nhập họ và tên của bạn.");
+        return;
+      }
+      if (!PHONE_RE.test(trimmedPhone)) {
+        setError("Vui lòng nhập số điện thoại hợp lệ (8–15 chữ số).");
+        return;
+      }
+      if (password.length < 6) {
+        setError("Mật khẩu cần tối thiểu 6 ký tự.");
+        return;
+      }
+      if (password !== confirmPassword) {
+        setError("Mật khẩu xác nhận không khớp với mật khẩu đã nhập.");
+        return;
+      }
+
+      setBusy(true);
+      setError(null);
+      setNotice(null);
+      try {
+        const response = await fetch(`${API_URL}/auth/signup`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            full_name: trimmedName,
+            phone: trimmedPhone,
+            email: trimmedEmail,
+            password,
+            next: nextPath,
+          }),
+        });
+        const body = (await response.json().catch(() => ({}))) as {
+          message?: string;
+          detail?: { message?: string };
+        };
+        if (!response.ok) {
+          setError(body.detail?.message ?? "Không tạo được tài khoản. Vui lòng thử lại.");
+          return;
+        }
+        setNotice(
+          body.message ??
+            "Tài khoản đã được tạo. Hãy mở hộp thư Gmail để xác nhận email trước khi đăng nhập.",
+        );
+        setPassword("");
+        setConfirmPassword("");
+        setMode("signin");
       } catch {
         setError("Không kết nối được máy chủ. Vui lòng kiểm tra backend đang chạy.");
       } finally {
@@ -137,36 +200,16 @@ function LoginForm() {
     setNotice(null);
     const supabase = createBrowserSupabase();
     try {
-      if (mode === "signin") {
-        const { error: signInError } = await supabase.auth.signInWithPassword({
-          email: trimmedEmail,
-          password,
-        });
-        if (signInError) {
-          setError(translateAuthError(signInError.message));
-          return;
-        }
-        router.replace(nextPath);
-        router.refresh();
-      } else {
-        const { data, error: signUpError } = await supabase.auth.signUp({
-          email: trimmedEmail,
-          password,
-        });
-        if (signUpError) {
-          setError(translateAuthError(signUpError.message));
-          return;
-        }
-        if (data.session) {
-          router.replace(nextPath);
-          router.refresh();
-          return;
-        }
-        setNotice(
-          "Tài khoản đã được tạo. Hãy mở hộp thư để xác nhận email, sau đó quay lại đăng nhập.",
-        );
-        setMode("signin");
+      const { error: signInError } = await supabase.auth.signInWithPassword({
+        email: trimmedEmail,
+        password,
+      });
+      if (signInError) {
+        setError(translateAuthError(signInError.message));
+        return;
       }
+      router.replace(nextPath);
+      router.refresh();
     } finally {
       setBusy(false);
     }
@@ -222,35 +265,35 @@ function LoginForm() {
         </p>
       </section>
 
-      <section className="flex h-full items-center justify-center overflow-y-auto bg-surface px-4 py-4 sm:px-6">
-        <div className="w-full max-w-[380px]">
-          <div className="mb-4 lg:hidden">
-            <div className="mx-auto w-32 overflow-hidden rounded-xl bg-brand-950">
+      <section className="flex h-full items-center justify-center overflow-y-auto bg-surface px-4 py-3 sm:px-6">
+        <div className="w-full max-w-[400px]">
+          <div className="mb-3 lg:hidden">
+            <div className="mx-auto w-28 overflow-hidden rounded-xl bg-brand-950">
               <Image
                 src="/logo.png"
                 alt="Logo AWS RAG SAA-C03"
                 width={1024}
                 height={683}
-                sizes="128px"
+                sizes="112px"
                 priority
                 className="h-auto w-full"
               />
             </div>
           </div>
 
-          <div className="rounded-2xl border border-line bg-white p-5 shadow-sm sm:p-6">
+          <div className="rounded-2xl border border-line bg-white p-4 shadow-sm sm:p-5">
             <h2 className="text-lg font-semibold tracking-tight text-brand-900">
               {mode === "signin"
                 ? "Đăng nhập để tiếp tục"
                 : mode === "signup"
-                  ? "Tạo tài khoản học tập"
+                  ? "Đăng ký tài khoản học tập"
                   : "Quên mật khẩu"}
             </h2>
             <p className="mt-0.5 text-xs text-muted">
               {mode === "signin"
                 ? "Dùng email và mật khẩu hoặc tài khoản Google của bạn."
                 : mode === "signup"
-                  ? "Chỉ cần email và mật khẩu tối thiểu 6 ký tự."
+                  ? "Điền thông tin cá nhân để nhận thư kích hoạt tài khoản qua Gmail."
                   : "Nhập email đã đăng ký để nhận liên kết đặt lại mật khẩu."}
             </p>
 
@@ -258,18 +301,17 @@ function LoginForm() {
               <div
                 role="tablist"
                 aria-label="Chọn hình thức đăng nhập"
-                className="mt-3.5 grid grid-cols-2 gap-1 rounded-lg bg-surface p-1 text-xs"
+                className="mt-3 grid grid-cols-2 gap-1 rounded-lg bg-surface p-1 text-xs"
               >
                 <button
                   role="tab"
                   aria-selected={mode === "signin"}
                   type="button"
                   onClick={() => switchMode("signin")}
-                  className={`rounded-md px-3 py-1.5 font-medium transition-colors ${
-                    mode === "signin"
-                      ? "bg-white text-brand-800 shadow-sm"
-                      : "text-muted hover:text-brand-700"
-                  }`}
+                  className={`rounded-md px-3 py-1.5 font-medium transition-colors ${mode === "signin"
+                    ? "bg-white text-brand-800 shadow-sm"
+                    : "text-muted hover:text-brand-700"
+                    }`}
                 >
                   Đăng nhập
                 </button>
@@ -278,69 +320,121 @@ function LoginForm() {
                   aria-selected={mode === "signup"}
                   type="button"
                   onClick={() => switchMode("signup")}
-                  className={`rounded-md px-3 py-1.5 font-medium transition-colors ${
-                    mode === "signup"
-                      ? "bg-white text-brand-800 shadow-sm"
-                      : "text-muted hover:text-brand-700"
-                  }`}
+                  className={`rounded-md px-3 py-1.5 font-medium transition-colors ${mode === "signup"
+                    ? "bg-white text-brand-800 shadow-sm"
+                    : "text-muted hover:text-brand-700"
+                    }`}
                 >
                   Đăng ký
                 </button>
               </div>
             ) : null}
 
-            <form onSubmit={handleSubmit} className="mt-3.5 space-y-3" noValidate>
+            <form onSubmit={handleSubmit} className="mt-3 space-y-2.5" noValidate>
+              {mode === "signup" ? (
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                  <div>
+                    <Label htmlFor="full-name">Họ và tên *</Label>
+                    <Input
+                      id="full-name"
+                      name="fullName"
+                      type="text"
+                      autoComplete="name"
+                      placeholder="Nguyễn Văn A"
+                      value={fullName}
+                      onChange={(event) => setFullName(event.target.value)}
+                      className="py-1.5 text-xs sm:text-sm"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="phone">Số điện thoại *</Label>
+                    <Input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      autoComplete="tel"
+                      inputMode="tel"
+                      placeholder="0912 345 678"
+                      value={phone}
+                      onChange={(event) => setPhone(event.target.value)}
+                      className="py-1.5 text-xs sm:text-sm"
+                      required
+                    />
+                  </div>
+                </div>
+              ) : null}
+
               <div>
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="email">Email *</Label>
                 <Input
                   id="email"
                   name="email"
                   type="email"
                   autoComplete="email"
                   inputMode="email"
-                  placeholder="ban@example.com"
+                  placeholder="ban@gmail.com"
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
-                  className="py-2"
+                  className="py-1.5 text-xs sm:text-sm"
                   required
                 />
               </div>
 
               {mode !== "forgot" ? (
-                <div>
-                  <div className="flex items-center justify-between">
-                    <Label htmlFor="password">Mật khẩu</Label>
-                    {mode === "signin" ? (
+                <div className={mode === "signup" ? "grid gap-2.5 sm:grid-cols-2" : ""}>
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <Label htmlFor="password">Mật khẩu *</Label>
+                      {mode === "signin" ? (
+                        <button
+                          type="button"
+                          onClick={() => switchMode("forgot")}
+                          className="mb-1 text-xs font-medium text-brand-700 hover:text-brand-900 hover:underline"
+                        >
+                          Quên mật khẩu?
+                        </button>
+                      ) : null}
+                    </div>
+                    <div className="relative">
+                      <Input
+                        id="password"
+                        name="password"
+                        type={showPassword ? "text" : "password"}
+                        autoComplete={mode === "signin" ? "current-password" : "new-password"}
+                        placeholder="Tối thiểu 6 ký tự"
+                        value={password}
+                        onChange={(event) => setPassword(event.target.value)}
+                        className="py-1.5 pr-12 text-xs sm:text-sm"
+                        required
+                      />
                       <button
                         type="button"
-                        onClick={() => switchMode("forgot")}
-                        className="mb-1 text-xs font-medium text-brand-700 hover:text-brand-900 hover:underline"
+                        onClick={() => setShowPassword((value) => !value)}
+                        className="absolute inset-y-0 right-0 px-2.5 text-[11px] font-medium text-brand-700 hover:text-brand-900"
+                        aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
                       >
-                        Quên mật khẩu?
+                        {showPassword ? "Ẩn" : "Hiện"}
                       </button>
-                    ) : null}
+                    </div>
                   </div>
-                  <div className="relative">
-                    <Input
-                      id="password"
-                      name="password"
-                      type={showPassword ? "text" : "password"}
-                      autoComplete={mode === "signin" ? "current-password" : "new-password"}
-                      placeholder="Tối thiểu 6 ký tự"
-                      value={password}
-                      onChange={(event) => setPassword(event.target.value)}
-                      className="py-2 pr-16"
-                      required
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword((value) => !value)}
-                      className="absolute inset-y-0 right-0 px-3 text-xs font-medium text-brand-700 hover:text-brand-900"
-                      aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
-                    >
-                      {showPassword ? "Ẩn" : "Hiện"}
-                    </button>
-                  </div>
+
+                  {mode === "signup" ? (
+                    <div>
+                      <Label htmlFor="confirm-password">Xác nhận mật khẩu *</Label>
+                      <Input
+                        id="confirm-password"
+                        name="confirmPassword"
+                        type={showPassword ? "text" : "password"}
+                        autoComplete="new-password"
+                        placeholder="Nhập lại mật khẩu"
+                        value={confirmPassword}
+                        onChange={(event) => setConfirmPassword(event.target.value)}
+                        className="py-1.5 text-xs sm:text-sm"
+                        required
+                      />
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
 
@@ -364,7 +458,7 @@ function LoginForm() {
                   : mode === "signin"
                     ? "Đăng nhập"
                     : mode === "signup"
-                      ? "Tạo tài khoản"
+                      ? "Tạo tài khoản & nhận thư xác nhận"
                       : "Gửi liên kết đặt lại mật khẩu"}
               </Button>
 
@@ -380,7 +474,7 @@ function LoginForm() {
             </form>
 
             {mode !== "forgot" ? (
-              <div className="mt-3.5">
+              <div className="mt-3">
                 <div className="relative flex items-center justify-center">
                   <div className="w-full border-t border-line" />
                   <span className="bg-white px-3 text-[11px] text-muted">hoặc</span>
@@ -390,7 +484,7 @@ function LoginForm() {
                 <a
                   href={googleLoginHref}
                   aria-disabled={busy}
-                  className={`mt-3 flex w-full items-center justify-center gap-2.5 rounded-lg border border-line bg-white px-3 py-2 text-xs font-medium text-brand-900 shadow-xs transition-colors hover:bg-surface sm:text-sm ${
+                  className={`mt-2.5 flex w-full items-center justify-center gap-2.5 rounded-lg border border-line bg-white px-3 py-2 text-xs font-medium text-brand-900 shadow-xs transition-colors hover:bg-surface sm:text-sm ${
                     busy ? "pointer-events-none opacity-60" : ""
                   }`}
                 >
@@ -400,7 +494,7 @@ function LoginForm() {
               </div>
             ) : null}
           </div>
-          <p className="mt-2.5 text-center text-[11px] text-muted">
+          <p className="mt-2 text-center text-[11px] text-muted">
             Bằng việc tiếp tục, bạn đồng ý dùng tài khoản cho mục đích học tập của đồ án.
           </p>
         </div>

@@ -122,3 +122,54 @@ def test_forgot_password_sends_reset_email(monkeypatch):
 
     invalid_resp = client.post("/auth/forgot-password", json={"email": "not-an-email"})
     assert invalid_resp.status_code == 422
+
+
+def test_signup_sends_branded_confirmation_email(monkeypatch):
+    settings = _make_settings()
+    sent: list[dict[str, str]] = []
+    monkeypatch.setattr("app.api.auth_routes.get_settings", lambda: settings)
+    monkeypatch.setattr(
+        "app.api.auth_routes.generate_supabase_link_token",
+        lambda _s, **_kw: "hashed-signup-token",
+    )
+    monkeypatch.setattr(
+        "app.api.auth_routes.send_signup_confirmation_email",
+        lambda _s, *, to_email, full_name, phone, confirm_url: sent.append(
+            {
+                "to_email": to_email,
+                "full_name": full_name,
+                "phone": phone,
+                "confirm_url": confirm_url,
+            }
+        ),
+    )
+
+    client = TestClient(create_app())
+    resp = client.post(
+        "/auth/signup",
+        json={
+            "full_name": "Nguyễn Văn A",
+            "phone": "0912 345 678",
+            "email": "newstudent@gmail.com",
+            "password": "password123",
+            "next": "/chat",
+        },
+    )
+    assert resp.status_code == 201
+    assert len(sent) == 1
+    assert sent[0]["to_email"] == "newstudent@gmail.com"
+    assert sent[0]["full_name"] == "Nguyễn Văn A"
+    assert sent[0]["phone"] == "0912 345 678"
+    assert "token_hash=hashed-signup-token" in sent[0]["confirm_url"]
+    assert "type=signup" in sent[0]["confirm_url"]
+
+    bad_phone = client.post(
+        "/auth/signup",
+        json={
+            "full_name": "Nguyễn Văn A",
+            "phone": "abc",
+            "email": "newstudent@gmail.com",
+            "password": "password123",
+        },
+    )
+    assert bad_phone.status_code == 422

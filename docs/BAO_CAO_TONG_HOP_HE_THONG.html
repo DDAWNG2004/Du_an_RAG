@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Báo Cáo Tổng Hợp Hệ Thống - Chatbot RAG Luyện Thi AWS SAA-C03</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body {
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #17242f;
+      line-height: 1.58;
+      font-size: 10.5pt;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+    .cover {
+      min-height: 255mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2.5px solid #1f4e79;
+      border-radius: 12px;
+      padding: 28px 32px;
+      background: linear-gradient(180deg, #f7fafd 0%, #ffffff 45%, #eef4fa 100%);
+      page-break-after: always;
+    }
+    .cover-top {
+      text-align: center;
+      border-bottom: 2px solid #1f4e79;
+      padding-bottom: 16px;
+    }
+    .cover-top .org {
+      font-size: 11pt;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #1f4e79;
+      text-transform: uppercase;
+    }
+    .cover-top .sub-org {
+      font-size: 10pt;
+      color: #5d6b78;
+      margin-top: 4px;
+    }
+    .cover-center {
+      text-align: center;
+      margin: auto 0;
+      padding: 20px 10px;
+    }
+    .cover-badge {
+      display: inline-block;
+      background: #1f4e79;
+      color: #ffffff;
+      font-size: 9.5pt;
+      font-weight: 600;
+      padding: 6px 18px;
+      border-radius: 999px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .cover-title {
+      font-size: 23pt;
+      font-weight: 800;
+      color: #0e2336;
+      line-height: 1.28;
+      margin: 0 0 14px 0;
+    }
+    .cover-subtitle {
+      font-size: 12.5pt;
+      color: #265d89;
+      font-weight: 600;
+      max-width: 600px;
+      margin: 0 auto 24px auto;
+    }
+    .cover-highlights {
+      text-align: left;
+      max-width: 580px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #b8d2e8;
+      border-radius: 10px;
+      padding: 16px 22px;
+      box-shadow: 0 2px 8px rgba(14, 35, 54, 0.05);
+    }
+    .cover-highlights h4 {
+      margin: 0 0 8px 0;
+      color: #1f4e79;
+      font-size: 10.5pt;
+      text-transform: uppercase;
+    }
+    .cover-highlights ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 9.8pt;
+      color: #17242f;
+    }
+    .cover-highlights li + li {
+      margin-top: 5px;
+    }
+    .cover-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1px solid #b8d2e8;
+      padding-top: 14px;
+      font-size: 9.5pt;
+      color: #5d6b78;
+    }
+    .page-break {
+      display: none;
+    }
+    h1.chapter {
+      break-before: page;
+      page-break-before: always;
+      font-size: 16pt;
+      font-weight: 800;
+      color: #0e2336;
+      background: #eef4fa;
+      border-left: 6px solid #1f4e79;
+      padding: 9px 14px;
+      margin: 0 0 12px 0;
+      border-radius: 0 8px 8px 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h2.section {
+      font-size: 13pt;
+      font-weight: 700;
+      color: #1f4e79;
+      border-bottom: 1.5px solid #d9e7f3;
+      padding-bottom: 4px;
+      margin: 18px 0 10px 0;
+      page-break-after: avoid;
+    }
+    h3.subsection {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #16344f;
+      margin: 14px 0 6px 0;
+      page-break-after: avoid;
+    }
+    p {
+      margin: 6px 0 10px 0;
+      text-align: justify;
+    }
+    ul, ol {
+      margin: 6px 0 10px 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9.2pt;
+      background: #eef4fa;
+      color: #16344f;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid #d9e7f3;
+    }
+    pre {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.2pt;
+      background: #0e2336;
+      color: #e8eef4;
+      padding: 9px 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      line-height: 1.36;
+      margin: 6px 0 10px 0;
+    }
+    pre code {
+      background: transparent;
+      color: inherit;
+      border: 0;
+      padding: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 9.3pt;
+    }
+    tr {
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #1f4e79;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .callout {
+      background: #f4f8fc;
+      border-left: 4px solid #265d89;
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      margin: 10px 0 14px 0;
+      page-break-inside: avoid;
+    }
+    .callout-title {
+      font-weight: 700;
+      color: #16344f;
+      margin-bottom: 4px;
+    }
+    .diagram-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fcfdff;
+      padding: 12px;
+      margin: 12px 0 16px 0;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    .diagram-caption {
+      font-size: 9pt;
+      color: #5d6b78;
+      font-style: italic;
+      margin-top: 6px;
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0;
+    }
+    .toc-list li {
+      padding: 4px 8px;
+      border-bottom: 1px dashed #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.4pt;
+    }
+    .toc-list li.toc-ch {
+      font-weight: 700;
+      color: #1f4e79;
+      background: #f4f8fc;
+      border-bottom: 1px solid #b8d2e8;
+      margin-top: 6px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 8.2pt;
+      font-weight: 600;
+      background: #e5f4ec;
+      color: #1f7a4d;
+      border: 1px solid #c7e6d5;
+    }
+    .tag-blue {
+      background: #eef4fa;
+      color: #1f4e79;
+      border-color: #b8d2e8;
+    }
+    .tag-amber {
+      background: #fdf1dc;
+      color: #8a5a0f;
+      border-color: #f6dcae;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 10px 0;
+    }
+    .stat-card {
+      border: 1px solid #b8d2e8;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #f8fbff;
+      page-break-inside: avoid;
+    }
+    .stat-card .num {
+      font-size: 16pt;
+      font-weight: 800;
+      color: #1f4e79;
+    }
+    .stat-card .lbl {
+      font-size: 9pt;
+      color: #5d6b78;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================= TRANG BÌA ======================= -->
+  <div class="cover">
+    <div class="cover-top">
+      <div class="org">Đồ Án Tốt Nghiệp Kỹ Sư Công Nghệ Thông Tin</div>
+      <div class="sub-org">Tài liệu Đặc tả Kiến trúc, Phân tích Hệ thống &amp; Giải thích Mã nguồn Toàn diện</div>
+    </div>
+
+    <div class="cover-center">
+      <div class="cover-badge">Tài liệu Kỹ thuật Tổng hợp (Full System Report)</div>
+      <h1 class="cover-title">HỆ THỐNG CHATBOT RAG HỖ TRỢ TỰ HỌC VÀ LUYỆN THI CHỨNG CHỈ AWS SAA-C03</h1>
+      <div class="cover-subtitle">
+        Kiến trúc 3 tầng Next.js 16 (App Router) – FastAPI (Python 3.11) – Supabase PostgreSQL (pgvector &amp; pg_trgm),
+        Truy hồi lai đa nhánh (Hybrid RRF + Multilingual Cross-Encoder Reranker) &amp; Sinh văn bản có kiểm chứng trích dẫn với DeepSeek
+      </div>
+
+      <div class="cover-highlights">
+        <h4>Phạm vi nội dung tài liệu báo cáo:</h4>
+        <ul>
+          <li><strong>Chương 1 – Tổng quan hệ thống:</strong> Mục tiêu, phạm vi, đối chiếu 13 nhược điểm W1–W13 và quy mô kho dữ liệu thực tế.</li>
+          <li><strong>Chương 2 – Phân tích hệ thống &amp; Use Case:</strong> Tác nhân, sơ đồ Use Case tổng thể và đặc tả chi tiết 10 nhóm Use Case nghiệp vụ.</li>
+          <li><strong>Chương 3 – Kiến trúc &amp; Giải thích công nghệ:</strong> Pipeline nạp PDF cha–con, Hybrid Search 3 nhánh, RRF, Cross-Encoder Reranker, CoT K1/K2/K3, Hậu kiểm trích dẫn, Query Rewriting, SSE Streaming, Google OAuth 2.0 &amp; SMTP.</li>
+          <li><strong>Chương 4 – Thiết kế Cơ sở dữ liệu:</strong> Chi tiết 8 bảng PostgreSQL, chỉ mục HNSW/GIN, chính sách bảo mật RLS và 8 tệp Migration SQL.</li>
+          <li><strong>Chương 5 – Giải thích Cấu trúc &amp; Toàn bộ File Code:</strong> Giải thích chi tiết từng thư mục và từng tệp mã nguồn (Backend, Frontend, Ingestion, Prompts, Evaluation, Scripts, Tests).</li>
+          <li><strong>Chương 6 – Kết quả thực nghiệm &amp; Hướng dẫn vận hành:</strong> Số liệu Benchmark truy hồi, sinh câu trả lời và quy trình triển khai.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cover-bottom">
+      <div>
+        <strong>Kho mã nguồn:</strong> https://github.com/DDAWNG2004/Du_an_RAG<br />
+        <strong>Stack chính:</strong> Next.js 16 · FastAPI · Supabase pgvector · DeepSeek · Gemini Embedding · BGE Reranker
+      </div>
+      <div style="text-align: right;">
+        <strong>Phiên bản tài liệu:</strong> v1.0 (Full Architecture &amp; Codebase)<br />
+        <strong>Năm thực hiện:</strong> 2026
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= MỤC LỤC ======================= -->
+  <h1 class="chapter">MỤC LỤC TÀI LIỆU</h1>
+  <ul class="toc-list">
+    <li class="toc-ch"><span>CHƯƠNG 1. TỔNG QUAN HỆ THỐNG VÀ BÀI TOÁN NGHIÊN CỨU</span><span>01</span></li>
+    <li><span>1.1. Bối cảnh và mục tiêu của hệ thống Chatbot RAG AWS SAA-C03</span><span>01</span></li>
+    <li><span>1.2. Phân tích 13 nhược điểm (W1–W13) của hệ thống tham chiếu và giải pháp khắc phục</span><span>01</span></li>
+    <li><span>1.3. Quy mô kho tri thức và ngân hàng đề thi thực tế trong hệ thống</span><span>02</span></li>
+
+    <li class="toc-ch"><span>CHƯƠNG 2. PHÂN TÍCH HỆ THỐNG VÀ ĐẶC TẢ USE CASE</span><span>03</span></li>
+    <li><span>2.1. Danh sách tác nhân (Actors) và phân quyền truy cập</span><span>03</span></li>
+    <li><span>2.2. Sơ đồ Use Case tổng thể của hệ thống</span><span>03</span></li>
+    <li><span>2.3. Đặc tả chi tiết 10 nhóm Use Case (UC-01 đến UC-10)</span><span>04</span></li>
+
+    <li class="toc-ch"><span>CHƯƠNG 3. KIẾN TRÚCH HỆ THỐNG VÀ GIẢI THÍCH CÔNG NGHỆ CỐT LÕI</span><span>07</span></li>
+    <li><span>3.1. Kiến trúc 3 tầng tổng thể (3-Tier Architecture)</span><span>07</span></li>
+    <li><span>3.2. Pipeline nạp tài liệu PDF và thuật toán Chunking Cha–Con (Parent–Child Chunking)</span><span>08</span></li>
+    <li><span>3.3. Tầng Truy hồi lai 3 nhánh song song (Vector HNSW + Full-Text không dấu + Trigram)</span><span>08</span></li>
+    <li><span>3.4. Thuật toán hợp nhất Reciprocal Rank Fusion (RRF) và Cross-Encoder Reranker</span><span>09</span></li>
+    <li><span>3.5. Phân loại truy vấn, Adaptive Top-K và Mở rộng ngữ cảnh mục cha</span><span>09</span></li>
+    <li><span>3.6. Tầng Sinh câu trả lời (DeepSeek), Suy luận CoT K1/K2/K3 và Hậu kiểm trích dẫn</span><span>10</span></li>
+    <li><span>3.7. Quản lý Hội thoại đa lượt (Query Rewriting, Rolling Summary) và Streaming SSE</span><span>10</span></li>
+    <li><span>3.8. Xác thực đa phương thức (Supabase JWT, Google OAuth 2.0 HMAC, Gmail SMTP)</span><span>11</span></li>
+
+    <li class="toc-ch"><span>CHƯƠNG 4. THIẾT KẾ CƠ SỞ DỮ LIỆU VÀ LƯỢC ĐỒ MIGRATION</span><span>12</span></li>
+    <li><span>4.1. Tổng quan cơ sở dữ liệu Supabase PostgreSQL và bảo mật Row-Level Security (RLS)</span><span>12</span></li>
+    <li><span>4.2. Đặc tả chi tiết 8 bảng dữ liệu và hệ thống chỉ mục (HNSW, GIN, B-Tree)</span><span>12</span></li>
+    <li><span>4.3. Giải thích chi tiết 8 tệp Migration SQL trong thư mục supabase/migrations/</span><span>14</span></li>
+
+    <li class="toc-ch"><span>CHƯƠNG 5. GIẢI THÍCH TOÀN BỘ CẤU TRÚC THƯ MỤC VÀ CHI TIẾT TỪNG FILE CODE</span><span>15</span></li>
+    <li><span>5.1. Sơ đồ cây thư mục tổng thể của dự án</span><span>15</span></li>
+    <li><span>5.2. Giải thích các tệp cấu hình cấp gốc và thư mục config/</span><span>16</span></li>
+    <li><span>5.3. Giải thích chi tiết toàn bộ các file trong module ingestion/ (Nạp dữ liệu PDF)</span><span>17</span></li>
+    <li><span>5.4. Giải thích chi tiết toàn bộ các file trong module backend/app/ (FastAPI Server)</span><span>18</span></li>
+    <li><span>5.5. Giải thích chi tiết toàn bộ các file trong module prompts/ (Prompt Templates)</span><span>23</span></li>
+    <li><span>5.6. Giải thích chi tiết toàn bộ các file trong module frontend/ (Next.js 16 App Router)</span><span>24</span></li>
+    <li><span>5.7. Giải thích chi tiết toàn bộ các file trong evaluation/, scripts/ và tests/</span><span>27</span></li>
+
+    <li class="toc-ch"><span>CHƯƠNG 6. KẾT QUẢ KIỂM THỬ, THỰC NGHIỆM VÀ HƯỚNG DẪN VẬN HÀNH</span><span>29</span></li>
+    <li><span>6.1. Kết quả Benchmark tầng truy hồi lai (Ablation 5 cấu hình)</span><span>29</span></li>
+    <li><span>6.2. Kết quả kiểm thử tự động (Unit Tests, Integration Tests, E2E Playwright)</span><span>29</span></li>
+    <li><span>6.3. Quy trình cài đặt và khởi chạy hệ thống</span><span>30</span></li>
+  </ul>
+
+  <!-- ======================= CHƯƠNG 1 ======================= -->
+  <div class="page-break"></div>
+  <h1 class="chapter">CHƯƠNG 1. TỔNG QUAN HỆ THỐNG VÀ BÀI TOÁN NGHIÊN CỨU</h1>
+
+  <h2 class="section">1.1. Bối cảnh và mục tiêu của hệ thống Chatbot RAG AWS SAA-C03</h2>
+  <p>
+    Chứng chỉ <strong>AWS Certified Solutions Architect – Associate (SAA-C03)</strong> là một trong những chứng chỉ kiến trúc đám mây quan trọng nhất trong ngành Công nghệ Thông tin. Bài thi đòi hỏi người học không chỉ nhớ định nghĩa dịch vụ (mức nhận thức <strong>K1</strong>), hiểu sự khác biệt giữa các dịch vụ (mức <strong>K2</strong>), mà còn phải phân tích các kịch bản kiến trúc đa ràng buộc về Bảo mật, Độ kiên cường, Hiệu năng và Chi phí để chọn ra giải pháp tối ưu (mức vận dụng <strong>K3</strong>), bao gồm cả các câu hỏi chọn 1 đáp án và chọn nhiều đáp án đúng (Choose TWO / Choose THREE).
+  </p>
+  <p>
+    Các mô hình ngôn ngữ lớn (LLM) tổng quát khi trả lời độc lập thường gặp hiện tượng <em>ảo giác (hallucination)</em>, suy luận nhảy cóc ở các câu hỏi tình huống K3, hoặc trích dẫn sai nguồn tài liệu. Hệ thống <strong>Chatbot RAG luyện thi AWS SAA-C03</strong> được xây dựng theo kiến trúc <strong>Retrieval-Augmented Generation (RAG)</strong> kết hợp <strong>Hệ thống Luyện đề &amp; Quản trị Đề thi</strong> nhằm giải quyết triệt để vấn đề này: mọi câu trả lời đều dựa trên các đoạn tài liệu gốc được truy xuất chính xác tới từng mục và số trang, có hậu kiểm trích dẫn tự động và tự động từ chối trả lời khi câu hỏi nằm ngoài phạm vi hoặc không đủ bằng chứng trong kho tri thức.
+  </p>
+
+  <div class="grid-2">
+    <div class="stat-card">
+      <div class="num">1.775 Chunks &amp; 7 PDF</div>
+      <div class="lbl">Kho tri thức 545 trang (514 chunk cha + 1.261 chunk con), embedding 768 chiều không rỗng 100%</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">390 Câu hỏi &amp; 6 Đề thi</div>
+      <div class="lbl">6 bộ đề thi thử AWS SAA-C03 đầy đủ (65 câu/đề, 130 phút), hỗ trợ 4–15 đáp án (A–E+) và chọn nhiều đáp án đúng</div>
+    </div>
+  </div>
+
+  <h2 class="section">1.2. Phân tích 13 nhược điểm (W1–W13) của hệ thống tham chiếu và giải pháp khắc phục</h2>
+  <p>
+    Hệ thống kế thừa mô hình 3 tầng từ đồ án tham chiếu trước đó và được thiết kế có chủ đích để khắc phục toàn diện 13 nhược điểm kỹ thuật (ký hiệu từ <code>W1</code> đến <code>W13</code>):
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 7%;">Mã</th>
+        <th style="width: 38%;">Nhược điểm của hệ thống tham chiếu cũ</th>
+        <th style="width: 55%;">Giải pháp kỹ thuật đã triển khai trong hệ thống này</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>W1</strong></td>
+        <td>Suy luận câu hỏi tình huống K3 “nhảy cóc”, kết luận thiếu kiểm chứng</td>
+        <td>Thiết kế bộ prompt Chain-of-Thought có kiểm chứng (<code>prompts/v1/system_cot.md</code>, <code>multi_constraint.md</code>, <code>compare.md</code>) buộc phân loại K1/K2/K3, đối chiếu từng ràng buộc với bằng chứng trước khi kết luận.</td>
+      </tr>
+      <tr>
+        <td><strong>W2</strong></td>
+        <td>Mất cấu trúc bảng biểu và ngữ cảnh khi cắt nhỏ PDF</td>
+        <td>Dùng <code>pdfplumber</code> cục bộ kèm bộ trích xuất bảng sang Markdown/HTML (<code>ingestion/loaders/tables.py</code>) và kiến trúc <strong>Chunking Cha–Con</strong> (truy xuất trên chunk con 300–500 token, sinh câu trả lời trên chunk cha 800–1200 token).</td>
+      </tr>
+      <tr>
+        <td><strong>W3</strong></td>
+        <td>Cố định chỉ đưa 3 chunk vào LLM cho mọi câu hỏi</td>
+        <td>Thuật toán <strong>Adaptive Top-K</strong> (<code>backend/app/services/retrieval/topk.py</code>) tự động chọn từ 3 đến 8 chunk theo loại câu hỏi, sàn điểm tương đối 0.35 và ngân sách 6.000 token.</td>
+      </tr>
+      <tr>
+        <td><strong>W4</strong></td>
+        <td>Mỗi lượt hỏi xử lý độc lập, mất ngữ cảnh hội thoại đa lượt</td>
+        <td>Bổ sung quản lý phiên (<code>sessions</code>, <code>messages</code>), <strong>Query Rewriting</strong> viết lại câu hỏi phụ thuộc ngữ cảnh và <strong>Rolling Summary</strong> tóm tắt phần hội thoại cũ khi vượt ngưỡng token.</td>
+      </tr>
+      <tr>
+        <td><strong>W5</strong></td>
+        <td>Không hỗ trợ streaming, thời gian chờ phản hồi lâu</td>
+        <td>Triển khai <strong>Server-Sent Events (SSE)</strong> tại <code>POST /chat/stream</code> và bộ trích xuất JSON streaming theo thời gian thực (<code>streaming.py</code>) cùng hook <code>useChatStream</code> có nút dừng giữa chừng.</td>
+      </tr>
+      <tr>
+        <td><strong>W6</strong></td>
+        <td>Đánh giá chỉ dùng 1 độ đo trên bộ test nhỏ</td>
+        <td>Xây dựng khung đánh giá đa độ đo: <strong>Recall@5, MRR, nDCG@10, Latency p50/p95, TTFT p95, Citation Precision, Faithfulness</strong> trên các tập dev/test độc lập.</td>
+      </tr>
+      <tr>
+        <td><strong>W7</strong></td>
+        <td>Thiếu tìm kiếm trộn thuật ngữ Việt–Anh, reranker chỉ hỗ trợ tiếng Anh</td>
+        <td>Kết hợp tìm kiếm <strong>Trigram (<code>pg_trgm</code>)</strong> bắt thuật ngữ tiếng Anh AWS, Full-Text không dấu cho tiếng Việt và mô hình <strong>Cross-Encoder đa ngôn ngữ <code>BAAI/bge-reranker-v2-m3</code></strong> chạy cục bộ.</td>
+      </tr>
+      <tr>
+        <td><strong>W8</strong></td>
+        <td>Phân tích lỗi thiếu nhất quán giữa số nhóm khai báo và liệt kê</td>
+        <td>Chuẩn hóa phân loại lỗi và phân loại từ chối rõ ràng (<code>no_evidence</code>, <code>out_of_scope</code>, <code>schema_error</code>, <code>rerank_fallback</code>) trong báo cáo và <code>query_logs</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>W9</strong></td>
+        <td>Kho tri thức hẹp, thiếu quản lý phiên bản index</td>
+        <td>Mở rộng kho lên 7 tài liệu (545 trang, 1.775 chunk), quản lý <code>checksum</code> SHA-256 và <code>pipeline_version</code> trong bảng <code>documents</code> đảm bảo nạp idempotent.</td>
+      </tr>
+      <tr>
+        <td><strong>W10</strong></td>
+        <td>Thiếu cấu hình vector-only baseline và nghiên cứu ablation</td>
+        <td>Hỗ trợ 5 cấu hình ablation trong <code>config/retrieval.yaml</code> (<code>vector_only</code>, <code>hybrid_rrf</code>, <code>hybrid_rrf_rerank</code>, <code>hybrid_rrf_rerank_adaptive</code>, <code>..._decomposition</code>) chạy trên cùng một lệnh benchmark.</td>
+      </tr>
+      <tr>
+        <td><strong>W11</strong></td>
+        <td>So sánh mô hình thiếu kiểm soát điều kiện ngữ cảnh</td>
+        <td>Cố định snapshot ngữ cảnh truy xuất giữa các điều kiện thử nghiệm trong <code>evaluation/gen_bench.py</code> để đo chính xác tác động của prompt/model.</td>
+      </tr>
+      <tr>
+        <td><strong>W12</strong></td>
+        <td>Gọi nhầm hàm <code>ts_rank</code> của PostgreSQL là thuật toán BM25</td>
+        <td>Chuẩn hóa toàn bộ thuật ngữ trong mã nguồn, cấu hình (<code>lexical</code>) và báo cáo là <strong>PostgreSQL Full-Text Search (<code>tsvector</code> + <code>ts_rank_cd</code>)</strong>, tuyệt đối không gọi nhầm là BM25.</td>
+      </tr>
+      <tr>
+        <td><strong>W13</strong></td>
+        <td>Nguy cơ rò rỉ dữ liệu giữa kho tri thức và bộ câu hỏi kiểm thử</td>
+        <td>Cô lập thư mục <code>data/external_test/</code> ngay ở tầng PDF loader (<code>pdf_loader.py</code> từ chối nạp mọi tệp trong <code>external_test</code>), đồng thời tự biên soạn bộ câu hỏi đánh giá độc lập.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">1.3. Quy mô kho tri thức và ngân hàng đề thi thực tế trong hệ thống</h2>
+  <ul>
+    <li><strong>Kho tài liệu RAG (Bảng <code>documents</code> &amp; <code>chunks</code>):</strong> 7 tài liệu PDF chuyên sâu về AWS SAA-C03 với tổng cộng <strong>545 trang</strong>, được phân tách thành <strong>1.775 chunks</strong> (gồm <strong>514 chunk cha</strong> cấp mục và <strong>1.261 chunk con</strong> cấp đoạn), 100% chunk có vector embedding 768 chiều hợp lệ.</li>
+    <li><strong>Ngân hàng câu hỏi theo 4 lĩnh vực Blueprint (Bảng <code>questions</code>):</strong> 390 câu hỏi được phân loại đầy đủ 100% vào 4 miền kiến thức của AWS SAA-C03:
+      <ul>
+        <li><em>High-Performing (Thiết kế kiến trúc hiệu năng cao):</em> 33,59%</li>
+        <li><em>Secure (Thiết kế kiến trúc bảo mật):</em> 29,74%</li>
+        <li><em>Resilient (Thiết kế kiến trúc kiên cường):</em> 26,92%</li>
+        <li><em>Cost-Optimized (Thiết kế kiến trúc tối ưu chi phí):</em> 9,74%</li>
+      </ul>
+    </li>
+    <li><strong>Hệ thống Bài test / Đề thi thử do Admin quản lý (Bảng <code>quiz_tests</code>):</strong> Gồm các bộ đề thi thử chuẩn 65 câu/đề (Test 1 đến Test 5 đã nạp sẵn trong DB và Test 6 ở dạng tệp <code>test_6.json</code> để nhập nhanh), hỗ trợ câu hỏi từ 2 đến 15 đáp án (<code>A, B, C, D, E, F...</code>), câu hỏi chọn 1 hoặc nhiều đáp án đúng, đồng hồ đếm ngược thời gian và giải thích chi tiết bằng Markdown.</li>
+  </ul>
+
+  <!-- ======================= CHƯƠNG 2 ======================= -->
+  <div class="page-break"></div>
+  <h1 class="chapter">CHƯƠNG 2. PHÂN TÍCH HỆ THỐNG VÀ ĐẶC TẢ USE CASE</h1>
+
+  <h2 class="section">2.1. Danh sách tác nhân (Actors) và phân quyền truy cập</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">Tác nhân (Actor)</th>
+        <th style="width: 20%;">Loại tác nhân</th>
+        <th style="width: 58%;">Vai trò và quyền hạn trong hệ thống</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Học viên (Student / User)</strong></td>
+        <td>Tác nhân chính (Con người)</td>
+        <td>Đăng ký, đăng nhập (Email/Mật khẩu hoặc Google Gmail), khôi phục mật khẩu, hỏi đáp RAG đa lượt có streaming, xem trích dẫn PDF đúng trang, làm bài test luyện đề có bấm giờ (1 hoặc nhiều đáp án đúng), quản lý lịch sử hội thoại &amp; lịch sử làm đề, chỉnh sửa thông tin cá nhân, đổi mật khẩu, chỉnh chế độ Sáng/Tối (Than chì)/Theo trình duyệt, xóa dữ liệu cá nhân.</td>
+      </tr>
+      <tr>
+        <td><strong>Quản trị viên (Admin)</strong></td>
+        <td>Tác nhân chính (Con người)</td>
+        <td>Kế thừa toàn bộ quyền của Học viên; được xác định qua danh sách <code>ADMIN_EMAILS</code>. Có quyền truy cập khu vực <code>/admin</code> để: (1) Quản lý bài test (tạo/sửa/xóa đề, chỉnh thời gian, thêm đáp án A–E+, chọn nhiều đáp án đúng, nhập/xuất file <code>.json</code>); (2) Quản lý tài khoản người dùng (xem, tìm kiếm, tạo tài khoản, cấp/thu hồi quyền Admin, đặt lại mật khẩu, khóa/mở khóa, xóa tài khoản); (3) Xem thống kê vận hành &amp; chi phí LLM.</td>
+      </tr>
+      <tr>
+        <td><strong>Supabase (Auth &amp; PostgreSQL)</strong></td>
+        <td>Hệ thống ngoài</td>
+        <td>Cung cấp dịch vụ xác thực JWT, quản lý người dùng qua GoTrue Admin API, và lưu trữ dữ liệu quan hệ + vector 768 chiều (<code>pgvector</code>) + tìm kiếm văn bản (<code>unaccent</code>, <code>pg_trgm</code>) với cơ chế bảo mật Row-Level Security (RLS).</td>
+      </tr>
+      <tr>
+        <td><strong>DeepSeek API &amp; Gemini API</strong></td>
+        <td>Hệ thống ngoài</td>
+        <td><strong>DeepSeek</strong> (<code>deepseek-v4-flash</code> qua giao thức tương thích OpenAI) đảm nhận toàn bộ tác vụ sinh văn bản (trả lời RAG, viết lại câu hỏi, tóm tắt hội thoại, phân loại truy vấn). <strong>Google Gemini</strong> (<code>gemini-embedding-001</code>) chỉ cung cấp vector embedding 768 chiều.</td>
+      </tr>
+      <tr>
+        <td><strong>Google OAuth 2.0 &amp; Gmail SMTP</strong></td>
+        <td>Hệ thống ngoài</td>
+        <td><strong>Google OAuth 2.0</strong> xác thực đăng nhập bằng tài khoản Gmail thật. <strong>Gmail SMTP</strong> (<code>smtp.gmail.com:587</code> với App Password) gửi email chứa liên kết đặt lại mật khẩu.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">2.2. Sơ đồ Use Case tổng thể của hệ thống</h2>
+  <div class="diagram-box">
+    <svg viewBox="0 0 820 470" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="max-height: 430px;">
+      <!-- System boundary -->
+      <rect x="170" y="15" width="480" height="440" rx="14" fill="#f8fbff" stroke="#1f4e79" stroke-width="2" stroke-dasharray="6,4" />
+      <text x="410" y="38" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#0e2336">HỆ THỐNG CHATBOT RAG LUYỆN THI AWS SAA-C03</text>
+
+      <!-- Actor: Student -->
+      <circle cx="65" cy="145" r="16" fill="#eef4fa" stroke="#1f4e79" stroke-width="2.2" />
+      <line x1="65" y1="161" x2="65" y2="205" stroke="#1f4e79" stroke-width="2.2" />
+      <line x1="40" y1="176" x2="90" y2="176" stroke="#1f4e79" stroke-width="2.2" />
+      <line x1="65" y1="205" x2="45" y2="235" stroke="#1f4e79" stroke-width="2.2" />
+      <line x1="65" y1="205" x2="85" y2="235" stroke="#1f4e79" stroke-width="2.2" />
+      <text x="65" y="254" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11.5" font-weight="700" fill="#16344f">Học viên</text>
+
+      <!-- Actor: Admin -->
+      <circle cx="65" cy="340" r="16" fill="#fdf1dc" stroke="#8a5a0f" stroke-width="2.2" />
+      <line x1="65" y1="356" x2="65" y2="395" stroke="#8a5a0f" stroke-width="2.2" />
+      <line x1="40" y1="370" x2="90" y2="370" stroke="#8a5a0f" stroke-width="2.2" />
+      <line x1="65" y1="395" x2="45" y2="422" stroke="#8a5a0f" stroke-width="2.2" />
+      <line x1="65" y1="395" x2="85" y2="422" stroke="#8a5a0f" stroke-width="2.2" />
+      <text x="65" y="440" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11.5" font-weight="700" fill="#8a5a0f">Quản trị viên</text>
+
+      <!-- Inheritance arrow Admin -> Student -->
+      <line x1="65" y1="320" x2="65" y2="262" stroke="#8a5a0f" stroke-width="1.6" stroke-dasharray="4,3" />
+      <polygon points="65,260 60,270 70,270" fill="#8a5a0f" />
+
+      <!-- External Systems on Right -->
+      <rect x="680" y="55" width="125" height="54" rx="8" fill="#eef4fa" stroke="#1f4e79" stroke-width="1.6" />
+      <text x="742" y="79" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" font-weight="700" fill="#16344f">Google OAuth 2.0</text>
+      <text x="742" y="95" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#5d6b78">&amp; Gmail SMTP</text>
+
+      <rect x="680" y="155" width="125" height="60" rx="8" fill="#eef4fa" stroke="#1f4e79" stroke-width="1.6" />
+      <text x="742" y="180" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" font-weight="700" fill="#16344f">DeepSeek LLM</text>
+      <text x="742" y="196" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#5d6b78">&amp; Gemini Embed</text>
+
+      <rect x="680" y="265" width="125" height="65" rx="8" fill="#eef4fa" stroke="#1f4e79" stroke-width="1.6" />
+      <text x="742" y="292" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" font-weight="700" fill="#16344f">Supabase Cloud</text>
+      <text x="742" y="308" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#5d6b78">Auth + pgvector</text>
+
+      <!-- Use Case Ellipses (Student) -->
+      <ellipse cx="305" cy="75" rx="110" ry="20" fill="#ffffff" stroke="#265d89" stroke-width="1.6" />
+      <text x="305" y="79" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" font-weight="600" fill="#17242f">UC-01/02: Đăng nhập Email / Google</text>
+
+      <ellipse cx="525" cy="75" rx="102" ry="20" fill="#ffffff" stroke="#265d89" stroke-width="1.6" />
+      <text x="525" y="79" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" font-weight="600" fill="#17242f">UC-03: Quên &amp; Đặt lại mật khẩu</text>
+
+      <ellipse cx="305" cy="130" rx="112" ry="21" fill="#ffffff" stroke="#265d89" stroke-width="1.6" />
+      <text x="305" y="134" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" font-weight="600" fill="#17242f">UC-04: Hỏi đáp RAG Streaming SSE</text>
+
+      <ellipse cx="530" cy="130" rx="98" ry="20" fill="#ffffff" stroke="#265d89" stroke-width="1.6" />
+      <text x="530" y="134" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" font-weight="600" fill="#17242f">Xem Trích dẫn &amp; PDF gốc</text>
+
+      <ellipse cx="305" cy="185" rx="112" ry="21" fill="#ffffff" stroke="#265d89" stroke-width="1.6" />
+      <text x="305" y="189" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" font-weight="600" fill="#17242f">UC-05: Luyện đề (Bấm giờ, Nhiều Đ/A)</text>
+
+      <ellipse cx="305" cy="240" rx="112" ry="20" fill="#ffffff" stroke="#265d89" stroke-width="1.6" />
+      <text x="305" y="244" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" font-weight="600" fill="#17242f">UC-06: Quản lý Lịch sử Chat &amp; Đề</text>
+
+      <ellipse cx="525" cy="215" rx="104" ry="22" fill="#ffffff" stroke="#265d89" stroke-width="1.6" />
+      <text x="525" y="213" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.8" font-weight="600" fill="#17242f">UC-07: Hồ sơ, Đổi MK &amp; Chế độ Tối</text>
+      <text x="525" y="226" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.8" fill="#5d6b78">(Sáng / Tối Than chì / Trình duyệt)</text>
+
+      <!-- Use Case Ellipses (Admin) -->
+      <ellipse cx="315" cy="315" rx="122" ry="22" fill="#fffaf0" stroke="#8a5a0f" stroke-width="1.7" />
+      <text x="315" y="313" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" font-weight="700" fill="#8a5a0f">UC-08: Quản lý Bài test &amp; Nhập .JSON</text>
+      <text x="315" y="326" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.8" fill="#5d6b78">(Chỉnh giờ, đáp án A–E+, nhiều đáp án đúng)</text>
+
+      <ellipse cx="315" cy="370" rx="122" ry="21" fill="#fffaf0" stroke="#8a5a0f" stroke-width="1.7" />
+      <text x="315" y="374" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" font-weight="700" fill="#8a5a0f">UC-09: Quản lý Tài khoản Người dùng</text>
+
+      <ellipse cx="315" cy="422" rx="122" ry="20" fill="#fffaf0" stroke="#8a5a0f" stroke-width="1.7" />
+      <text x="315" y="426" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" font-weight="700" fill="#8a5a0f">UC-10: Xem Thống kê Vận hành &amp; Chi phí</text>
+
+      <!-- Lines from Student -->
+      <line x1="95" y1="155" x2="195" y2="75" stroke="#265d89" stroke-width="1.3" />
+      <line x1="95" y1="162" x2="423" y2="75" stroke="#265d89" stroke-width="1.1" />
+      <line x1="95" y1="170" x2="193" y2="130" stroke="#265d89" stroke-width="1.3" />
+      <line x1="95" y1="178" x2="193" y2="185" stroke="#265d89" stroke-width="1.3" />
+      <line x1="95" y1="186" x2="193" y2="240" stroke="#265d89" stroke-width="1.3" />
+      <line x1="95" y1="192" x2="421" y2="215" stroke="#265d89" stroke-width="1.1" />
+
+      <!-- Include line UC-04 -> Citations -->
+      <line x1="417" y1="130" x2="432" y2="130" stroke="#265d89" stroke-width="1.3" stroke-dasharray="3,2" />
+
+      <!-- Lines from Admin -->
+      <line x1="95" y1="355" x2="193" y2="315" stroke="#8a5a0f" stroke-width="1.4" />
+      <line x1="95" y1="370" x2="193" y2="370" stroke="#8a5a0f" stroke-width="1.4" />
+      <line x1="95" y1="385" x2="193" y2="422" stroke="#8a5a0f" stroke-width="1.4" />
+
+      <!-- Lines to External Systems -->
+      <line x1="627" y1="75" x2="680" y2="78" stroke="#5d6b78" stroke-width="1.2" />
+      <line x1="417" y1="135" x2="680" y2="180" stroke="#5d6b78" stroke-width="1.2" />
+      <line x1="417" y1="190" x2="680" y2="288" stroke="#5d6b78" stroke-width="1.2" />
+      <line x1="437" y1="315" x2="680" y2="298" stroke="#5d6b78" stroke-width="1.2" />
+      <line x1="437" y1="370" x2="680" y2="310" stroke="#5d6b78" stroke-width="1.2" />
+    </svg>
+    <div class="diagram-caption">Hình 2.1. Sơ đồ Use Case tổng thể của hệ thống Chatbot RAG luyện thi AWS SAA-C03</div>
+  </div>
+
+  <h2 class="section">2.3. Đặc tả chi tiết 10 nhóm Use Case (UC-01 đến UC-10)</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 11%;">Mã UC</th>
+        <th style="width: 22%;">Tên Use Case &amp; Tác nhân</th>
+        <th style="width: 67%;">Luồng sự kiện chính (Main Flow) &amp; Xử lý ngoại lệ (Alternative / Exception Flows)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>UC-01</strong></td>
+        <td><strong>Đăng ký &amp; Đăng nhập Email / Mật khẩu</strong><br /><span class="tag-blue tag">Học viên / Admin</span></td>
+        <td>
+          <strong>Tiền điều kiện:</strong> Người dùng truy cập <code>/login</code> khi chưa có phiên đăng nhập.<br />
+          <strong>Luồng chính:</strong> (1) Chọn tab <em>Đăng nhập</em> hoặc <em>Đăng ký</em>; (2) Nhập Email và mật khẩu (≥ 6 ký tự); (3) Frontend gọi <code>supabase.auth.signInWithPassword()</code> hoặc <code>signUp()</code>; (4) Cookie phiên bảo mật được lưu qua <code>@supabase/ssr</code>; (5) Middleware <code>proxy.ts</code> xác thực và điều hướng vào <code>/chat</code>.<br />
+          <strong>Ngoại lệ:</strong> Sai thông tin, email chưa xác nhận hoặc vượt giới hạn tần suất được hàm <code>translateAuthError()</code> dịch sang thông báo tiếng Việt rõ ràng.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>UC-02</strong></td>
+        <td><strong>Đăng nhập bằng Google (Gmail thật)</strong><br /><span class="tag-blue tag">Học viên / Admin</span></td>
+        <td>
+          <strong>Luồng chính:</strong> (1) Người dùng bấm <em>“Tiếp tục với Google (Gmail)”</em> tại <code>/login</code>; (2) Điều hướng tới <code>GET /auth/google/login</code> trên Backend; (3) Backend tạo chuỗi <code>state</code> ký bằng HMAC-SHA256 (chứa đường dẫn <code>next</code> và thời hạn 10 phút) rồi chuyển hướng sang <code>accounts.google.com</code>; (4) Sau khi người dùng chọn tài khoản Gmail, Google gọi về <code>GET /auth/google/callback</code>; (5) Backend kiểm tra chữ ký <code>state</code>, đổi <code>code</code> lấy <code>access_token</code>, lấy thông tin email đã xác minh từ Google UserInfo; (6) Backend tự động đồng bộ/tạo người dùng trên Supabase Auth bằng <code>SUPABASE_SERVICE_ROLE_KEY</code> và sinh <code>hashed_token</code>; (7) Chuyển hướng về <code>/auth/callback</code> trên Frontend để gọi <code>verifyOtp()</code>, thiết lập cookie phiên Supabase và vào thẳng ứng dụng.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>UC-03</strong></td>
+        <td><strong>Quên mật khẩu &amp; Đặt lại mật khẩu qua Gmail SMTP</strong><br /><span class="tag-blue tag">Học viên / Admin</span></td>
+        <td>
+          <strong>Luồng chính:</strong> (1) Tại <code>/login</code>, người dùng bấm <em>“Quên mật khẩu?”</em> và nhập email; (2) Frontend gửi <code>POST /auth/forgot-password</code>; (3) Backend gọi Supabase Admin API <code>generate_link(type="recovery")</code> lấy <code>hashed_token</code>; (4) Backend kết nối trực tiếp tới máy chủ <strong>Gmail SMTP</strong> (<code>smtp.gmail.com:587</code>, STARTTLS) bằng tài khoản cấu hình và gửi email HTML tiếng Việt chứa nút <em>“Đặt mật khẩu mới”</em>; (5) Người dùng bấm liên kết trong email → qua <code>/auth/callback</code> xác thực OTP → mở trang <code>/auth/reset-password</code>; (6) Nhập mật khẩu mới + xác nhận mật khẩu → gọi <code>supabase.auth.updateUser({ password })</code> hoàn tất.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>UC-04</strong></td>
+        <td><strong>Hỏi đáp RAG đa lượt có Streaming SSE &amp; Trích dẫn PDF</strong><br /><span class="tag-blue tag">Học viên / Admin</span></td>
+        <td>
+          <strong>Luồng chính:</strong> (1) Người dùng chọn chế độ trả lời (<em>Trả lời nhanh</em> hoặc <em>Giải thích từng bước</em>), ngôn ngữ (Việt/Anh) và nhập câu hỏi tại <code>/chat</code>; (2) Frontend mở kết nối SSE tới <code>POST /chat/stream</code>; (3) Backend nạp lịch sử phiên, thực hiện <strong>Query Rewriting</strong> nếu câu hỏi phụ thuộc ngữ cảnh trước đó; (4) Tầng <strong>Hybrid Retrieval</strong> chạy 3 nhánh tìm kiếm song song → hợp nhất RRF → xếp hạng lại bằng <code>bge-reranker-v2-m3</code> → chọn Top-K thích ứng → mở rộng lên chunk cha; (5) Ghép prompt theo loại câu hỏi và stream từng token từ DeepSeek về giao diện qua sự kiện SSE <code>token</code>; (6) Khi sinh xong, thực hiện <strong>Hậu kiểm trích dẫn (Citation Verification)</strong>, phát sự kiện <code>citations</code> và <code>done</code>, lưu tin nhắn vào PostgreSQL và ghi <code>query_logs</code>.<br />
+          <strong>Mở tài liệu gốc:</strong> Khi người dùng bấm vào chip trích dẫn <code>[Tài liệu – trang N]</code>, Frontend gọi <code>GET /documents/{id}/file</code> tải blob PDF và mở ngay tại <code>#page=N</code> kèm đoạn trích nguyên văn.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>UC-05</strong></td>
+        <td><strong>Luyện đề thi thử AWS SAA-C03 (Bấm giờ, Nhiều đáp án)</strong><br /><span class="tag-blue tag">Học viên / Admin</span></td>
+        <td>
+          <strong>Luồng chính:</strong> (1) Truy cập <code>/quiz</code>, xem danh sách các bộ đề do Admin biên soạn (hiển thị thời gian làm bài, tổng số câu, số câu chọn nhiều đáp án); (2) Bấm <em>“Bắt đầu làm bài”</em> → gọi <code>GET /quiz/tests/{test_id}</code> (Backend chỉ trả danh sách phương án và số lượng đáp án cần chọn <code>max_select</code>, tuyệt đối không lộ <code>correct_answers</code>); (3) Thanh trạng thái cố định ở đầu màn hình hiển thị <strong>đồng hồ đếm ngược</strong>; câu có <code>max_select = 1</code> hiển thị Radio (<em>Chọn 1 đáp án</em>), câu có <code>max_select &gt; 1</code> hiển thị Checkbox (<em>Chọn N đáp án</em>) với đầy đủ các phương án A, B, C, D, E, F...; (4) Khi bấm <em>“Nộp bài”</em> hoặc khi <strong>hết giờ (00:00 tự động nộp bài)</strong>, Frontend gửi <code>POST /quiz/tests/{test_id}/submit</code>; (5) Backend chấm điểm (câu nhiều đáp án chỉ tính đúng khi tập đáp án chọn trùng khớp hoàn toàn với tập đáp án đúng), lưu vào <code>quiz_attempts</code> và trả kết quả kèm giải thích Markdown chi tiết cho từng câu.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>UC-06</strong></td>
+        <td><strong>Quản lý Lịch sử Hội thoại &amp; Lịch sử Làm bài</strong><br /><span class="tag-blue tag">Học viên / Admin</span></td>
+        <td>
+          <strong>Luồng chính:</strong> Tại <code>/history</code>, người dùng xem danh sách các phiên hội thoại của riêng mình (được bảo vệ bởi RLS), tìm kiếm nhanh theo tiêu đề, mở lại phiên cũ để hỏi tiếp, đổi tên tiêu đề phiên (<code>PATCH /sessions/{id}</code>) hoặc xóa phiên (<code>DELETE /sessions/{id}</code>). Lịch sử các lượt làm đề thi được liệt kê chi tiết tại <code>/quiz</code> kèm điểm số và thời gian hoàn thành.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>UC-07</strong></td>
+        <td><strong>Cài đặt Thông tin cá nhân, Mật khẩu &amp; Giao diện Sáng/Tối</strong><br /><span class="tag-blue tag">Học viên / Admin</span></td>
+        <td>
+          <strong>Luồng chính:</strong> Tại <code>/settings</code>, người dùng thực hiện 5 nhóm tác vụ: (1) <em>Thông tin cá nhân:</em> cập nhật Họ và tên hiển thị, Số điện thoại, Mục tiêu luyện thi vào hồ sơ Supabase Auth; (2) <em>Quản lý mật khẩu:</em> xác thực mật khẩu hiện tại để đổi mật khẩu mới hoặc bấm gửi nhanh email đặt lại mật khẩu; (3) <em>Giao diện hiển thị:</em> chuyển đổi tức thời giữa <strong>Chế độ sáng</strong>, <strong>Chế độ tối (bảng màu Than chì)</strong> hoặc <strong>Theo trình duyệt (System)</strong>; (4) <em>Cách trả lời của Chatbot:</em> chọn mô hình, chế độ trả lời, ngôn ngữ; (5) <em>Vùng nguy hiểm:</em> xóa toàn bộ dữ liệu cá nhân.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>UC-08</strong></td>
+        <td><strong>Quản trị Bài test &amp; Nhập đề nhanh từ file .JSON</strong><br /><span class="tag-amber tag">Quản trị viên</span></td>
+        <td>
+          <strong>Luồng chính:</strong> Tại tab <em>Quản lý bài test</em> trong <code>/admin</code>, Admin có thể: (1) <em>Tạo/Sửa bài test trực quan:</em> chỉnh tên đề, mô tả, thời gian làm bài (1–600 phút), thêm/xóa câu hỏi, mở rộng từ 2 đến 15 phương án trả lời (A → O), tích chọn 1 hoặc nhiều đáp án đúng và soạn giải thích Markdown; (2) <em>Nhập nhanh từ file <code>.json</code>:</em> tải lên tệp <code>.json</code> (như <code>test_6.json</code>) hoặc dán nội dung JSON để tạo đề hàng loạt qua <code>POST /admin/tests/import</code>; (3) Tải file <code>.json</code> mẫu, xuất đề hiện có ra <code>.json</code> hoặc xóa bài test.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>UC-09</strong></td>
+        <td><strong>Quản trị Tài khoản Người dùng</strong><br /><span class="tag-amber tag">Quản trị viên</span></td>
+        <td>
+          <strong>Luồng chính:</strong> Tại tab <em>Quản lý tài khoản</em> trong <code>/admin</code>, Admin xem tổng quan số lượng tài khoản, tìm kiếm/lọc theo vai trò và trạng thái; xem thống kê số phiên hỏi đáp &amp; số lượt làm đề của từng học viên; tạo tài khoản mới (<code>POST /admin/users</code>); chỉnh sửa hồ sơ, đặt lại mật khẩu, cấp/thu hồi quyền Quản trị viên (tự động đồng bộ vào <code>ADMIN_EMAILS</code>), khóa/mở khóa đăng nhập (<code>PATCH /admin/users/{id}</code>) hoặc xóa tài khoản (<code>DELETE /admin/users/{id}</code>). Hệ thống có chốt chặn an toàn ngăn Admin tự xóa, tự khóa hoặc tự hạ quyền của chính mình.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>UC-10</strong></td>
+        <td><strong>Theo dõi Thống kê Vận hành &amp; Chi phí</strong><br /><span class="tag-amber tag">Quản trị viên</span></td>
+        <td>
+          <strong>Luồng chính:</strong> Tại tab <em>Thống kê vận hành</em> trong <code>/admin</code>, Admin chọn kỳ thống kê (7 / 30 / 90 ngày) để theo dõi 6 chỉ số KPI tổng hợp (Số câu hỏi/tài liệu/chunk trong kho, Số lượt hỏi &amp; phiên, Chi phí ước tính USD, Tỷ lệ từ chối &amp; tỷ lệ lỗi, Độ trễ phản hồi p50/p95, TTFT p95) và bảng phân tích hoạt động chi tiết theo từng ngày từ bảng <code>query_logs</code>.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ======================= CHƯƠNG 3 ======================= -->
+  <div class="page-break"></div>
+  <h1 class="chapter">CHƯƠNG 3. KIẾN TRÚCH HỆ THỐNG VÀ GIẢI THÍCH CÔNG NGHỆ CỐT LÕI</h1>
+
+  <h2 class="section">3.1. Kiến trúc 3 tầng tổng thể (3-Tier Architecture)</h2>
+  <p>
+    Hệ thống được thiết kế theo kiến trúc 3 tầng tách biệt rõ ràng giữa Giao diện người dùng (Presentation Tier), Tầng điều phối nghiệp vụ &amp; AI/RAG (Application Tier) và Tầng lưu trữ dữ liệu &amp; Xác thực (Data &amp; Auth Tier):
+  </p>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 820 340" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+      <!-- Tier 1: Frontend -->
+      <rect x="15" y="20" width="215" height="300" rx="10" fill="#eef4fa" stroke="#1f4e79" stroke-width="2" />
+      <text x="122" y="44" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#0e2336">TẦNG 1: FRONTEND</text>
+      <text x="122" y="60" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#265d89">Next.js 16 (App Router) + TS</text>
+
+      <rect x="30" y="75" width="185" height="42" rx="6" fill="#ffffff" stroke="#8bb5d6" />
+      <text x="122" y="94" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" font-weight="600" fill="#17242f">Màn hình: /login, /chat, /quiz</text>
+      <text x="122" y="108" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9" fill="#5d6b78">/history, /settings, /admin</text>
+
+      <rect x="30" y="128" width="185" height="42" rx="6" fill="#ffffff" stroke="#8bb5d6" />
+      <text x="122" y="147" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" font-weight="600" fill="#17242f">useChatStream (SSE Client)</text>
+      <text x="122" y="161" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9" fill="#5d6b78">Markdown Sanitize + PDF Viewer</text>
+
+      <rect x="30" y="181" width="185" height="42" rx="6" fill="#ffffff" stroke="#8bb5d6" />
+      <text x="122" y="200" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" font-weight="600" fill="#17242f">AuthProvider &amp; proxy.ts</text>
+      <text x="122" y="214" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9" fill="#5d6b78">@supabase/ssr Cookie Session</text>
+
+      <rect x="30" y="234" width="185" height="42" rx="6" fill="#ffffff" stroke="#8bb5d6" />
+      <text x="122" y="253" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" font-weight="600" fill="#17242f">ThemeSync (Sáng / Tối Than chì)</text>
+      <text x="122" y="267" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9" fill="#5d6b78">Tailwind CSS v4 Custom Tokens</text>
+
+      <!-- Tier 2: Backend -->
+      <rect x="275" y="20" width="270" height="300" rx="10" fill="#f4f8fc" stroke="#1f4e79" stroke-width="2" />
+      <text x="410" y="44" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#0e2336">TẦNG 2: BACKEND (FastAPI)</text>
+      <text x="410" y="60" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#265d89">Python 3.11 + Pydantic v2 + Psycopg 3</text>
+
+      <rect x="290" y="75" width="240" height="42" rx="6" fill="#ffffff" stroke="#5b92bf" />
+      <text x="410" y="94" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" font-weight="600" fill="#17242f">API Routers &amp; Auth Verifier</text>
+      <text x="410" y="108" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.8" fill="#5d6b78">chat, auth (Google/SMTP), quiz, admin, docs</text>
+
+      <rect x="290" y="128" width="240" height="45" rx="6" fill="#ffffff" stroke="#5b92bf" />
+      <text x="410" y="146" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" font-weight="600" fill="#17242f">Conversation Service</text>
+      <text x="410" y="161" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.8" fill="#5d6b78">Query Rewriting + Rolling Summary (≤1500 tok)</text>
+
+      <rect x="290" y="183" width="240" height="58" rx="6" fill="#ffffff" stroke="#1f4e79" stroke-width="1.5" />
+      <text x="410" y="201" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#1f4e79">Hybrid Retrieval Engine</text>
+      <text x="410" y="215" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.6" fill="#17242f">Vector HNSW + Full-Text + Trigram → RRF (k=60)</text>
+      <text x="410" y="229" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.6" fill="#5d6b78">→ bge-reranker-v2-m3 (GPU) → Adaptive Top-K</text>
+
+      <rect x="290" y="251" width="240" height="54" rx="6" fill="#ffffff" stroke="#1f4e79" stroke-width="1.5" />
+      <text x="410" y="269" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#1f4e79">Verified Generation &amp; Quiz Engine</text>
+      <text x="410" y="283" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.6" fill="#17242f">CoT K1/K2/K3 Prompt + Citation Verification</text>
+      <text x="410" y="296" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.6" fill="#5d6b78">Multi-Answer Quiz Grader + JSON Importer</text>
+
+      <!-- Tier 3: Data & AI Services -->
+      <rect x="590" y="20" width="215" height="300" rx="10" fill="#eef4fa" stroke="#1f4e79" stroke-width="2" />
+      <text x="697" y="44" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#0e2336">TẦNG 3: DATA &amp; AI CLOUD</text>
+      <text x="697" y="60" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#265d89">Supabase + DeepSeek + Gemini</text>
+
+      <rect x="605" y="75" width="185" height="55" rx="6" fill="#ffffff" stroke="#8bb5d6" />
+      <text x="697" y="94" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#16344f">Supabase PostgreSQL</text>
+      <text x="697" y="108" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.5" fill="#5d6b78">pgvector (HNSW 768d) + pg_trgm</text>
+      <text x="697" y="121" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.5" fill="#5d6b78">8 Tables + Row-Level Security</text>
+
+      <rect x="605" y="140" width="185" height="42" rx="6" fill="#ffffff" stroke="#8bb5d6" />
+      <text x="697" y="158" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#16344f">DeepSeek API (OpenAI-compat)</text>
+      <text x="697" y="172" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.5" fill="#5d6b78">deepseek-v4-flash (Sinh văn bản)</text>
+
+      <rect x="605" y="192" width="185" height="42" rx="6" fill="#ffffff" stroke="#8bb5d6" />
+      <text x="697" y="210" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#16344f">Google Gemini API</text>
+      <text x="697" y="224" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.5" fill="#5d6b78">gemini-embedding-001 (768 chiều)</text>
+
+      <rect x="605" y="244" width="185" height="58" rx="6" fill="#ffffff" stroke="#8bb5d6" />
+      <text x="697" y="262" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#16344f">Supabase Auth + Google</text>
+      <text x="697" y="276" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.5" fill="#5d6b78">JWT + GoTrue Admin API</text>
+      <text x="697" y="290" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.5" fill="#5d6b78">Google OAuth 2.0 + Gmail SMTP</text>
+
+      <!-- Arrows Tier 1 <-> Tier 2 -->
+      <line x1="230" y1="115" x2="275" y2="115" stroke="#1f4e79" stroke-width="2" />
+      <polygon points="275,115 267,110 267,120" fill="#1f4e79" />
+      <line x1="275" y1="150" x2="230" y2="150" stroke="#1f4e79" stroke-width="2" />
+      <polygon points="230,150 238,145 238,155" fill="#1f4e79" />
+      <text x="252" y="106" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.2" font-weight="600" fill="#1f4e79">REST / SSE</text>
+
+      <!-- Arrows Tier 2 <-> Tier 3 -->
+      <line x1="545" y1="105" x2="590" y2="105" stroke="#1f4e79" stroke-width="2" />
+      <polygon points="590,105 582,100 582,110" fill="#1f4e79" />
+      <line x1="545" y1="162" x2="590" y2="162" stroke="#1f4e79" stroke-width="2" />
+      <polygon points="590,162 582,157 582,167" fill="#1f4e79" />
+      <line x1="545" y1="213" x2="590" y2="213" stroke="#1f4e79" stroke-width="2" />
+      <polygon points="590,213 582,208 582,218" fill="#1f4e79" />
+      <line x1="545" y1="272" x2="590" y2="272" stroke="#1f4e79" stroke-width="2" />
+      <polygon points="590,272 582,267 582,277" fill="#1f4e79" />
+    </svg>
+    <div class="diagram-caption">Hình 3.1. Sơ đồ kiến trúc 3 tầng và luồng tích hợp dữ liệu của hệ thống</div>
+  </div>
+
+  <h2 class="section">3.2. Pipeline nạp tài liệu PDF và thuật toán Chunking Cha–Con (Parent–Child Chunking)</h2>
+  <p>
+    Module <code>ingestion/</code> chịu trách nhiệm chuyển đổi các tệp PDF tài liệu học tập và ngân hàng câu hỏi AWS SAA-C03 trong thư mục <code>data/raw/</code> thành cấu trúc tri thức có chỉ mục vector và từ vựng trong Supabase:
+  </p>
+  <ol>
+    <li><strong>Trích xuất văn bản &amp; bảng biểu cục bộ (<code>pdfplumber</code>):</strong> Không phụ thuộc vào dịch vụ OCR đám mây trả phí. <code>ingestion/loaders/pdf_loader.py</code> đọc từng trang, chuẩn hóa Unicode về dạng dựng sẵn <strong>NFC</strong>, khử dòng tiêu đề/chân trang lặp lại (<code>normalize.py</code>) và chuyển đổi các bảng biểu sang định dạng Markdown kèm metadata <code>{type, page, rows, cols}</code> (<code>tables.py</code>).</li>
+    <li><strong>Kiến trúc Chunking Cha–Con (<code>ingestion/chunking.py</code>):</strong>
+      <ul>
+        <li><strong>Chunk Cha (Parent Chunk, 800 – 1.200 tokens):</strong> Bao trọn toàn bộ một mục lý thuyết hoặc một khối câu hỏi kèm giải thích đầy đủ. Chunk cha dùng để <em>cung cấp ngữ cảnh rộng và liền mạch cho LLM khi sinh câu trả lời</em>.</li>
+        <li><strong>Chunk Con (Child Chunk, 300 – 500 tokens, chồng lấn ~12%):</strong> Được cắt nhỏ từ chunk cha và liên kết qua khóa ngoại <code>parent_id</code>. Chunk con có ngữ nghĩa tập trung, giúp <em>vector embedding và cross-encoder reranker đạt độ chính xác cao nhất khi truy xuất</em>.</li>
+        <li><strong>Định danh tất định (Deterministic UUIDv5):</strong> Mỗi chunk được cấp <code>chunk_id = uuid5(NAMESPACE, f"{source_key}:{section}:{index}:{sha256}")</code> giúp quá trình nạp lại hoàn toàn <em>idempotent</em> (không sinh bản ghi trùng lặp).</li>
+      </ul>
+    </li>
+    <li><strong>Sinh Embedding có Checkpoint (<code>ingestion/embeddings.py</code>):</strong> Gọi API <code>batchEmbedContents</code> của mô hình <code>gemini-embedding-001</code> (768 chiều), điều tiết tốc độ (pacing 28.000 token/phút), hỗ trợ xoay vòng nhiều API key và lưu bộ đệm tức thời ra <code>data/processed/embed_cache.json</code> để không mất dữ liệu nếu gặp giới hạn quota.</li>
+  </ol>
+
+  <h2 class="section">3.3. Tầng Truy hồi lai 3 nhánh song song (Hybrid Retrieval Engine)</h2>
+  <p>
+    Khi nhận một truy vấn, <code>RetrievalService.retrieve()</code> (trong <code>backend/app/services/retrieval/service.py</code>) thực thi <strong>3 nhánh tìm kiếm song song</strong> trên bảng <code>chunks</code> thông qua <code>ThreadPoolExecutor</code>:
+  </p>
+  <ul>
+    <li><strong>Nhánh 1 – Vector Semantic Search (<code>pgvector</code> HNSW):</strong> Nhúng truy vấn thành vector 768 chiều (<code>task_type=RETRIEVAL_QUERY</code>), tìm 50 ứng viên gần nhất theo khoảng cách Cosine (<code>1 - (embedding &lt;=&gt; query_vec) &gt;= 0.5</code>) với tham số <code>hnsw.ef_search = 100</code>. Bắt tốt các câu hỏi diễn đạt theo ý niệm hoặc đồng nghĩa.</li>
+    <li><strong>Nhánh 2 – PostgreSQL Full-Text Search không dấu (Lexical Search):</strong> Truy vấn trên cột sinh <code>search_vector_unaccented</code> (dùng extension <code>unaccent</code> + cấu hình <code>simple</code>) và chấm điểm bằng hàm <code>ts_rank_cd</code> trên chỉ mục GIN. Giải quyết triệt để trường hợp người học gõ tiếng Việt có dấu hoặc không dấu.</li>
+    <li><strong>Nhánh 3 – Trigram Technical Term Search (<code>pg_trgm</code>):</strong> Tách các thuật ngữ kỹ thuật tiếng Anh chuyên ngành AWS (ví dụ: <code>CloudFront</code>, <code>S3 Glacier</code>, <code>Aurora Serverless</code>, <code>VPC Peering</code>, <code>RAID 0</code>) và khớp trên chỉ mục GIN Trigram (<code>chunks_search_text_trgm_idx</code>). Khắc phục nhược điểm của vector search khi gặp tên riêng dịch vụ hoặc mã tham số kỹ thuật.</li>
+  </ul>
+
+  <h2 class="section">3.4. Thuật toán hợp nhất Reciprocal Rank Fusion (RRF) và Cross-Encoder Reranker</h2>
+  <p>
+    Kết quả từ 3 nhánh tìm kiếm có thang điểm khác nhau nên không cộng tuyến tính trực tiếp mà được hợp nhất bằng thuật toán <strong>Weighted Reciprocal Rank Fusion (RRF)</strong> trong <code>backend/app/services/retrieval/fusion.py</code>:
+  </p>
+  <div class="callout">
+    <div class="callout-title">Công thức hợp nhất RRF có trọng số:</div>
+    <code>score_RRF(d) = w_vector / (k + rank_vector(d)) + w_lexical / (k + rank_lexical(d)) + w_trigram / (k + rank_trigram(d))</code><br />
+    Trong đó hằng số làm mượt <code>k = 60</code>; trọng số cấu hình trong <code>config/retrieval.yaml</code>: <code>w_vector = 1.0</code>, <code>w_lexical = 0.3</code>, <code>w_trigram = 0.2</code>. Giữ lại tối đa 30 ứng viên hàng đầu để đưa vào tầng Rerank.
+  </div>
+  <p>
+    <strong>Xếp hạng lại bằng Cross-Encoder đa ngôn ngữ (<code>backend/app/services/retrieval/rerank.py</code>):</strong>
+    30 ứng viên sau RRF được chấm điểm tương tác chéo trực tiếp với câu hỏi bằng mô hình <strong><code>BAAI/bge-reranker-v2-m3</code></strong> (chạy cục bộ bằng PyTorch FP16 trên GPU NVIDIA với <code>batch_size = 16</code>, <code>max_length = 512</code>). Để đảm bảo tính sẵn sàng cao, lớp <code>TimeoutReranker</code> bọc thời gian chờ tối đa <code>3.000 ms</code>: nếu GPU bận hoặc quá hạn, hệ thống tự động <strong>fallback về thứ tự RRF</strong> và ghi cờ <code>rerank_fallback = "timeout"</code> mà không làm gián đoạn câu trả lời.
+  </p>
+
+  <h2 class="section">3.5. Phân loại truy vấn, Adaptive Top-K và Mở rộng ngữ cảnh mục cha</h2>
+  <ul>
+    <li><strong>Phân loại truy vấn 2 tầng (<code>classify.py</code>):</strong> Bộ quy tắc từ khóa/cú pháp (Heuristic) chạy trước trong &lt;1 ms để phân câu hỏi vào 1 trong 4 nhóm: <code>tra_cuu</code> (tra cứu khái niệm), <code>so_sanh</code> (so sánh dịch vụ), <code>nhieu_rang_buoc</code> (tình huống kiến trúc K3 nhiều điều kiện) hoặc <code>tron_thuat_ngu</code> (trộn Việt–Anh). Chỉ khi độ tin cậy heuristic <code>&lt; 0.6</code> mới gọi LLM nhẹ DeepSeek để phân loại.</li>
+    <li><strong>Chọn Top-K thích ứng (<code>topk.py</code>):</strong> Thay vì cố định 3 chunk, số lượng chunk đưa vào prompt thay đổi động theo loại câu hỏi: <code>tra_cuu: [3, 5]</code>, <code>so_sanh: [4, 8]</code>, <code>nhieu_rang_buoc: [5, 8]</code>, <code>tron_thuat_ngu: [4, 7]</code>, đồng thời lọc bỏ các chunk có điểm thấp hơn <code>0.35 × max_score</code> và khống chế tổng ngân sách ngữ cảnh không vượt quá <code>6.000 tokens</code>.</li>
+    <li><strong>Mở rộng mục cha (Parent Expansion) &amp; Khử trùng lặp:</strong> Nhiều chunk con cùng thuộc một mục cha được gộp lại thành văn bản hoàn chỉnh của chunk cha để LLM có đủ ngữ cảnh, trong khi vẫn giữ nguyên metadata số trang và tiêu đề của chunk con để trích dẫn chính xác.</li>
+  </ul>
+
+  <h2 class="section">3.6. Tầng Sinh câu trả lời (DeepSeek), Suy luận CoT K1/K2/K3 và Hậu kiểm trích dẫn</h2>
+  <ul>
+    <li><strong>Ghép Prompt động theo loại câu hỏi (<code>prompts.py</code>):</strong> <code>PromptLibrary</code> kết hợp <code>system_base.md</code> + <code>system_cot.md</code> (khi bật chế độ <em>Giải thích từng bước</em>) + addendum chuyên biệt (<code>compare.md</code> tạo bảng so sánh theo tiêu chí, hoặc <code>multi_constraint.md</code> tạo bảng đối chiếu từng ràng buộc kiến trúc) + quy tắc từ chối <code>abstain.md</code>.</li>
+    <li><strong>Từ chối có phân loại (Abstention Policy):</strong> Khi tài liệu truy xuất không chứa thông tin trả lời, mô hình bắt buộc đặt <code>abstained = true</code>, <code>abstain_reason = "no_evidence"</code> (hoặc <code>"out_of_scope"</code> nếu câu hỏi ngoài phạm vi AWS SAA-C03), xóa rỗng danh sách trích dẫn và gợi ý các chủ đề gần nhất có thật trong ngữ cảnh (<code>nearest_topics</code>).</li>
+    <li><strong>Hậu kiểm trích dẫn độc lập (<code>citations.py</code>):</strong> Sau khi LLM sinh câu trả lời, bộ hậu kiểm đối chiếu từng trích dẫn <code>{source, quote}</code> với danh sách chunk đã cấp trong ngữ cảnh. Các trích dẫn bịa tên tài liệu, sai số mục hoặc đoạn trích không khớp nguyên văn sẽ bị loại bỏ và ghi nhận vào <code>CitationReport</code>.</li>
+  </ul>
+
+  <h2 class="section">3.7. Quản lý Hội thoại đa lượt (Query Rewriting, Rolling Summary) và Streaming SSE</h2>
+  <ul>
+    <li><strong>Viết lại câu hỏi phụ thuộc ngữ cảnh (<code>condense.py</code>):</strong> Từ lượt hỏi thứ 2 trở đi trong một phiên, nếu câu hỏi chứa đại từ quy chiếu (<em>“nó”, “dịch vụ đó”, “còn chi phí thì sao?”</em>), hệ thống dùng prompt <code>prompts/conversation/v1/rewrite.md</code> kết hợp bản tóm tắt phiên và các lượt gần nhất để viết lại thành câu hỏi độc lập đầy đủ ngữ cảnh trước khi đưa vào tầng Retrieval.</li>
+    <li><strong>Tóm tắt cuốn chiếu (<code>summarize.py</code>) &amp; Ngân sách 1.500 Token:</strong> Khi lịch sử hội thoại dài vượt ngưỡng <code>summarize_after_messages = 8</code> tin nhắn hoặc ngân sách <code>1.500 tokens</code> (cấu hình trong <code>config/conversation.yaml</code>), các lượt cũ được tóm tắt gọn vào cột <code>sessions.summary</code> (tối đa 400 tokens), chỉ giữ nguyên văn 6 tin nhắn gần nhất.</li>
+    <li><strong>Streaming SSE (<code>sse.py</code> &amp; <code>streaming.py</code>):</strong> Endpoint <code>POST /chat/stream</code> trả luồng sự kiện chuẩn <code>text/event-stream</code> gồm: <code>event: meta</code> (thông tin phiên, truy vấn đã viết lại, loại câu hỏi) → chuỗi <code>event: token</code> (từng mảnh văn bản câu trả lời được <code>AnswerDeltaExtractor</code> bóc tách trực tiếp từ luồng JSON của DeepSeek) → <code>event: citations</code> → <code>event: done</code>.</li>
+  </ul>
+
+  <h2 class="section">3.8. Xác thực đa phương thức (Supabase JWT, Google OAuth 2.0 HMAC, Gmail SMTP)</h2>
+  <ul>
+    <li><strong>Xác thực API bằng Supabase Token Verifier (<code>core/auth.py</code>):</strong> Mọi request tới Backend đều đính kèm header <code>Authorization: Bearer &lt;access_token&gt;</code>. <code>SupabaseTokenVerifier</code> xác thực token với Supabase Auth (<code>GET /auth/v1/user</code>) và lưu bộ đệm LRU theo băm SHA-256 của token trong 60 giây để giảm độ trễ mạng.</li>
+    <li><strong>Luồng Google OAuth 2.0 không phụ thuộc trạng thái máy chủ (<code>services/auth_flows.py</code>):</strong> Sử dụng chữ ký số <code>HMAC-SHA256</code> trên tham số <code>state</code> để chống tấn công CSRF, trao đổi mã <code>code</code> trực tiếp với Google OAuth Token Endpoint, xác minh <code>email_verified == True</code> và liên kết với Supabase Auth qua Admin API <code>generate_link(type="magiclink")</code>.</li>
+    <li><strong>Khôi phục mật khẩu qua Gmail SMTP:</strong> Sử dụng thư viện chuẩn <code>smtplib.SMTP</code> kết nối TLS trên cổng <code>587</code> tới <code>smtp.gmail.com</code> bằng App Password 16 ký tự để gửi email khôi phục mật khẩu tiếng Việt tức thời.</li>
+  </ul>
+
+  <!-- ======================= CHƯƠNG 4 ======================= -->
+  <div class="page-break"></div>
+  <h1 class="chapter">CHƯƠNG 4. THIẾT KẾ CƠ SỞ DỮ LIỆU VÀ LƯỢC ĐỒ MIGRATION</h1>
+
+  <h2 class="section">4.1. Tổng quan cơ sở dữ liệu Supabase PostgreSQL và bảo mật Row-Level Security (RLS)</h2>
+  <p>
+    Hệ thống sử dụng <strong>Supabase PostgreSQL</strong> kết hợp 3 extension chuyên dụng: <code>vector</code> (pgvector cho tìm kiếm tương đồng vector 768 chiều), <code>pg_trgm</code> (chỉ mục GIN trigram cho tìm kiếm chuỗi con và thuật ngữ tiếng Anh) và <code>unaccent</code> (chuẩn hóa tiếng Việt không dấu cho Full-Text Search).
+  </p>
+  <p>
+    <strong>Nguyên tắc bảo mật bất biến (Rule #3):</strong> Toàn bộ 8 bảng trong schema <code>public</code> đều được bật <strong>Row-Level Security (<code>ALTER TABLE ... ENABLE ROW LEVEL SECURITY</code>)</strong>. Các bảng tri thức hệ thống, nhật ký và bài test giữ RLS ở trạng thái đóng mặc định đối với khóa <code>anon</code> (chỉ tầng Backend FastAPI kết nối qua <code>DATABASE_URL</code> hoặc <code>SUPABASE_SERVICE_ROLE_KEY</code> mới được đọc/ghi), trong khi bảng <code>sessions</code> và <code>messages</code> có thêm 4 policy RLS đảm bảo mỗi người dùng chỉ truy cập được đúng phiên hội thoại của chính mình (<code>auth.uid() = user_id</code>).
+  </p>
+
+  <h2 class="section">4.2. Đặc tả chi tiết 8 bảng dữ liệu và hệ thống chỉ mục</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 18%;">Tên bảng</th>
+        <th style="width: 44%;">Các cột chính &amp; Kiểu dữ liệu</th>
+        <th style="width: 38%;">Chỉ mục (Indexes) &amp; Vai trò trong hệ thống</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong><code>public.documents</code></strong></td>
+        <td>
+          <code>id</code> (uuid PK), <code>source_key</code> (text UNIQUE), <code>title</code> (text), <code>filename</code> (text), <code>version</code> (text), <code>pipeline_version</code> (text), <code>checksum</code> (text SHA-256), <code>page_count</code> (int), <code>metadata</code> (jsonb), <code>created_at</code>, <code>updated_at</code>
+        </td>
+        <td>
+          <code>documents_source_key_key</code> (UNIQUE).<br />
+          Lưu danh mục 7 tài liệu PDF gốc, kiểm tra checksum để bỏ qua tài liệu không thay đổi khi chạy lại pipeline nạp.
+        </td>
+      </tr>
+      <tr>
+        <td><strong><code>public.chunks</code></strong></td>
+        <td>
+          <code>id</code> (uuid PK), <code>document_id</code> (uuid FK → documents), <code>parent_id</code> (uuid tự tham chiếu FK → chunks), <code>chunk_index</code> (int), <code>content</code> (text), <code>token_count</code> (int), <code>page_number</code> (int), <code>section_code</code> (text), <code>section_title</code> (text), <code>kind</code> (text: <code>theory</code> / <code>question</code>), <code>embedding</code> (<strong>vector(768)</strong>), <code>search_text</code> (text generated), <code>search_vector_unaccented</code> (tsvector generated), <code>metadata</code> (jsonb)
+        </td>
+        <td>
+          • <code>chunks_embedding_hnsw_idx</code>: <strong>HNSW (<code>vector_cosine_ops</code>)</strong> cho tìm kiếm ngữ nghĩa 768 chiều.<br />
+          • <code>chunks_search_vector_unaccented_idx</code>: <strong>GIN</strong> cho Full-Text Search tiếng Việt không dấu.<br />
+          • <code>chunks_search_text_trgm_idx</code> &amp; <code>chunks_content_trgm_idx</code>: <strong>GIN (<code>gin_trgm_ops</code>)</strong> cho tìm kiếm Trigram thuật ngữ AWS.<br />
+          • <code>chunks_parent_id_idx</code>: Mở rộng nhanh từ chunk con lên chunk cha.
+        </td>
+      </tr>
+      <tr>
+        <td><strong><code>public.questions</code></strong></td>
+        <td>
+          <code>id</code> (uuid PK), <code>document_id</code> (uuid FK), <code>question_number</code> (int), <code>question</code> (text), <code>options</code> (jsonb), <code>correct_answer</code> (text), <code>explanation</code> (text), <code>domain</code> (text: 4 miền AWS), <code>topic</code> (text), <code>source</code> (text), <code>source_page</code> (int), <code>language</code> (text)
+        </td>
+        <td>
+          <code>questions_domain_idx</code> (B-Tree trên <code>domain</code>).<br />
+          Lưu 390 câu hỏi trích xuất từ tài liệu PDF gốc phục vụ thống kê theo 4 lĩnh vực Blueprint.
+        </td>
+      </tr>
+      <tr>
+        <td><strong><code>public.sessions</code></strong><br />(và <code>chat_sessions</code>)</td>
+        <td>
+          <code>id</code> (uuid PK), <code>user_id</code> (uuid NOT NULL FK → <code>auth.users</code> ON DELETE CASCADE), <code>title</code> (text), <code>summary</code> (text), <code>summary_updated_at</code> (timestamptz), <code>summary_message_count</code> (int), <code>token_count</code> (int), <code>message_count</code> (int), <code>metadata</code> (jsonb), <code>created_at</code>, <code>updated_at</code>
+        </td>
+        <td>
+          <code>sessions_user_updated_idx</code> trên <code>(user_id, updated_at DESC)</code>.<br />
+          Lưu thông tin phiên hội thoại đa lượt và bản tóm tắt cuốn chiếu (rolling summary) của từng người dùng.
+        </td>
+      </tr>
+      <tr>
+        <td><strong><code>public.messages</code></strong></td>
+        <td>
+          <code>id</code> (uuid PK), <code>session_id</code> (uuid FK → sessions ON DELETE CASCADE), <code>seq</code> (bigintลำดับ tăng dần), <code>role</code> (text: <code>user</code> / <code>assistant</code>), <code>content</code> (text), <code>rewritten_query</code> (text), <code>citations</code> (jsonb), <code>token_count</code> (int), <code>request_id</code> (text), <code>metadata</code> (jsonb), <code>created_at</code>
+        </td>
+        <td>
+          • <code>messages_session_seq_idx</code> trên <code>(session_id, seq)</code>.<br />
+          • <code>messages_session_request_uidx</code> (UNIQUE trên <code>session_id, request_id</code>) chống gửi trùng tin nhắn.
+        </td>
+      </tr>
+      <tr>
+        <td><strong><code>public.query_logs</code></strong></td>
+        <td>
+          <code>id</code> (uuid PK), <code>session_id</code> (uuid), <code>user_id</code> (uuid), <code>query</code> (text), <code>rewritten_query</code> (text), <code>query_type</code> (text), <code>prompt_version</code> (text), <code>provider</code> (text), <code>model</code> (text), <code>streaming</code> (bool), <code>abstained</code> (bool), <code>abstain_reason</code> (text), <code>status</code> (text), <code>input_tokens</code>, <code>output_tokens</code>, <code>conversation_tokens</code>, <code>cost_usd</code> (numeric), <code>ttft_ms</code>, <code>retrieval_ms</code>, <code>rerank_ms</code>, <code>generation_ms</code>, <code>total_latency_ms</code>
+        </td>
+        <td>
+          <code>query_logs_created_at_idx</code> trên <code>(created_at DESC)</code>.<br />
+          Lưu toàn bộ nhật ký vận hành, độ trễ từng chặng (Retrieval, Rerank, TTFT, Total), số token và chi phí phục vụ trang Quản trị <code>/admin</code>.
+        </td>
+      </tr>
+      <tr>
+        <td><strong><code>public.quiz_tests</code></strong></td>
+        <td>
+          <code>id</code> (uuid PK), <code>title</code> (text NOT NULL), <code>description</code> (text), <code>duration_minutes</code> (int CHECK 1..600), <code>questions</code> (jsonb NOT NULL: mảng câu hỏi với <code>options</code> A–O, <code>correct_answers</code> mảng nhiều đáp án, <code>explanation</code>, <code>domain</code>), <code>created_by</code> (uuid FK → <code>auth.users</code>), <code>created_at</code>, <code>updated_at</code>
+        </td>
+        <td>
+          <code>quiz_tests_created_idx</code> trên <code>(created_at DESC)</code>.<br />
+          Lưu các bộ đề thi thử do Admin tạo hoặc nhập từ file <code>.json</code> (hiện chứa 5 bộ đề Test 1 → Test 5 với 325 câu hỏi).
+        </td>
+      </tr>
+      <tr>
+        <td><strong><code>public.quiz_attempts</code></strong></td>
+        <td>
+          <code>id</code> (uuid PK), <code>user_id</code> (uuid NOT NULL FK → <code>auth.users</code> ON DELETE CASCADE), <code>test_id</code> (uuid FK → <code>quiz_tests</code> ON DELETE SET NULL), <code>test_title</code> (text), <code>domain</code> (text), <code>total_questions</code> (int), <code>correct_count</code> (int), <code>duration_seconds</code> (int), <code>details</code> (jsonb), <code>created_at</code>
+        </td>
+        <td>
+          <code>quiz_attempts_user_created_idx</code> trên <code>(user_id, created_at DESC)</code>.<br />
+          Lưu lịch sử từng lượt nộp bài test của học viên kèm chi tiết từng câu đã chọn và thời gian làm bài.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">4.3. Giải thích chi tiết 8 tệp Migration SQL trong thư mục supabase/migrations/</h2>
+  <ol>
+    <li><code>20261118000000_init_schema.sql</code>: Khởi tạo các extension <code>pgcrypto</code>, <code>vector</code>, <code>pg_trgm</code>; tạo khung các bảng cơ sở <code>documents</code>, <code>chunks</code> (với cột <code>embedding vector(768)</code>), <code>sessions</code>, <code>messages</code>, <code>query_logs</code> và bật RLS trên toàn bộ các bảng.</li>
+    <li><code>20261119000000_ingestion_schema.sql</code>: Mở rộng bảng <code>documents</code> và <code>chunks</code> cho pipeline nạp Giai đoạn 1 (bổ sung <code>source_key</code>, <code>checksum</code>, <code>pipeline_version</code>, <code>parent_id</code>, <code>section_code</code>, <code>kind</code>), tạo bảng <code>questions</code> và khởi tạo chỉ mục HNSW vector cosine.</li>
+    <li><code>20261121090000_retrieval_phase2.sql</code>: Kích hoạt extension <code>unaccent</code>, định nghĩa hàm <code>public.immutable_unaccent(text)</code>, thêm cột sinh tự động <code>search_text</code> và <code>search_vector_unaccented</code> vào bảng <code>chunks</code>, tạo các chỉ mục GIN cho Full-Text Search và GIN Trigram.</li>
+    <li><code>20261121120000_generation_phase3.sql</code>: Bổ sung các cột theo dõi chất lượng sinh câu trả lời vào bảng <code>query_logs</code> (<code>prompt_version</code>, <code>cost_usd</code>, <code>fallback_used</code>, <code>abstain_reason</code>, <code>citation_report</code>).</li>
+    <li><code>20261122000000_conversation_phase4.sql</code>: Nâng cấp bảng <code>sessions</code> và <code>messages</code> cho hội thoại đa lượt (thêm <code>summary</code>, <code>token_count</code>, <code>message_count</code>, <code>rewritten_query</code>, <code>request_id</code>), thêm các cột đo độ trễ chi tiết (<code>ttft_ms</code>, <code>retrieval_ms</code>, <code>rerank_ms</code>, <code>total_latency_ms</code>) vào <code>query_logs</code> và thiết lập 4 policy RLS theo <code>auth.uid()</code>.</li>
+    <li><code>20261122010000_messages_seq.sql</code>: Thêm sequence và cột <code>seq bigint</code> vào bảng <code>messages</code> để đảm bảo thứ tự tin nhắn trong phiên luôn tăng đơn điệu tuyệt đối.</li>
+    <li><code>20261124000000_quiz_phase5.sql</code>: Tạo bảng <code>public.quiz_attempts</code> lưu lịch sử làm đề của từng người dùng kèm chỉ mục <code>(user_id, created_at DESC)</code> và bật RLS.</li>
+    <li><code>20261127000000_quiz_tests_phase6.sql</code>: Tạo bảng <code>public.quiz_tests</code> lưu các bài test do Admin biên soạn (hỗ trợ chỉnh thời gian <code>duration_minutes</code>, câu hỏi nhiều đáp án A–E+ và chọn nhiều đáp án đúng trong cột JSONB <code>questions</code>), đồng thời thêm khóa ngoại <code>test_id</code> và cột <code>test_title</code> vào bảng <code>quiz_attempts</code>.</li>
+  </ol>
+
+  <!-- ======================= CHƯƠNG 5 ======================= -->
+  <div class="page-break"></div>
+  <h1 class="chapter">CHƯƠNG 5. GIẢI THÍCH TOÀN BỘ CẤU TRÚC THƯ MỤC VÀ CHI TIẾT TỪNG FILE CODE</h1>
+
+  <h2 class="section">5.1. Sơ đồ cây thư mục tổng thể của dự án</h2>
+  <pre><code>Do_An_RAG-master/
+├── .env.example                 # Mẫu khai báo biến môi trường (DeepSeek, Gemini, Supabase, Google OAuth, SMTP)
+├── pyproject.toml               # Cấu hình Ruff, Black (dòng 100 ký tự, Python 3.11) và Pytest
+├── Makefile                     # Tập lệnh tắt: make install, dev, lint, test, ingest, eval
+├── docker-compose.yml           # Cấu hình đóng gói container cho Backend (8000) và Frontend (3000)
+├── CLAUDE.md &amp; README.md        # Tài liệu quy ước kiến trúc, 13 nhược điểm W1–W13 và hướng dẫn sử dụng
+├── test_6.json                  # File JSON đề thi thử AWS SAA-C03 số 6 (65 câu) để nhập nhanh trên trang Admin
+├── config/
+│   ├── retrieval.yaml           # Toàn bộ siêu tham số tầng Hybrid Retrieval, RRF, Reranker, Adaptive Top-K
+│   ├── generation.yaml          # Cấu hình mô hình sinh DeepSeek, ngân sách ngữ cảnh 8000 token, bảng giá
+│   └── conversation.yaml        # Cấu hình hội thoại đa lượt: ngân sách 1500 token, ngưỡng tóm tắt, rewrite
+├── supabase/migrations/         # 8 tệp Migration SQL khởi tạo bảng, pgvector HNSW, GIN trigram, RLS
+├── prompts/
+│   ├── v1/                      # system_base.md, system_cot.md, compare.md, multi_constraint.md, abstain.md
+│   └── conversation/v1/         # rewrite.md (viết lại câu hỏi đa lượt), summary.md (tóm tắt cuốn chiếu)
+├── ingestion/                   # Pipeline nạp tài liệu PDF vào Supabase (Giai đoạn 1 &amp; 3)
+│   ├── loaders/                 # pdf_loader.py (pdfplumber NFC), tables.py (trích bảng sang Markdown/HTML)
+│   ├── pipeline.py, config.py, chunking.py, embeddings.py, store.py
+│   └── questions.py, sections.py, domains.py, normalize.py, tokens.py, inspect.py, answer_overrides.json
+├── backend/                     # Máy chủ API FastAPI (Python 3.11+)
+│   ├── Dockerfile, requirements.txt, requirements-retrieval.txt, requirements-dev.txt
+│   ├── app/
+│   │   ├── main.py              # Điểm khởi tạo ứng dụng FastAPI, CORS, Exception Handlers, nạp 5 Routers
+│   │   ├── core/                # config.py (Pydantic Settings), auth.py (Supabase JWT), admin.py, logging.py
+│   │   ├── api/                 # routes.py, auth_routes.py, quiz_routes.py, admin_routes.py, document_routes.py, deps.py, sse.py
+│   │   ├── models/              # schemas.py, user_schemas.py, chat_schemas.py, quiz_schemas.py, admin_schemas.py, document_schemas.py
+│   │   └── services/
+│   │       ├── chat.py, auth_flows.py, quiz.py, quiz_tests.py, admin_stats.py, admin_users.py, documents.py
+│   │       ├── retrieval/       # service.py, config.py, settings.py, embedder.py, store.py, text.py, fusion.py, rerank.py, classify.py, topk.py, decompose.py, cache.py, types.py
+│   │       ├── generation/      # service.py, config.py, settings.py, prompts.py, context.py, citations.py, schema.py, streaming.py, tokens.py, logger.py, types.py, providers/
+│   │       ├── conversation/    # config.py, context.py, condense.py, summarize.py, prompts.py
+│   │       └── sessions/        # pool.py (ConnectionPool có health-check), postgres.py, memory.py, types.py
+│   └── tests/                   # Unit tests cấp ứng dụng FastAPI (auth_flows, quiz_tests, admin_users, pool...)
+├── frontend/                    # Ứng dụng giao diện người dùng Next.js 16 (App Router) + TypeScript + Tailwind v4
+│   ├── package.json, next.config.ts, tsconfig.json, playwright.config.ts, proxy.ts
+│   ├── lib/                     # api.ts, types.ts, preferences.ts (ThemeSync Than chì), supabase/ (client, server, proxy, url)
+│   ├── hooks/                   # useChatStream.ts (quản lý luồng SSE, AbortController, cập nhật token thời gian thực)
+│   ├── components/              # AuthProvider.tsx, AppShell.tsx, AdminAccountsTab.tsx, Citations.tsx, Markdown.tsx, ui.tsx
+│   ├── app/
+│   │   ├── layout.tsx, globals.css (Dark mode Than chì), page.tsx
+│   │   ├── login/page.tsx       # Đăng nhập, Đăng ký, Quên mật khẩu, Tiếp tục với Google (Gmail)
+│   │   ├── auth/                # callback/route.ts (xác thực OTP/OAuth), reset-password/page.tsx (đặt mật khẩu mới)
+│   │   └── (app)/               # layout.tsx, chat/page.tsx, quiz/page.tsx, history/page.tsx, settings/page.tsx, admin/page.tsx
+│   └── e2e/                     # Kiểm thử đầu-cuối Playwright (global-setup.ts, phase5.spec.ts, sanitize.spec.ts)
+├── evaluation/                  # Bộ công cụ Benchmark độc lập (retrieval_bench.py, gen_bench.py, conversation_bench.py...)
+├── scripts/                     # Script tiện ích (dev.py, check_ingestion.py, apply_sql_file.py, phase4_*_check.py)
+├── public/                      # Chứa 6 tệp đề gốc (.docx) từ Test 1 đến Test 6 và test_6.json
+└── tests/                       # Bộ unit tests &amp; integration tests cho ingestion, retrieval, generation, sessions, streaming</code></pre>
+
+  <h2 class="section">5.2. Giải thích các tệp cấu hình cấp gốc và thư mục config/</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 28%;">Đường dẫn File</th>
+        <th style="width: 72%;">Chức năng và chi tiết kỹ thuật</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>.env.example</code> &amp; <code>.env</code></td>
+        <td>Khai báo toàn bộ biến môi trường cho hệ thống: khóa <code>DEEPSEEK_API_KEY</code>, <code>DEEPSEEK_BASE_URL</code>, <code>DEEPSEEK_MODEL</code> (sinh văn bản); <code>GEMINI_API_KEY</code> (embedding 768 chiều); <code>SUPABASE_URL</code>, <code>SUPABASE_ANON_KEY</code>, <code>SUPABASE_SERVICE_ROLE_KEY</code>, <code>DATABASE_URL</code> (chuỗi kết nối PostgreSQL qua IPv4 Supavisor Pooler <code>aws-0-ap-southeast-1.pooler.supabase.com:5432</code>); <code>ADMIN_EMAILS</code>; cấu hình Google OAuth (<code>GOOGLE_CLIENT_ID</code>, <code>GOOGLE_CLIENT_SECRET</code>, <code>GOOGLE_REDIRECT_URI</code>) và cấu hình Gmail SMTP (<code>SMTP_HOST</code>, <code>SMTP_PORT</code>, <code>SMTP_USER</code>, <code>SMTP_PASSWORD</code>).</td>
+      </tr>
+      <tr>
+        <td><code>pyproject.toml</code></td>
+        <td>Cấu hình chuẩn mã nguồn Python 3.11: công cụ lint <code>ruff</code> (bật các bộ quy tắc <code>E, F, I, UP, B</code>, độ dài dòng 100), công cụ định dạng <code>black</code> và cấu hình đường dẫn <code>pytest</code> (<code>testpaths = ["backend/tests", "tests"]</code>).</td>
+      </tr>
+      <tr>
+        <td><code>Makefile</code></td>
+        <td>Định nghĩa các lệnh tự động hóa: <code>make install</code> (tạo <code>.venv</code> và cài gói Python + npm), <code>make dev</code> (gọi <code>scripts/dev.py</code>), <code>make lint</code>, <code>make test</code>, <code>make ingest</code> và <code>make eval</code>.</td>
+      </tr>
+      <tr>
+        <td><code>docker-compose.yml</code></td>
+        <td>Định nghĩa 2 dịch vụ container <code>backend</code> (build từ <code>./backend</code>, cổng <code>8000:8000</code>, nạp <code>.env</code>) và <code>frontend</code> (build từ <code>./frontend</code>, cổng <code>3000:3000</code>) để triển khai nhanh trên môi trường Docker.</td>
+      </tr>
+      <tr>
+        <td><code>config/retrieval.yaml</code></td>
+        <td>Tệp cấu hình trung tâm của tầng truy hồi lai: khai báo model <code>gemini-embedding-001</code> (768 chiều), trọng số RRF (<code>vector: 1.0</code>, <code>lexical: 0.3</code>, <code>trigram: 0.2</code>, <code>k: 60</code>), cấu hình cross-encoder <code>BAAI/bge-reranker-v2-m3</code> (<code>batch_size: 16</code>, <code>timeout_ms: 3000</code>, <code>precision: fp16</code>), dải <code>top_k</code> thích ứng theo 4 loại câu hỏi và 5 profile benchmark ablation.</td>
+      </tr>
+      <tr>
+        <td><code>config/generation.yaml</code></td>
+        <td>Cấu hình tầng sinh câu trả lời: khai báo provider <code>deepseek_primary</code>, phiên bản prompt <code>v1</code>, số lần thử lại khi sai schema JSON (<code>schema_max_retries: 1</code>), ngân sách ngữ cảnh tối đa (<code>max_context_tokens: 8000</code>) và bảng giá token để tính chi phí trong <code>query_logs</code>.</td>
+      </tr>
+      <tr>
+        <td><code>config/conversation.yaml</code></td>
+        <td>Cấu hình hội thoại đa lượt: ngân sách lịch sử <code>max_history_tokens: 1500</code>, số tin nhắn giữ nguyên văn gần nhất <code>recent_messages_limit: 6</code>, ngưỡng kích hoạt tóm tắt cuốn chiếu <code>summarize_after_messages: 8</code>, thời gian chờ viết lại câu hỏi <code>rewrite_timeout_ms: 4000</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">5.3. Giải thích chi tiết toàn bộ các file trong module ingestion/ (Nạp dữ liệu PDF)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 30%;">Đường dẫn File</th>
+        <th style="width: 70%;">Các lớp (Classes), hàm (Functions) và vai trò chi tiết</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>ingestion/config.py</code></td>
+        <td>Định nghĩa hằng số <code>PIPELINE_VERSION = "1.0.1"</code>, kích thước chunk cha (800–1.200 tokens), chunk con (300–500 tokens, overlap 50 tokens), cấu hình Gemini Embedding (768 chiều, giới hạn 28.000 tokens/phút) và hàm nạp cấu hình từ biến môi trường.</td>
+      </tr>
+      <tr>
+        <td><code>ingestion/loaders/pdf_loader.py</code></td>
+        <td>Hàm <code>load_pdf_document(path)</code> và <code>discover_pdf_paths(raw_dir)</code>: dùng <code>pdfplumber</code> mở từng trang PDF, chuẩn hóa văn bản sang Unicode NFC, tách dòng, thu thập thống kê trang rỗng/trang lỗi, và <strong>tự động chặn mọi đường dẫn nằm trong <code>data/external_test</code></strong> (đảm bảo quy tắc chống rò rỉ dữ liệu W13).</td>
+      </tr>
+      <tr>
+        <td><code>ingestion/loaders/tables.py</code></td>
+        <td>Hàm <code>extract_page_tables(page)</code> và <code>table_to_markdown(rows)</code>: phát hiện các bảng biểu trên trang PDF, làm sạch từng ô, chuyển đổi sang cú pháp bảng Markdown chuẩn kèm metadata <code>{type: "table", page, rows, cols}</code> để không làm mất cấu trúc bảng (khắc phục W2).</td>
+      </tr>
+      <tr>
+        <td><code>ingestion/normalize.py</code></td>
+        <td>Hàm <code>normalize_text()</code>, <code>strip_repeating_headers_footers()</code>: chuẩn hóa khoảng trắng, xóa ký tự điều khiển ẩn, phát hiện và loại bỏ các dòng header/footer lặp lại trên nhiều trang PDF.</td>
+      </tr>
+      <tr>
+        <td><code>ingestion/sections.py</code></td>
+        <td>Hàm <code>split_into_sections(pages)</code>: phân tích cấu trúc đề mục của tài liệu lý thuyết AWS cũng như các khối <code>“Câu N:”</code> trong tài liệu ngân hàng câu hỏi, gắn mã mục (<code>section_code</code>), tiêu đề mục và dải số trang.</td>
+      </tr>
+      <tr>
+        <td><code>ingestion/questions.py</code></td>
+        <td>Hàm <code>extract_questions(sections)</code>: bóc tách có cấu trúc từng câu hỏi trắc nghiệm từ PDF thành đối tượng <code>ExtractedQuestion(question_number, question, options, correct_answer, explanation, domain, source_page)</code>; tự động tra cứu bảng bổ sung <code>answer_overrides.json</code> khi PDF gốc bị khuyết dòng đáp án.</td>
+      </tr>
+      <tr>
+        <td><code>ingestion/answer_overrides.json</code></td>
+        <td>Tệp JSON lưu đáp án bổ sung đã được kiểm chứng thủ công cho 21 câu hỏi trong PDF gốc không có dòng đáp án tường minh, giúp đạt độ phủ đáp án 100% (390/390 câu).</td>
+      </tr>
+      <tr>
+        <td><code>ingestion/domains.py</code></td>
+        <td>Hàm <code>normalize_domain(raw)</code> và từ điển <code>MISSING_DOMAIN_OVERRIDES</code>: ánh xạ mọi biến thể tên lĩnh vực tiếng Việt/tiếng Anh về đúng 4 mã chuẩn của AWS Blueprint (<code>Secure</code>, <code>Resilient</code>, <code>High-Performing</code>, <code>Cost-Optimized</code>).</td>
+      </tr>
+      <tr>
+        <td><code>ingestion/tokens.py</code></td>
+        <td>Hàm <code>estimate_tokens(text)</code>: ước lượng số lượng token cho văn bản song ngữ Việt–Anh phục vụ thuật toán chia chunk và kiểm soát hạn mức gọi API embedding.</td>
+      </tr>
+      <tr>
+        <td><code>ingestion/chunking.py</code></td>
+        <td>Hàm <code>build_parent_child_chunks(sections)</code>: thực thi thuật toán <strong>Chunking Cha–Con</strong>. Tạo bản ghi chunk cha cho toàn mục (<code>parent_id = None</code>), sau đó trượt cửa sổ (sliding window) có chồng lấn để tạo các chunk con trỏ <code>parent_id</code> về chunk cha, sinh <code>chunk_id</code> bằng UUIDv5 tất định và mã băm SHA-256.</td>
+      </tr>
+      <tr>
+        <td><code>ingestion/embeddings.py</code></td>
+        <td>Lớp <code>GeminiEmbedder</code>: gọi REST API <code>batchEmbedContents</code> của Google Gemini (<code>gemini-embedding-001</code>, <code>outputDimensionality: 768</code>), tự động xoay vòng danh sách khóa API, retry với exponential backoff khi gặp lỗi mạng, và gọi callback lưu checkpoint sau mỗi lô.</td>
+      </tr>
+      <tr>
+        <td><code>ingestion/store.py</code></td>
+        <td>Lớp <code>IngestionStore</code> (dùng <code>psycopg</code>): thực hiện ghi dữ liệu vào 3 bảng <code>documents</code>, <code>chunks</code>, <code>questions</code> trong một giao dịch (transaction) nguyên tử theo cơ chế <em>delete-and-replace theo <code>source_key</code></em>; kiểm tra toàn vẹn sau khi ghi.</td>
+      </tr>
+      <tr>
+        <td><code>ingestion/pipeline.py</code></td>
+        <td>Điểm vào CLI (<code>python -m ingestion.pipeline [--force]</code>): điều phối toàn bộ quy trình từ quét thư mục <code>data/raw/</code>, kiểm tra checksum bỏ qua tệp chưa đổi, parse PDF, chia chunk cha–con, nạp/cập nhật <code>embed_cache.json</code>, ghi vào Supabase và xuất báo cáo thống kê <code>data/processed/ingestion_stats.json</code>.</td>
+      </tr>
+      <tr>
+        <td><code>ingestion/inspect.py</code></td>
+        <td>Script khảo sát sơ bộ cấu trúc các tệp PDF trước khi nạp (đếm số trang, mật độ ký tự, số bảng biểu, phát hiện trang scan) và xuất báo cáo ra <code>docs/ingestion-analysis.md</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+  <h2 class="section">5.4. Giải thích chi tiết toàn bộ các file trong module backend/app/ (FastAPI Server)</h2>
+
+  <h3 class="subsection">5.4.1. Khởi tạo ứng dụng &amp; Tầng Core (<code>backend/app/main.py</code> &amp; <code>backend/app/core/</code>)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 32%;">Đường dẫn File</th>
+        <th style="width: 68%;">Các lớp, hàm và nhiệm vụ chi tiết</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>backend/app/main.py</code></td>
+        <td>Hàm <code>create_app() -&gt; FastAPI</code> và biến toàn cục <code>app</code>: cấu hình JSON logging, gắn <code>CORSMiddleware</code> cho phép origin <code>http://localhost:3000</code>, đăng ký 3 bộ xử lý ngoại lệ toàn cục (<code>SessionNotFound -&gt; 404</code>, <code>SessionStoreError -&gt; 503</code>, <code>LLMError -&gt; 502</code>) và kết nối 5 bộ định tuyến API: <code>router</code> (chat/sessions), <code>auth_router</code> (Google OAuth &amp; SMTP), <code>quiz_router</code> (luyện đề), <code>admin_router</code> (quản trị đề thi, tài khoản &amp; thống kê), <code>document_router</code> (tài liệu PDF).</td>
+      </tr>
+      <tr>
+        <td><code>backend/app/core/config.py</code></td>
+        <td>Lớp <code>Settings(BaseSettings)</code> và hàm <code>get_settings()</code>: đọc cấu hình từ tệp <code>.env</code> ở thư mục gốc bằng <code>pydantic-settings</code>. Cung cấp các thuộc tính kiểm tra nhanh: <code>admin_email_set</code> (tập hợp email quản trị viết thường), <code>has_gemini_api_key</code>, <code>has_deepseek_api_key</code>, <code>has_supabase_config</code>, <code>has_google_oauth</code>, <code>has_smtp_config</code>.</td>
+      </tr>
+      <tr>
+        <td><code>backend/app/core/auth.py</code></td>
+        <td>Dataclass <code>AuthUser(id, email, role)</code>, hàm <code>supabase_api_base()</code> (tự động cắt hậu tố <code>/rest/v1</code> nếu có) và lớp <code>SupabaseTokenVerifier</code>: xác thực Bearer JWT token của người dùng qua endpoint <code>GET {supabase_url}/auth/v1/user</code>, tích hợp bộ nhớ đệm có khóa luồng (thread-safe TTL cache 60 giây, tối đa 1.024 mục) để tối ưu tốc độ xác thực.</td>
+      </tr>
+      <tr>
+        <td><code>backend/app/core/admin.py</code></td>
+        <td>Hàm <code>is_admin(user: AuthUser) -&gt; bool</code>: kiểm tra địa chỉ email của người dùng đang đăng nhập có nằm trong tập <code>get_settings().admin_email_set</code> (biến môi trường <code>ADMIN_EMAILS</code>) hay không.</td>
+      </tr>
+      <tr>
+        <td><code>backend/app/core/logging.py</code></td>
+        <td>Lớp <code>JsonFormatter</code> và hàm <code>configure_logging()</code>: định dạng toàn bộ log đầu ra của Backend thành chuỗi JSON chuẩn một dòng (<code>timestamp, level, logger, message</code>), không bao giờ ghi lộ khóa API hay mật khẩu.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection">5.4.2. Tầng API Routers (<code>backend/app/api/</code>)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 32%;">Đường dẫn File</th>
+        <th style="width: 68%;">Danh sách Endpoints và xử lý nghiệp vụ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>backend/app/api/deps.py</code></td>
+        <td>Cung cấp các Dependency Injection cho FastAPI: hàm <code>api_error(status_code, code, message)</code> tạo HTTPException có cấu trúc JSON chuẩn; <code>get_current_user()</code> trích và xác thực Bearer token từ header <code>Authorization</code>; <code>get_runtime()</code> khởi tạo singleton <code>ChatService</code>.</td>
+      </tr>
+      <tr>
+        <td><code>backend/app/api/sse.py</code></td>
+        <td>Định nghĩa <code>SSE_HEADERS</code> (<code>Cache-Control: no-cache</code>, <code>X-Accel-Buffering: no</code>) và generator bất đồng bộ <code>sse_event_stream()</code> chuyển đổi luồng sự kiện từ <code>ChatService.stream_chat()</code> sang định dạng <code>event: &lt;name&gt;\ndata: &lt;json&gt;\n\n</code>, tự động phát hiện khi trình duyệt ngắt kết nối (<code>request.is_disconnected()</code>) để dừng sinh an toàn.</td>
+      </tr>
+      <tr>
+        <td><code>backend/app/api/routes.py</code></td>
+        <td>
+          Định nghĩa các tuyến chính:<br />
+          • <code>GET /health</code>: Kiểm tra trạng thái máy chủ.<br />
+          • <code>GET /me</code> &amp; <code>GET /meta</code>: Trả thông tin người dùng hiện tại (kèm cờ <code>is_admin</code>) và danh sách mô hình/chế độ trả lời/ngôn ngữ.<br />
+          • <code>POST /sessions</code>, <code>GET /sessions</code>, <code>GET /sessions/{id}</code>, <code>PATCH /sessions/{id}</code>, <code>DELETE /sessions/{id}</code>, <code>DELETE /sessions</code>, <code>GET /sessions/{id}/messages</code>: Toàn bộ CRUD phiên hội thoại và tin nhắn.<br />
+          • <code>POST /chat</code> (trả lời đồng bộ 1 lượt) và <code>POST /chat/stream</code> (trả lời streaming SSE đa lượt).
+        </td>
+      </tr>
+      <tr>
+        <td><code>backend/app/api/auth_routes.py</code></td>
+        <td>
+          Định tuyến xác thực mở rộng (tiền tố <code>/auth</code>):<br />
+          • <code>GET /auth/google/login</code>: Sinh URL ủy quyền Google OAuth 2.0 kèm <code>state</code> ký HMAC.<br />
+          • <code>GET /auth/google/callback</code>: Nhận mã <code>code</code> từ Google, lấy email người dùng, đồng bộ tài khoản Supabase và chuyển hướng về Frontend <code>/auth/callback</code>.<br />
+          • <code>POST /auth/forgot-password</code>: Sinh token khôi phục từ Supabase Admin API và gửi email đặt lại mật khẩu qua Gmail SMTP.
+        </td>
+      </tr>
+      <tr>
+        <td><code>backend/app/api/quiz_routes.py</code></td>
+        <td>
+          Định tuyến luyện đề cho học viên:<br />
+          • <code>GET /quiz/tests</code>: Liệt kê danh sách các bài test do Admin tạo.<br />
+          • <code>GET /quiz/tests/{test_id}</code>: Lấy nội dung câu hỏi và số lượng đáp án cần chọn (<code>max_select</code>) để làm bài (ẩn đáp án đúng).<br />
+          • <code>POST /quiz/tests/{test_id}/submit</code>: Chấm điểm bài test (hỗ trợ câu chọn 1 và chọn nhiều đáp án đúng), lưu lịch sử và trả giải thích chi tiết.<br />
+          • <code>GET /quiz/domains</code>, <code>POST /quiz/questions</code>, <code>POST /quiz/submit</code>, <code>GET /quiz/attempts</code>, <code>DELETE /quiz/attempts</code>: Các tuyến luyện tập theo lĩnh vực và quản lý lịch sử làm đề.
+        </td>
+      </tr>
+      <tr>
+        <td><code>backend/app/api/admin_routes.py</code></td>
+        <td>
+          Định tuyến dành riêng cho Quản trị viên (bảo vệ bởi dependency <code>require_admin</code>):<br />
+          • <code>GET /admin/stats</code>: Thống kê KPI vận hành và biểu đồ hoạt động theo ngày.<br />
+          • <code>GET /admin/tests</code>, <code>GET /admin/tests/{id}</code>, <code>POST /admin/tests</code>, <code>POST /admin/tests/import</code>, <code>PUT/PATCH /admin/tests/{id}</code>, <code>DELETE /admin/tests/{id}</code>: Quản lý trọn vòng đời bộ đề thi và nhập đề hàng loạt từ tệp <code>.json</code>.<br />
+          • <code>GET /admin/users</code>, <code>POST /admin/users</code>, <code>PATCH /admin/users/{id}</code>, <code>DELETE /admin/users/{id}</code>: Quản lý tài khoản người dùng.
+        </td>
+      </tr>
+      <tr>
+        <td><code>backend/app/api/document_routes.py</code></td>
+        <td>
+          • <code>GET /documents</code>: Liệt kê danh mục tài liệu PDF trong kho tri thức.<br />
+          • <code>GET /documents/{document_id}/file</code>: Trả luồng tệp PDF gốc (<code>application/pdf</code>) để trình duyệt mở trực tiếp tại trang được trích dẫn.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection">5.4.3. Tầng Models / Pydantic Schemas (<code>backend/app/models/</code>)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 32%;">Đường dẫn File</th>
+        <th style="width: 68%;">Các Schema dữ liệu được định nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>backend/app/models/schemas.py</code></td>
+        <td>Định nghĩa <code>HealthResponse(status="ok")</code> cho endpoint kiểm tra sức khỏe hệ thống.</td>
+      </tr>
+      <tr>
+        <td><code>backend/app/models/user_schemas.py</code></td>
+        <td>Định nghĩa <code>MeResponse(id, email, is_admin)</code>, <code>MetaOption(code, label, description)</code> và <code>AppMetaResponse</code> mô tả các tùy chọn mô hình, chế độ trả lời và ngôn ngữ.</td>
+      </tr>
+      <tr>
+        <td><code>backend/app/models/chat_schemas.py</code></td>
+        <td>Định nghĩa <code>ChatRequest</code> (giới hạn <code>MAX_QUESTION_CHARS = 2000</code>), <code>ChatResponse</code>, <code>CitationItem</code>, <code>SessionCreateRequest</code>, <code>SessionUpdateRequest</code>, <code>SessionResponse</code>, <code>SessionListResponse</code>, <code>MessageResponse</code>, <code>MessageListResponse</code>, <code>DeleteAllSessionsResponse</code>.</td>
+      </tr>
+      <tr>
+        <td><code>backend/app/models/quiz_schemas.py</code></td>
+        <td>Định nghĩa đầy đủ schema cho cả luyện đề theo lĩnh vực và bài test của Admin: <code>QuizQuestionOption(label, text)</code>, <code>QuizTestQuestionAdmin</code> (tích hợp validator tự động chuẩn hóa đáp án A–O từ nhiều định dạng JSON và kiểm tra tập <code>correct_answers</code> phải thuộc tập nhãn phương án), <code>QuizTestUpsertRequest</code>, <code>QuizTestSummary</code>, <code>QuizTestAdminDetail</code>, <code>QuizTestTakeQuestion</code> (chứa <code>max_select</code>), <code>QuizTestSubmitRequest</code>, <code>QuizTestResultItem</code>, <code>QuizTestSubmitResponse</code>, <code>QuizAttemptSummary</code>.</td>
+      </tr>
+      <tr>
+        <td><code>backend/app/models/admin_schemas.py</code></td>
+        <td>Định nghĩa <code>AdminTotals</code>, <code>AdminDailyPoint</code>, <code>AdminStatsResponse</code> (cho thống kê vận hành) và <code>AdminUserItem</code>, <code>AdminUserListResponse</code>, <code>AdminUserCreateRequest</code>, <code>AdminUserUpdateRequest</code> (cho quản lý tài khoản).</td>
+      </tr>
+      <tr>
+        <td><code>backend/app/models/document_schemas.py</code></td>
+        <td>Định nghĩa <code>DocumentSummary(id, title, source_key, page_count)</code> và <code>DocumentListResponse</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+  <h3 class="subsection">5.4.4. Tầng Services Nghiệp vụ Cấp cao (<code>backend/app/services/*.py</code>)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 32%;">Đường dẫn File</th>
+        <th style="width: 68%;">Chức năng và thuật toán xử lý</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>backend/app/services/chat.py</code></td>
+        <td>Lớp trung tâm <code>ChatService</code>: điều phối toàn bộ luồng hỏi đáp RAG một lượt (<code>chat()</code>) và đa lượt có streaming (<code>stream_chat()</code>). Kết nối <code>SessionRepository</code>, bộ viết lại câu hỏi <code>condense_question()</code>, bộ tóm tắt <code>maybe_update_summary()</code>, <code>RetrievalService</code>, <code>GenerationService</code> và ghi nhận thời gian từng chặng vào <code>query_logs</code>.</td>
+      </tr>
+      <tr>
+        <td><code>backend/app/services/auth_flows.py</code></td>
+        <td>Cung cấp các hàm xác thực nâng cao: <code>sign_oauth_state()</code> &amp; <code>verify_oauth_state()</code> (ký và kiểm tra state OAuth bằng HMAC-SHA256 có thời hạn 600 giây), <code>build_google_authorize_url()</code>, <code>exchange_google_code()</code> (đổi mã OAuth lấy thông tin Gmail), <code>generate_supabase_link_token()</code> (gọi Supabase Admin API tạo người dùng và lấy <code>hashed_token</code> cho <code>magiclink</code> hoặc <code>recovery</code>), và <code>send_password_reset_email()</code> (gửi thư HTML đặt lại mật khẩu qua Gmail SMTP TLS).</td>
+      </tr>
+      <tr>
+        <td><code>backend/app/services/quiz.py</code></td>
+        <td>Lớp <code>QuizService</code>: truy vấn bảng <code>public.questions</code> và <code>public.quiz_attempts</code>, thống kê số câu theo 4 lĩnh vực (<code>domains()</code>), bốc ngẫu nhiên câu hỏi và xáo trộn phương án (<code>pick()</code>), chấm điểm câu đơn (<code>grade()</code>), lưu và truy vấn lịch sử làm đề của người dùng (<code>save_attempt()</code>, <code>list_attempts()</code>, <code>delete_attempts()</code>).</td>
+      </tr>
+      <tr>
+        <td><code>backend/app/services/quiz_tests.py</code></td>
+        <td>Lớp <code>QuizTestService</code> và hàm <code>coerce_import_payload()</code>: quản lý bảng <code>public.quiz_tests</code>. Hỗ trợ CRUD bài test cho Admin, chuẩn hóa linh hoạt mọi cấu trúc file <code>.json</code> tải lên (1 đề, mảng nhiều đề hoặc mảng câu hỏi thuần), cung cấp đề thi đã ẩn đáp án cho học viên (<code>get_test_for_taking()</code>) và chấm điểm câu hỏi nhiều đáp án đúng (<code>submit_test()</code> so khớp tập hợp <code>selected_clean == correct_clean</code>).</td>
+      </tr>
+      <tr>
+        <td><code>backend/app/services/admin_stats.py</code></td>
+        <td>Lớp <code>AdminStatsService</code>: tổng hợp số liệu từ các bảng <code>questions</code>, <code>documents</code>, <code>chunks</code>, <code>sessions</code> và <code>query_logs</code> (tính phân vị <code>percentile_cont(0.5 / 0.95)</code> cho độ trễ và TTFT, tỷ lệ từ chối, tỷ lệ lỗi và chuỗi thời gian hoạt động theo ngày).</td>
+      </tr>
+      <tr>
+        <td><code>backend/app/services/admin_users.py</code></td>
+        <td>Lớp <code>AdminUserService</code>: giao tiếp với Supabase GoTrue Admin API (<code>/auth/v1/admin/users</code>) kết hợp truy vấn thống kê số phiên hỏi đáp &amp; số lượt làm đề từ PostgreSQL. Cung cấp chức năng liệt kê, tạo tài khoản, sửa hồ sơ, đặt lại mật khẩu, khóa/mở khóa (<code>ban_duration</code>), xóa tài khoản và hàm <code>_sync_admin_email_in_env()</code> tự động cập nhật biến <code>ADMIN_EMAILS</code> trong <code>.env</code> khi cấp/thu hồi quyền Admin.</td>
+      </tr>
+      <tr>
+        <td><code>backend/app/services/documents.py</code></td>
+        <td>Lớp <code>DocumentService</code>: truy vấn bảng <code>public.documents</code> và định vị tệp PDF vật lý tương ứng trong thư mục <code>data/raw/</code> để phục vụ tính năng xem tài liệu PDF gốc từ chip trích dẫn.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection">5.4.5. Phân hệ Truy hồi lai (<code>backend/app/services/retrieval/</code>)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 32%;">Đường dẫn File</th>
+        <th style="width: 68%;">Chức năng chi tiết</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>retrieval/types.py</code></td>
+        <td>Định nghĩa các cấu trúc dữ liệu cốt lõi: <code>QueryType</code> (4 loại câu hỏi), <code>ClassificationResult</code>, <code>CandidateChunk</code>, <code>RetrievedChunk</code>, <code>StageTimings</code> và <code>RetrievalResult</code>.</td>
+      </tr>
+      <tr>
+        <td><code>retrieval/config.py</code> &amp; <code>settings.py</code></td>
+        <td>Nạp tệp <code>config/retrieval.yaml</code> thành các dataclass bất biến (<code>RetrievalConfig</code>), tạo mã băm <code>fingerprint()</code> cho bộ nhớ đệm và hỗ trợ <code>with_overrides()</code> để chạy benchmark ablation.</td>
+      </tr>
+      <tr>
+        <td><code>retrieval/text.py</code></td>
+        <td>Chuẩn hóa chuỗi truy vấn, tách từ khóa từ vựng tiếng Việt/Anh, dựng biểu thức <code>tsquery</code> an toàn cho PostgreSQL Full-Text Search và trích danh sách thuật ngữ tiếng Anh cho nhánh tìm kiếm Trigram.</td>
+      </tr>
+      <tr>
+        <td><code>retrieval/embedder.py</code></td>
+        <td>Lớp <code>GeminiQueryEmbedder</code>: nhúng câu hỏi của người dùng thành vector 768 chiều bằng <code>gemini-embedding-001</code>, tích hợp LRU cache trong bộ nhớ (512 mục) để không phải gọi lại API cho các câu hỏi trùng lặp.</td>
+      </tr>
+      <tr>
+        <td><code>retrieval/store.py</code></td>
+        <td>Lớp <code>PgChunkStore</code>: thực thi 3 câu truy vấn SQL tối ưu trên PostgreSQL: <code>search_vector()</code> (HNSW cosine), <code>search_lexical()</code> (GIN <code>ts_rank_cd</code> trên <code>search_vector_unaccented</code>), <code>search_trigram()</code> (GIN <code>pg_trgm</code>) và <code>fetch_parents()</code> (nạp nội dung chunk cha theo danh sách <code>parent_id</code>).</td>
+      </tr>
+      <tr>
+        <td><code>retrieval/fusion.py</code></td>
+        <td>Hàm <code>weighted_rrf()</code>: hợp nhất danh sách ứng viên từ các nhánh tìm kiếm theo công thức Reciprocal Rank Fusion có trọng số.</td>
+      </tr>
+      <tr>
+        <td><code>retrieval/rerank.py</code></td>
+        <td>Lớp <code>CrossEncoderReranker</code> (nạp mô hình <code>BAAI/bge-reranker-v2-m3</code> từ HuggingFace/Transformers, chạy inference theo lô trên GPU/CPU) và lớp vỏ <code>TimeoutReranker</code> đảm bảo tự động fallback về kết quả RRF nếu quá thời gian <code>3.000 ms</code>.</td>
+      </tr>
+      <tr>
+        <td><code>retrieval/classify.py</code></td>
+        <td>Bộ phân loại câu hỏi kết hợp Heuristic (phát hiện từ khóa so sánh, nhiều ràng buộc, trộn thuật ngữ) và fallback gọi LLM DeepSeek khi độ tin cậy thấp.</td>
+      </tr>
+      <tr>
+        <td><code>retrieval/decompose.py</code></td>
+        <td>Tách câu hỏi phức tạp dài thành tối đa 3 truy vấn con độc lập để truy xuất bao phủ rộng hơn khi tính năng decomposition được bật.</td>
+      </tr>
+      <tr>
+        <td><code>retrieval/topk.py</code></td>
+        <td>Hàm <code>select_adaptive_topk()</code>: khử trùng lặp ứng viên theo <code>(document, section)</code>, lọc theo ngưỡng điểm tương đối <code>0.35</code>, giới hạn theo dải <code>[min_k, max_k]</code> của từng loại câu hỏi và cắt theo ngân sách <code>6.000 tokens</code>.</td>
+      </tr>
+      <tr>
+        <td><code>retrieval/cache.py</code></td>
+        <td>Lớp <code>TTLCache</code>: bộ đệm kết quả truy hồi trong bộ nhớ có thời gian sống (TTL 3.600 giây) và cơ chế đuổi LRU.</td>
+      </tr>
+      <tr>
+        <td><code>retrieval/service.py</code></td>
+        <td>Lớp điều phối chính <code>RetrievalService</code>: kết nối toàn bộ các bước từ kiểm tra cache → phân loại → tách truy vấn → chạy song song 3 nhánh tìm kiếm → lọc nguồn ngân hàng câu hỏi cho câu lý thuyết → RRF → Rerank → chọn Top-K → mở rộng mục cha → trả <code>RetrievalResult</code> kèm số đo thời gian từng bước.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+  <h3 class="subsection">5.4.6. Phân hệ Sinh câu trả lời, Hội thoại &amp; Lưu trữ Phiên (<code>generation/</code>, <code>conversation/</code>, <code>sessions/</code>)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 32%;">Đường dẫn File</th>
+        <th style="width: 68%;">Chức năng chi tiết</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>generation/types.py</code> &amp; <code>config.py</code> &amp; <code>settings.py</code></td>
+        <td>Định nghĩa <code>AnswerPayload</code> (cấu trúc JSON đầu ra của LLM gồm <code>answer, citations, reasoning_steps, confidence, abstained, abstain_reason, nearest_topics</code>), <code>GenerationResult</code>, <code>CitationReport</code> và nạp cấu hình từ <code>config/generation.yaml</code>.</td>
+      </tr>
+      <tr>
+        <td><code>generation/prompts.py</code></td>
+        <td>Lớp <code>PromptLibrary</code>: đọc và ghép động các tệp mẫu trong <code>prompts/v1/</code> tùy theo chế độ trả lời (<code>fast</code> hay <code>step_by_step</code>) và loại câu hỏi (<code>so_sanh</code> hay <code>nhieu_rang_buoc</code>).</td>
+      </tr>
+      <tr>
+        <td><code>generation/context.py</code></td>
+        <td>Hàm <code>build_context()</code>: định dạng danh sách chunk đã truy hồi thành các khối văn bản đánh số <code>[ĐOẠN 1]</code>, <code>[ĐOẠN 2]</code> kèm tên tài liệu, mã mục, tiêu đề và số trang trong phạm vi ngân sách <code>8.000 tokens</code>.</td>
+      </tr>
+      <tr>
+        <td><code>generation/schema.py</code></td>
+        <td>Hàm <code>parse_answer()</code> và <code>build_repair_prompt()</code>: bóc tách khối JSON từ phản hồi của LLM, kiểm tra hợp lệ theo Pydantic schema, và tạo thông điệp nhắc sửa lỗi nếu lần sinh đầu tiên sai định dạng JSON.</td>
+      </tr>
+      <tr>
+        <td><code>generation/streaming.py</code></td>
+        <td>Lớp <code>AnswerDeltaExtractor</code>: bộ phân tích cú pháp luồng ký tự JSON theo thời gian thực, trích xuất từng mảnh văn bản của trường <code>"answer"</code> ngay khi LLM đang sinh để đẩy qua SSE về trình duyệt mà không phải đợi toàn bộ đối tượng JSON hoàn tất.</td>
+      </tr>
+      <tr>
+        <td><code>generation/citations.py</code></td>
+        <td>Hàm <code>verify_citations()</code>: đối chiếu độc lập mọi nhãn trích dẫn trong câu trả lời và mảng <code>citations</code> với nội dung thực tế của các chunk đã đưa vào prompt; loại bỏ mọi trích dẫn sai lệch hoặc không khớp nguyên văn.</td>
+      </tr>
+      <tr>
+        <td><code>generation/providers/base.py</code>, <code>openai_compat.py</code>, <code>fallback.py</code>, <code>factory.py</code></td>
+        <td>Tầng trừu tượng hóa nhà cung cấp LLM: giao diện <code>LLMProvider</code> (hỗ trợ cả <code>complete()</code> và <code>stream()</code>), lớp <code>OpenAICompatAdapter</code> kết nối tới DeepSeek API (có retry/backoff và tự động thử lại với <code>reasoning_effort="none"</code> nếu luồng rỗng), lớp <code>FallbackChain</code> và hàm <code>build_provider_chain()</code>.</td>
+      </tr>
+      <tr>
+        <td><code>generation/logger.py</code> &amp; <code>tokens.py</code></td>
+        <td>Ghi nhận bản ghi nhật ký vào bảng <code>public.query_logs</code> (theo cơ chế best-effort không làm gián đoạn luồng trả lời nếu DB bận) và đếm token chính xác.</td>
+      </tr>
+      <tr>
+        <td><code>generation/service.py</code></td>
+        <td>Lớp <code>GenerationService</code>: điều phối trọn vẹn quá trình dựng ngữ cảnh, ghép prompt, gọi LLM (đồng bộ hoặc streaming), thử lại khi lỗi schema, áp quy tắc từ chối, hậu kiểm trích dẫn và trả kết quả hoàn chỉnh.</td>
+      </tr>
+      <tr>
+        <td><code>conversation/config.py</code>, <code>prompts.py</code>, <code>context.py</code>, <code>condense.py</code>, <code>summarize.py</code></td>
+        <td>Phân hệ xử lý hội thoại đa lượt: nạp cấu hình từ <code>config/conversation.yaml</code>; cắt tỉa lịch sử hội thoại theo ngân sách <code>1.500 tokens</code> (<code>context.py</code>); viết lại câu hỏi phụ thuộc ngữ cảnh bằng DeepSeek (<code>condense.py</code>); và cập nhật bản tóm tắt cuốn chiếu cho các phiên hội thoại dài (<code>summarize.py</code>).</td>
+      </tr>
+      <tr>
+        <td><code>sessions/pool.py</code>, <code>postgres.py</code>, <code>memory.py</code>, <code>types.py</code></td>
+        <td>Tầng lưu trữ phiên hội thoại: <code>ConnectionPool</code> quản lý hồ kết nối PostgreSQL có cơ chế tự kiểm tra <code>SELECT 1</code> sau 30 giây nhàn rỗi để tự phục hồi khi kết nối bị đóng; <code>PostgresSessionRepository</code> thực thi CRUD trên bảng <code>sessions</code> và <code>messages</code>; <code>InMemorySessionRepository</code> phục vụ chạy unit test cô lập.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">5.5. Giải thích chi tiết toàn bộ các file trong module prompts/ (Prompt Templates)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 34%;">Đường dẫn File Prompt</th>
+        <th style="width: 66%;">Nội dung chỉ dẫn và vai trò trong hệ thống RAG</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>prompts/v1/system_base.md</code></td>
+        <td>Prompt nền tảng cho mọi lượt sinh: quy định vai trò trợ lý ôn thi AWS SAA-C03, 5 nguyên tắc bất biến (chỉ dùng thông tin trong ngữ cảnh, bắt buộc trích dẫn <code>[Tài liệu – mục Y]</code> ngay sau mệnh đề, không suy diễn ngoài tài liệu), và định dạng đầu ra JSON nghiêm ngặt.</td>
+      </tr>
+      <tr>
+        <td><code>prompts/v1/system_cot.md</code></td>
+        <td>Bổ sung hướng dẫn suy luận từng bước (Chain-of-Thought): phân loại câu hỏi theo mức nhận thức <strong>K1 (Nhớ) / K2 (Hiểu) / K3 (Vận dụng)</strong>, liệt kê từng bước lập luận kèm trích dẫn tương ứng trước khi đưa ra kết luận cuối cùng (khắc phục nhược điểm W1).</td>
+      </tr>
+      <tr>
+        <td><code>prompts/v1/compare.md</code></td>
+        <td>Addendum cho câu hỏi so sánh (<code>so_sanh</code>): yêu cầu trình bày bảng Markdown so sánh các dịch vụ AWS theo cùng hệ tiêu chí kỹ thuật, ghi rõ <em>“không có trong tài liệu được cấp”</em> nếu ngữ cảnh thiếu thông tin của một vế.</td>
+      </tr>
+      <tr>
+        <td><code>prompts/v1/multi_constraint.md</code></td>
+        <td>Addendum cho câu hỏi tình huống kiến trúc nhiều ràng buộc (<code>nhieu_rang_buoc</code>): yêu cầu tách từng ràng buộc của đề bài thành bảng <code># | Ràng buộc | Dịch vụ/Cấu hình đáp ứng | Căn cứ trích dẫn</code> để kiểm chứng không bỏ sót yêu cầu nào.</td>
+      </tr>
+      <tr>
+        <td><code>prompts/v1/abstain.md</code></td>
+        <td>Quy định chi tiết điều kiện từ chối trả lời: phân biệt rõ <code>no_evidence</code> (câu hỏi thuộc AWS nhưng tài liệu truy xuất không đủ căn cứ) và <code>out_of_scope</code> (câu hỏi ngoài phạm vi chứng chỉ AWS SAA-C03).</td>
+      </tr>
+      <tr>
+        <td><code>prompts/conversation/v1/rewrite.md</code></td>
+        <td>Prompt hướng dẫn viết lại câu hỏi tiếp nối trong hội thoại đa lượt thành một câu hỏi độc lập, giữ nguyên các thuật ngữ kỹ thuật AWS và không tự trả lời câu hỏi.</td>
+      </tr>
+      <tr>
+        <td><code>prompts/conversation/v1/summary.md</code></td>
+        <td>Prompt hướng dẫn tóm tắt ngắn gọn lịch sử hội thoại cũ (≤ 400 tokens), bảo toàn các dịch vụ AWS, ràng buộc kiến trúc và kết luận đã thảo luận.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+  <h2 class="section">5.6. Giải thích chi tiết toàn bộ các file trong module frontend/ (Next.js 16 App Router)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 34%;">Đường dẫn File</th>
+        <th style="width: 66%;">Chức năng, State và Thành phần giao diện</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>frontend/proxy.ts</code> &amp; <code>frontend/lib/supabase/proxy.ts</code></td>
+        <td>Middleware bảo vệ tuyến đường ở phía máy chủ Next.js: tự động làm mới cookie phiên Supabase, cho phép các đường dẫn công khai (<code>/login</code>, <code>/auth/*</code>), tự động chuyển hướng người dùng chưa đăng nhập về <code>/login?next=...</code> và chuyển người đã đăng nhập ra khỏi <code>/login</code> về <code>/chat</code>.</td>
+      </tr>
+      <tr>
+        <td><code>frontend/lib/supabase/client.ts</code>, <code>server.ts</code>, <code>url.ts</code></td>
+        <td>Khởi tạo Supabase Client cho trình duyệt (<code>createBrowserSupabase()</code>) và cho Server Component / Route Handler (<code>createServerSupabase()</code>) qua <code>@supabase/ssr</code>; hàm <code>supabaseBaseUrl()</code> tự động chuẩn hóa URL gốc của Supabase.</td>
+      </tr>
+      <tr>
+        <td><code>frontend/lib/api.ts</code></td>
+        <td>Hàm <code>apiRequest&lt;T&gt;()</code>, <code>getAccessToken()</code>, <code>fetchDocumentBlob()</code> và lớp <code>ApiError</code>: tự động lấy Bearer token từ phiên Supabase hiện tại để gọi REST API tới Backend FastAPI (<code>http://localhost:8000</code>) và chuẩn hóa thông báo lỗi tiếng Việt.</td>
+      </tr>
+      <tr>
+        <td><code>frontend/lib/types.ts</code></td>
+        <td>Định nghĩa toàn bộ kiểu dữ liệu TypeScript strict cho toàn bộ ứng dụng: <code>Me</code>, <code>AppMeta</code>, <code>ChatSession</code>, <code>ChatMessage</code>, <code>Citation</code>, <code>DocumentSummary</code>, <code>QuizTestSummary</code>, <code>QuizTestAdminDetail</code>, <code>QuizTestTakeDetail</code>, <code>QuizTestSubmitResult</code>, <code>QuizAttempt</code>, <code>AdminStats</code>, <code>AdminUser</code>, <code>Preferences</code>, <code>ThemeMode</code>.</td>
+      </tr>
+      <tr>
+        <td><code>frontend/lib/preferences.ts</code></td>
+        <td>Quản lý tùy chọn người dùng trong <code>localStorage</code> bằng React 19 <code>useSyncExternalStore</code>. Bao gồm component <code>ThemeSync</code> và hàm <code>applyThemeToDocument()</code> đồng bộ tức thời chế độ <strong>Sáng (<code>light</code>) / Tối Than chì (<code>dark</code>) / Theo trình duyệt (<code>system</code>)</strong> với <code>window.matchMedia("(prefers-color-scheme: dark)")</code>.</td>
+      </tr>
+      <tr>
+        <td><code>frontend/hooks/useChatStream.ts</code></td>
+        <td>Custom React Hook quản lý kết nối streaming SSE tới <code>POST /chat/stream</code>: xử lý bộ đệm dòng SSE, giải mã các sự kiện <code>meta</code>, <code>token</code>, <code>citations</code>, <code>done</code>, <code>error</code>, cập nhật nội dung câu trả lời theo thời gian thực và hỗ trợ hủy luồng ngay lập tức qua <code>AbortController</code> khi người dùng bấm nút <em>Dừng</em>.</td>
+      </tr>
+      <tr>
+        <td><code>frontend/components/AuthProvider.tsx</code></td>
+        <td>React Context cung cấp trạng thái xác thực toàn cục (<code>ready, session, user, profile, isAdmin, signOut, refreshProfile</code>), lắng nghe sự kiện <code>supabase.auth.onAuthStateChange</code> và gọi <code>GET /me</code> để xác định quyền Quản trị viên.</td>
+      </tr>
+      <tr>
+        <td><code>frontend/components/AppShell.tsx</code></td>
+        <td>Khung bố cục chính của ứng dụng: thanh điều hướng bên trái (Sidebar) trên máy tính, thanh điều hướng dưới đáy màn hình trên di động, thanh tiêu đề trên cùng tích hợp nút chuyển nhanh chế độ Sáng/Tối (<code>QuickThemeButton</code>) và menu tài khoản (<code>AccountMenu</code>) hiển thị Họ tên + vai trò.</td>
+      </tr>
+      <tr>
+        <td><code>frontend/components/ui.tsx</code></td>
+        <td>Bộ thư viện UI Component nội bộ nhẹ và đồng nhất: <code>Button</code> (4 biến thể), <code>Card</code>, <code>Badge</code> (5 tông màu), <code>Spinner</code>, <code>EmptyState</code>, <code>ErrorState</code>, <code>PageHeader</code>, <code>Label</code>, <code>Input</code>, <code>Select</code>, <code>Textarea</code>, <code>Modal</code> (hỗ trợ khóa cuộn nền, phím Escape và giữ ổn định focus khi nhập liệu), <code>ConfirmDialog</code>.</td>
+      </tr>
+      <tr>
+        <td><code>frontend/components/Markdown.tsx</code></td>
+        <td>Hiển thị nội dung Markdown của câu trả lời và lời giải thích đề thi bằng <code>react-markdown</code> + <code>remark-gfm</code> (hỗ trợ bảng biểu, danh sách, code block) kết hợp <code>rehype-sanitize</code> để chặn đứng mọi mã độc XSS.</td>
+      </tr>
+      <tr>
+        <td><code>frontend/components/Citations.tsx</code></td>
+        <td>Hiển thị danh sách chip trích dẫn bấm được dưới mỗi câu trả lời. Khi bấm vào một trích dẫn, mở hộp thoại hiển thị đoạn trích nguyên văn từ tài liệu kèm khung xem trực tiếp tệp PDF gốc đúng ngay trang được trích dẫn (<code>#page=N</code>).</td>
+      </tr>
+      <tr>
+        <td><code>frontend/components/AdminAccountsTab.tsx</code></td>
+        <td>Component quản lý tài khoản người dùng trên trang Admin: hiển thị 4 thẻ thống kê tài khoản, thanh tìm kiếm &amp; lọc theo vai trò/trạng thái, bảng danh sách người dùng kèm số phiên hỏi đáp &amp; số lượt làm đề, hộp thoại tạo tài khoản mới, hộp thoại chỉnh sửa (đổi họ tên, SĐT, đặt mật khẩu mới, cấp/thu hồi quyền Admin, khóa/mở khóa) và hộp thoại xóa tài khoản.</td>
+      </tr>
+      <tr>
+        <td><code>frontend/app/layout.tsx</code> &amp; <code>frontend/app/globals.css</code></td>
+        <td>Root Layout nạp phông chữ <code>Inter</code> hỗ trợ tiếng Việt, chèn đoạn script khởi tạo sớm <code>THEME_BOOT_SCRIPT</code> chống nháy sáng khi tải trang ở chế độ tối; <code>globals.css</code> định nghĩa hệ thống biến màu Tailwind CSS v4 và bảng màu tối <strong>Than chì (Graphite Dark Mode)</strong> cho toàn bộ thẻ, ô nhập, chữ và Markdown.</td>
+      </tr>
+      <tr>
+        <td><code>frontend/app/login/page.tsx</code></td>
+        <td>Màn hình Đăng nhập / Đăng ký / Quên mật khẩu được căn chỉnh gọn trong đúng một khung màn hình (<code>h-dvh overflow-hidden</code>), tích hợp nút <em>“Tiếp tục với Google (Gmail)”</em> và luồng gửi email khôi phục mật khẩu qua Gmail SMTP.</td>
+      </tr>
+      <tr>
+        <td><code>frontend/app/auth/callback/route.ts</code> &amp; <code>reset-password/page.tsx</code></td>
+        <td>Route Handler <code>/auth/callback</code> xác thực mã <code>token_hash</code> (từ Google OAuth hoặc liên kết quên mật khẩu) để lưu cookie phiên Supabase; trang <code>/auth/reset-password</code> cho phép người dùng nhập và xác nhận mật khẩu mới.</td>
+      </tr>
+      <tr>
+        <td><code>frontend/app/(app)/chat/page.tsx</code></td>
+        <td>Màn hình Hỏi đáp RAG: quản lý danh sách phiên bên cạnh khung chat, thanh chọn nhanh chế độ trả lời (<em>Trả lời nhanh</em> / <em>Giải thích từng bước</em>) và ngôn ngữ, hiệu ứng con trỏ streaming, nút dừng sinh câu trả lời và hiển thị trích dẫn tài liệu.</td>
+      </tr>
+      <tr>
+        <td><code>frontend/app/(app)/quiz/page.tsx</code></td>
+        <td>Màn hình Luyện đề: hiển thị danh sách các bộ đề thi thử do Admin tạo, giao diện làm bài có thanh trạng thái cố định kèm <strong>đồng hồ đếm ngược thời gian</strong> (tự động nộp bài khi hết giờ), tự động hiển thị Radio cho câu 1 đáp án và Checkbox cho câu chọn nhiều đáp án (A, B, C, D, E...), màn hình kết quả đối chiếu từng phương án kèm giải thích Markdown và bảng lịch sử làm bài.</td>
+      </tr>
+      <tr>
+        <td><code>frontend/app/(app)/history/page.tsx</code></td>
+        <td>Màn hình Lịch sử hội thoại: tìm kiếm theo tiêu đề, mở lại cuộc trò chuyện cũ, đổi tên tiêu đề qua Modal và xóa phiên có xác nhận.</td>
+      </tr>
+      <tr>
+        <td><code>frontend/app/(app)/settings/page.tsx</code></td>
+        <td>Màn hình Cài đặt gồm 5 khu vực: <em>Thông tin cá nhân</em> (Họ tên, SĐT, Mục tiêu luyện thi), <em>Quản lý mật khẩu</em> (Đổi mật khẩu trực tiếp &amp; Gửi email đặt lại mật khẩu), <em>Giao diện hiển thị</em> (Sáng / Tối Than chì / Theo trình duyệt), <em>Cách trả lời của Chatbot</em> và <em>Vùng nguy hiểm</em>.</td>
+      </tr>
+      <tr>
+        <td><code>frontend/app/(app)/admin/page.tsx</code></td>
+        <td>Màn hình Quản trị dành cho Admin gồm 3 tab chức năng: (1) <em>Quản lý bài test</em> (tạo/sửa/xóa đề, chỉnh thời gian, thêm đáp án A–E+, chọn nhiều đáp án đúng, nhập/xuất file <code>.json</code>); (2) <em>Quản lý tài khoản</em>; (3) <em>Thống kê vận hành</em> (6 thẻ KPI và bảng hoạt động theo ngày).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+  <h2 class="section">5.7. Giải thích chi tiết toàn bộ các file trong evaluation/, scripts/ và tests/</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 34%;">Đường dẫn File</th>
+        <th style="width: 66%;">Chức năng trong đánh giá thực nghiệm, vận hành và kiểm thử</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>evaluation/build_dev_set.py</code>, <code>review_dev_set.py</code>, <code>dev_set.jsonl</code></td>
+        <td>Xây dựng và rà soát tập dữ liệu đánh giá truy hồi gồm 40 câu hỏi tự biên soạn (10 câu cho mỗi loại: tra cứu, so sánh, nhiều ràng buộc, trộn thuật ngữ) kèm nhãn tài liệu và mã mục chuẩn (ground-truth).</td>
+      </tr>
+      <tr>
+        <td><code>evaluation/retrieval_bench.py</code></td>
+        <td>Chạy benchmark đánh giá tầng truy hồi trên 5 cấu hình ablation trong <code>config/retrieval.yaml</code>; tính toán tự động <strong>Recall@5, MRR, nDCG@10</strong> cùng độ trễ p50/p95 của từng tầng và xuất báo cáo ra CSV + Markdown trong <code>evaluation/results/</code>.</td>
+      </tr>
+      <tr>
+        <td><code>evaluation/manual_queries.py</code> &amp; <code>rerank_timeout_demo.py</code></td>
+        <td>Chạy kiểm tra định tính 10 câu hỏi thực tế và mô phỏng tình huống reranker bị quá hạn (timeout 1 ms) để chứng minh cơ chế tự động fallback về thứ tự RRF hoạt động an toàn.</td>
+      </tr>
+      <tr>
+        <td><code>evaluation/gen_dev_questions.py</code>, <code>dev_generation.jsonl</code>, <code>gen_bench.py</code></td>
+        <td>Bộ công cụ đánh giá tầng sinh câu trả lời trên 40 câu hỏi có đáp án tham chiếu và câu hỏi ngoài phạm vi: đo độ chính xác trích dẫn (Citation Precision), tỷ lệ từ chối đúng câu ngoài phạm vi (Scope Abstention) và so sánh hiệu quả của prompt CoT.</td>
+      </tr>
+      <tr>
+        <td><code>evaluation/conversation_bench.py</code> &amp; <code>verify_query_logs.py</code></td>
+        <td>Đánh giá hội thoại đa lượt trên 10 kịch bản (40 lượt hỏi tiếp nối trong <code>inputs/conversations.md</code>) và kiểm tra tính chính xác của dữ liệu ghi vào bảng <code>query_logs</code>.</td>
+      </tr>
+      <tr>
+        <td><code>scripts/dev.py</code></td>
+        <td>Script khởi chạy đồng thời máy chủ Backend FastAPI (<code>uvicorn app.main:app --reload --port 8000</code>) và máy chủ Frontend Next.js (<code>npm run dev</code> trên cổng 3000) trong cùng một cửa sổ dòng lệnh.</td>
+      </tr>
+      <tr>
+        <td><code>scripts/check_ingestion.py</code> &amp; <code>apply_sql_file.py</code></td>
+        <td>Kiểm tra 11 tiêu chí toàn vẹn của cơ sở dữ liệu sau khi nạp PDF (không có chunk rỗng, không có vector NULL, đúng 768 chiều, độ phủ domain 100%) và tiện ích thực thi tệp migration SQL trực tiếp qua <code>psycopg</code>.</td>
+      </tr>
+      <tr>
+        <td><code>scripts/phase4_*_check.py</code> (7 scripts)</td>
+        <td>Bộ script kiểm định chuyên sâu cho hội thoại đa lượt và streaming: kiểm tra cô lập RLS giữa 2 người dùng (<code>phase4_isolation_check.py</code>), kiểm tra ngắt kết nối giữa chừng không gây lỗi 500 (<code>phase4_disconnect_check.py</code>), kiểm tra ngân sách ≤ 1.500 token (<code>phase4_budget_check.py</code>) và đo thời gian tới token đầu tiên TTFT (<code>phase4_ttft_measure.py</code>).</td>
+      </tr>
+      <tr>
+        <td><code>tests/ingestion/</code>, <code>tests/retrieval/</code>, <code>tests/generation/</code>, <code>tests/sessions/</code>, <code>tests/streaming/</code></td>
+        <td>Hơn 150 bài kiểm thử đơn vị (Unit Tests) và kiểm thử tích hợp (Integration Tests) bao phủ toàn bộ pipeline nạp PDF (43 tests), tầng truy hồi lai (76 tests), tầng sinh câu trả lời &amp; hậu kiểm trích dẫn (87 tests), quản lý phiên &amp; viết lại câu hỏi, và luồng streaming SSE.</td>
+      </tr>
+      <tr>
+        <td><code>backend/tests/</code> (<code>test_auth_flows.py</code>, <code>test_quiz_tests.py</code>, <code>test_admin_users.py</code>, <code>test_quiz.py</code>, <code>test_admin_access.py</code>, <code>test_session_pool.py</code>)</td>
+        <td>Bộ unit test kiểm tra các API mở rộng của Backend: ký &amp; xác thực state Google OAuth HMAC, gửi email quên mật khẩu SMTP, chuẩn hóa &amp; chấm điểm đề thi nhiều đáp án / nhập file JSON, quản lý tài khoản người dùng &amp; chốt chặn bảo vệ tài khoản Admin đang đăng nhập.</td>
+      </tr>
+      <tr>
+        <td><code>frontend/e2e/</code> (<code>global-setup.ts</code>, <code>phase5.spec.ts</code>, <code>sanitize.spec.ts</code>)</td>
+        <td>Bộ kiểm thử đầu-cuối (End-to-End) tự động bằng Playwright trên 3 trình duyệt (Chromium, Firefox, WebKit): kiểm tra luồng đăng nhập, hỏi đáp streaming có trích dẫn, làm bài quiz, lịch sử hội thoại, phân quyền trang <code>/admin</code> và chống XSS trong Markdown.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ======================= CHƯƠNG 6 ======================= -->
+  <div class="page-break"></div>
+  <h1 class="chapter">CHƯƠNG 6. KẾT QUẢ KIỂM THỬ, THỰC NGHIỆM VÀ HƯỚNG DẪN VẬN HÀNH</h1>
+
+  <h2 class="section">6.1. Kết quả Benchmark tầng truy hồi lai (Ablation 5 cấu hình trên Dev Set 40 câu)</h2>
+  <p>
+    Thực nghiệm Ablation (nguồn: <code>evaluation/results/retrieval_bench_20261121-103738.md</code>) so sánh 5 cấu hình truy hồi trên cùng tập 40 câu hỏi đa dạng chứng minh sự cải thiện rõ rệt khi kết hợp Hybrid RRF và Cross-Encoder Reranker đa ngôn ngữ <code>BAAI/bge-reranker-v2-m3</code>:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Cấu hình thực nghiệm (Profile)</th>
+        <th>Recall@5</th>
+        <th>MRR</th>
+        <th>nDCG@10</th>
+        <th>Top-K trung bình</th>
+        <th>Nhận xét kỹ thuật</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. <code>vector_only</code></strong> (Chỉ dùng Vector HNSW)</td>
+        <td>0,6750</td>
+        <td>0,4733</td>
+        <td>0,5458</td>
+        <td>5,00</td>
+        <td>Baseline; dễ bỏ sót các câu hỏi chứa thuật ngữ viết tắt hoặc mã tham số kỹ thuật AWS.</td>
+      </tr>
+      <tr>
+        <td><strong>2. <code>hybrid_rrf</code></strong> (Vector + Full-Text + Trigram + RRF)</td>
+        <td>0,7000</td>
+        <td>0,5154</td>
+        <td>0,5908</td>
+        <td>5,00</td>
+        <td>Kết hợp từ vựng tiếng Việt không dấu và Trigram tiếng Anh giúp tăng cả Recall@5 (+2,5%) và MRR (+4,2%).</td>
+      </tr>
+      <tr>
+        <td><strong>3. <code>hybrid_rrf_rerank</code></strong> (+ Cross-Encoder Reranker)</td>
+        <td><strong>0,7750</strong></td>
+        <td><strong>0,6729</strong></td>
+        <td><strong>0,7076</strong></td>
+        <td>5,00</td>
+        <td><strong>Tăng vọt +10% Recall@5 và +20% MRR</strong> so với baseline nhờ cross-encoder chấm điểm tương tác sâu giữa câu hỏi và ứng viên.</td>
+      </tr>
+      <tr>
+        <td><strong>4. <code>hybrid_rrf_rerank_adaptive</code></strong> (+ Adaptive Top-K)</td>
+        <td><strong>0,7750</strong></td>
+        <td><strong>0,6729</strong></td>
+        <td><strong>0,7076</strong></td>
+        <td><strong>3,52</strong></td>
+        <td><strong>Cấu hình vận hành chính thức:</strong> Giữ nguyên độ chính xác cao nhất trong khi <strong>giảm 30% số chunk dư thừa</strong> đưa vào LLM (tiết kiệm token và giảm nhiễu).</td>
+      </tr>
+      <tr>
+        <td><strong>5. <code>..._decomposition</code></strong> (+ Tách truy vấn heuristic)</td>
+        <td>0,7500</td>
+        <td>0,6646</td>
+        <td>0,7014</td>
+        <td>3,42</td>
+        <td>Tách truy vấn ở chế độ heuristic chưa vượt qua cấu hình 4 nên được tắt mặc định trong <code>retrieval.yaml</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">6.2. Tổng hợp kết quả kiểm thử toàn hệ thống</h2>
+  <ul>
+    <li><strong>Kiểm thử toàn vẹn dữ liệu nạp (<code>scripts/check_ingestion.py</code>):</strong> Đạt 11/11 tiêu chí (7 tài liệu, 1.775 chunks, 0 chunk rỗng, 0 vector NULL, 0 sai lệch chiều vector, 390/390 câu hỏi có đáp án và phân loại đủ 4 lĩnh vực Blueprint).</li>
+    <li><strong>Kiểm thử chất lượng trích dẫn &amp; chống ảo giác (<code>evaluation/gen_bench.py</code>):</strong> Độ chính xác trích dẫn sau hậu kiểm đạt <strong>100%</strong> (không có trích dẫn bịa tài liệu hoặc sai mục lọt qua bộ lọc <code>verify_citations</code>); tỷ lệ từ chối đúng các câu hỏi ngoài phạm vi chứng chỉ AWS SAA-C03 đạt <strong>100%</strong>.</li>
+    <li><strong>Kiểm thử cô lập dữ liệu người dùng (RLS Isolation):</strong> Đạt 19/19 bài kiểm thử; người dùng A hoàn toàn không thể đọc, sửa hoặc xóa phiên hội thoại và lịch sử làm bài của người dùng B.</li>
+    <li><strong>Kiểm thử các phân hệ mở rộng (Auth, Quiz Tests 65 câu, Admin Users, Dark Mode):</strong> Tất cả bài kiểm thử đơn vị (<code>test_auth_flows.py</code>, <code>test_quiz_tests.py</code>, <code>test_admin_users.py</code>), kiểm tra tĩnh <code>ruff</code>, <code>eslint</code> và kiểm tra kiểu <code>tsc --noEmit</code> đều đạt 100% không có lỗi.</li>
+  </ul>
+
+  <h2 class="section">6.3. Quy trình cài đặt và khởi chạy hệ thống</h2>
+  <pre><code># 1. Tạo môi trường ảo Python 3.11 và cài đặt đầy đủ thư viện Backend (bao gồm PyTorch CUDA 12.4)
+uv venv --python 3.11 .venv
+uv pip install --python .venv/Scripts/python.exe -r backend/requirements-dev.txt -r backend/requirements-retrieval.txt -r ingestion/requirements.txt
+
+# 2. Cài đặt thư viện Frontend Next.js
+npm --prefix frontend install
+
+# 3. Cấu hình biến môi trường
+# - Điền khóa API và chuỗi kết nối vào tệp .env ở thư mục gốc
+# - Điền NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, NEXT_PUBLIC_API_URL vào frontend/.env.local
+
+# 4. Khởi chạy đồng thời cả Backend (cổng 8000) và Frontend (cổng 3000)
+.venv\Scripts\python.exe scripts/dev.py</code></pre>
+
+  <div class="callout">
+    <div class="callout-title">Địa chỉ truy cập các phân hệ sau khi khởi chạy:</div>
+    • <strong>Giao diện người dùng (Frontend):</strong> <code>http://localhost:3000</code> (các tuyến: <code>/login</code>, <code>/chat</code>, <code>/quiz</code>, <code>/history</code>, <code>/settings</code>, <code>/admin</code>)<br />
+    • <strong>Kiểm tra sức khỏe Backend &amp; Tài liệu OpenAPI Swagger:</strong> <code>http://localhost:8000/health</code> và <code>http://localhost:8000/docs</code>
+  </div>
+
+</body>
+</html>
