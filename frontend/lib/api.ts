@@ -106,3 +106,50 @@ export async function fetchDocumentBlob(documentId: string): Promise<Blob> {
   }
   return response.blob();
 }
+
+export function resolveCourseMediaUrl(rawUrl: string | null | undefined): string {
+  if (!rawUrl) {
+    return "";
+  }
+  if (/^https?:\/\//i.test(rawUrl)) {
+    return rawUrl;
+  }
+  return `${API_URL}${rawUrl.startsWith("/") ? rawUrl : `/${rawUrl}`}`;
+}
+
+export async function uploadCourseMedia(file: File): Promise<{
+  url: string;
+  filename: string;
+  media_kind: "video" | "audio" | "image";
+  size_bytes: number;
+}> {
+  const token = await getAccessToken();
+  const headers: Record<string, string> = {
+    Accept: "application/json",
+    "Content-Type": file.type || "application/octet-stream",
+  };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+  const encodedName = encodeURIComponent(file.name);
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}/admin/courses/upload-media?filename=${encodedName}`, {
+      method: "POST",
+      headers,
+      body: file,
+      cache: "no-store",
+    });
+  } catch {
+    throw new ApiError("Không tải được tệp lên máy chủ.", "network_error", 0);
+  }
+  if (!response.ok) {
+    throw await parseError(response);
+  }
+  return (await response.json()) as {
+    url: string;
+    filename: string;
+    media_kind: "video" | "audio" | "image";
+    size_bytes: number;
+  };
+}

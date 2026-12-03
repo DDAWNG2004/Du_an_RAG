@@ -274,7 +274,7 @@ export default function QuizPage() {
           <div className="flex flex-wrap items-center gap-2">
             {isAdmin ? (
               <Link
-                href="/admin"
+                href="/admin?tab=tests"
                 className="inline-flex min-h-9 items-center rounded-lg border border-line bg-white px-3 text-sm font-medium text-brand-800 hover:border-brand-300 hover:bg-brand-50"
               >
                 Quản lý đề thi (Admin)
@@ -334,7 +334,7 @@ export default function QuizPage() {
                 action={
                   isAdmin ? (
                     <Link
-                      href="/admin"
+                      href="/admin?tab=tests"
                       className="inline-flex min-h-10 items-center rounded-lg bg-brand-700 px-4 text-sm font-medium text-white hover:bg-brand-600"
                     >
                       Tạo bài test tại trang Quản trị

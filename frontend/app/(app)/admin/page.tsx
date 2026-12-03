@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useRef, useState, type ChangeEvent } from "react";
 
 import { AdminAccountsTab } from "@/components/AdminAccountsTab";
+import { AdminCoursesTab } from "@/components/AdminCoursesTab";
 import { useAuth } from "@/components/AuthProvider";
 import {
   Badge,
@@ -143,10 +145,24 @@ function formatDateTime(value: string): string {
   }).format(new Date(value));
 }
 
-export default function AdminPage() {
+type AdminTab = "stats" | "courses" | "tests" | "accounts";
+
+function AdminPageContent() {
   const { ready, profile, isAdmin, refreshProfile } = useAuth();
-  const [activeTab, setActiveTab] = useState<"tests" | "accounts" | "stats">("tests");
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const rawTab = searchParams.get("tab");
+  const activeTab: AdminTab =
+    rawTab === "stats" || rawTab === "courses" || rawTab === "tests" || rawTab === "accounts"
+      ? rawTab
+      : "stats";
+
+  const selectTab = (tab: AdminTab) => {
+    router.replace(tab === "stats" ? "/admin" : `/admin?tab=${tab}`, { scroll: false });
+  };
+
   const [userCount, setUserCount] = useState<number | null>(null);
+  const [courseCount, setCourseCount] = useState<number | null>(null);
 
   // --- Thống kê vận hành ---
   const [days, setDays] = useState(30);
@@ -648,10 +664,28 @@ export default function AdminPage() {
       >
         <Button
           role="tab"
+          aria-selected={activeTab === "stats"}
+          variant={activeTab === "stats" ? "primary" : "secondary"}
+          size="sm"
+          onClick={() => selectTab("stats")}
+        >
+          Thống kê vận hành
+        </Button>
+        <Button
+          role="tab"
+          aria-selected={activeTab === "courses"}
+          variant={activeTab === "courses" ? "primary" : "secondary"}
+          size="sm"
+          onClick={() => selectTab("courses")}
+        >
+          Quản lý khóa học{courseCount !== null ? ` (${courseCount})` : ""}
+        </Button>
+        <Button
+          role="tab"
           aria-selected={activeTab === "tests"}
           variant={activeTab === "tests" ? "primary" : "secondary"}
           size="sm"
-          onClick={() => setActiveTab("tests")}
+          onClick={() => selectTab("tests")}
         >
           Quản lý bài test ({tests.length})
         </Button>
@@ -660,18 +694,9 @@ export default function AdminPage() {
           aria-selected={activeTab === "accounts"}
           variant={activeTab === "accounts" ? "primary" : "secondary"}
           size="sm"
-          onClick={() => setActiveTab("accounts")}
+          onClick={() => selectTab("accounts")}
         >
           Quản lý tài khoản{userCount !== null ? ` (${userCount})` : ""}
-        </Button>
-        <Button
-          role="tab"
-          aria-selected={activeTab === "stats"}
-          variant={activeTab === "stats" ? "primary" : "secondary"}
-          size="sm"
-          onClick={() => setActiveTab("stats")}
-        >
-          Thống kê vận hành
         </Button>
       </div>
 
@@ -681,7 +706,9 @@ export default function AdminPage() {
         </p>
       ) : null}
 
-      {activeTab === "accounts" ? (
+      {activeTab === "courses" ? (
+        <AdminCoursesTab onCountChange={setCourseCount} />
+      ) : activeTab === "accounts" ? (
         <AdminAccountsTab currentUserId={profile.id} onCountChange={setUserCount} />
       ) : activeTab === "tests" ? (
         <div className="flex flex-col gap-4">
@@ -1262,6 +1289,20 @@ export default function AdminPage() {
         onClose={() => (deletingBusy ? undefined : setDeletingTest(null))}
       />
     </div>
+  );
+}
+
+export default function AdminPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex justify-center py-20">
+          <Spinner label="Đang tải trang quản trị..." />
+        </div>
+      }
+    >
+      <AdminPageContent />
+    </Suspense>
   );
 }
 

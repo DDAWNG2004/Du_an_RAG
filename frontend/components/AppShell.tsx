@@ -78,6 +78,25 @@ function SettingsIcon() {
   );
 }
 
+function CourseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="size-5">
+      <path
+        d="M3 8.5 12 4l9 4.5-9 4.5-9-4.5z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M6.5 10.5v5.5c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5v-5.5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 function AdminIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="size-5">
@@ -88,6 +107,7 @@ function AdminIcon() {
 
 const NAV_ITEMS: NavItem[] = [
   { href: "/chat", label: "Hỏi đáp", icon: <ChatIcon /> },
+  { href: "/courses", label: "Khóa học", icon: <CourseIcon /> },
   { href: "/quiz", label: "Luyện đề", icon: <QuizIcon /> },
   { href: "/history", label: "Lịch sử", icon: <HistoryIcon /> },
   { href: "/settings", label: "Cài đặt", icon: <SettingsIcon /> },
@@ -98,9 +118,16 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const { user, isAdmin } = useAuth();
   const items = NAV_ITEMS.filter((item) => !item.adminOnly || isAdmin);
+  const isCoursePlayer = pathname.startsWith("/courses/");
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   return (
-    <div className="min-h-dvh lg:pl-64">
+    <div
+      className={cn(
+        "min-h-dvh transition-[padding] duration-200",
+        sidebarCollapsed ? "lg:pl-[76px]" : "lg:pl-64",
+      )}
+    >
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-brand-800 focus:shadow-lg"
@@ -108,13 +135,51 @@ export function AppShell({ children }: { children: ReactNode }) {
         Bỏ qua điều hướng
       </a>
 
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-brand-800 lg:flex">
+      <aside
+        className={cn(
+          "fixed inset-y-0 left-0 z-30 hidden flex-col bg-brand-800 transition-[width] duration-200 lg:flex",
+          sidebarCollapsed ? "w-[76px]" : "w-64",
+        )}
+      >
+        {/* Nút thu gọn / mở rộng thanh sidebar ngay bên cạnh thanh sidebar */}
+        <button
+          type="button"
+          onClick={() => setSidebarCollapsed((v) => !v)}
+          aria-label={sidebarCollapsed ? "Mở rộng thanh điều hướng" : "Thu gọn thanh điều hướng"}
+          title={sidebarCollapsed ? "Mở rộng thanh điều hướng" : "Thu gọn chỉ hiển thị biểu tượng"}
+          className="absolute -right-3.5 top-5 z-40 flex size-7 items-center justify-center rounded-full border border-line bg-white text-brand-800 shadow-sm transition-colors hover:border-brand-400 hover:bg-brand-50"
+        >
+          <svg
+            viewBox="0 0 20 20"
+            fill="none"
+            aria-hidden="true"
+            className={cn("size-4 transition-transform duration-200", sidebarCollapsed && "rotate-180")}
+          >
+            <path
+              d="M12.5 5 7.5 10l5 5"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+
         <Link
           href="/chat"
-          className="block overflow-hidden border-b border-white/10 px-4 py-4"
+          className={cn(
+            "block overflow-hidden border-b border-white/10 transition-all",
+            sidebarCollapsed ? "px-2.5 py-3.5" : "px-4 py-4",
+          )}
           aria-label="Trang hỏi đáp"
+          title="AWS SAA-C03 RAG"
         >
-          <span className="block h-24 overflow-hidden rounded-lg border border-white/10 bg-brand-950">
+          <span
+            className={cn(
+              "block overflow-hidden rounded-lg border border-white/10 bg-brand-950 transition-all",
+              sidebarCollapsed ? "h-11" : "h-24",
+            )}
+          >
             <Image
               src="/logo.png"
               alt="Logo AWS RAG SAA-C03"
@@ -125,7 +190,10 @@ export function AppShell({ children }: { children: ReactNode }) {
             />
           </span>
         </Link>
-        <nav aria-label="Điều hướng chính" className="flex flex-1 flex-col gap-1 px-3 py-4">
+        <nav
+          aria-label="Điều hướng chính"
+          className={cn("flex flex-1 flex-col gap-1 py-4", sidebarCollapsed ? "px-2" : "px-3")}
+        >
           {items.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
@@ -133,37 +201,65 @@ export function AppShell({ children }: { children: ReactNode }) {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
+                title={item.label}
                 className={cn(
-                  "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                  "flex items-center rounded-lg py-2.5 text-sm font-medium transition-colors",
+                  sidebarCollapsed ? "justify-center px-2" : "gap-3 px-3",
                   active
                     ? "bg-white/15 text-white"
                     : "text-brand-100 hover:bg-white/10 hover:text-white",
                 )}
               >
-                {item.icon}
-                {item.label}
+                <span className="shrink-0">{item.icon}</span>
+                {!sidebarCollapsed ? <span className="truncate">{item.label}</span> : null}
               </Link>
             );
           })}
         </nav>
-        <div className="border-t border-white/10 px-4 py-4">
-          {typeof user?.user_metadata?.full_name === "string" &&
-          user.user_metadata.full_name.trim() ? (
-            <p
-              className="truncate text-sm font-semibold text-white"
-              title={user.user_metadata.full_name}
-            >
-              {user.user_metadata.full_name}
-            </p>
+        <div
+          className={cn(
+            "border-t border-white/10",
+            sidebarCollapsed ? "flex flex-col items-center px-2 py-3.5" : "px-4 py-4",
+          )}
+        >
+          {!sidebarCollapsed ? (
+            <>
+              {typeof user?.user_metadata?.full_name === "string" &&
+              user.user_metadata.full_name.trim() ? (
+                <p
+                  className="truncate text-sm font-semibold text-white"
+                  title={user.user_metadata.full_name}
+                >
+                  {user.user_metadata.full_name}
+                </p>
+              ) : null}
+              <p className="truncate text-xs font-medium text-brand-100" title={user?.email ?? ""}>
+                {user?.email ?? "Khách"}
+              </p>
+              <p className="mt-0.5 text-xs text-brand-200">
+                {isAdmin ? "Quản trị viên" : "Học viên"}
+              </p>
+            </>
           ) : null}
-          <p className="truncate text-xs font-medium text-brand-100" title={user?.email ?? ""}>
-            {user?.email ?? "Khách"}
-          </p>
-          <p className="mt-0.5 text-xs text-brand-200">
-            {isAdmin ? "Quản trị viên" : "Học viên"}
-          </p>
-          <SignOutButton className="mt-3 w-full justify-start rounded-lg border border-white/20 px-3 py-2 text-sm text-brand-100 hover:bg-white/10 hover:text-white">
-            Đăng xuất
+          <SignOutButton
+            title="Đăng xuất"
+            className={cn(
+              "flex items-center rounded-lg border border-white/20 text-sm text-brand-100 hover:bg-white/10 hover:text-white",
+              sidebarCollapsed
+                ? "size-10 justify-center p-0"
+                : "mt-3 w-full justify-start gap-2 px-3 py-2",
+            )}
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="size-4 shrink-0">
+              <path
+                d="M15 16l4-4-4-4M19 12H9M12 19H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            {!sidebarCollapsed ? <span>Đăng xuất</span> : null}
           </SignOutButton>
         </div>
       </aside>
@@ -197,7 +293,14 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main id="main-content" className="mx-auto w-full max-w-6xl px-4 pb-24 pt-6 sm:px-6 lg:pb-12">
+      <main
+        id="main-content"
+        className={
+          isCoursePlayer
+            ? "w-full pb-16 lg:pb-0"
+            : "mx-auto w-full max-w-6xl px-4 pb-24 pt-6 sm:px-6 lg:pb-12"
+        }
+      >
         {children}
       </main>
 
@@ -290,15 +393,19 @@ function QuickThemeButton() {
 function SignOutButton({
   children,
   className,
+  title,
 }: {
   children: ReactNode;
   className?: string;
+  title?: string;
 }) {
   const { signOut } = useAuth();
   const router = useRouter();
   return (
     <button
       type="button"
+      title={title}
+      aria-label={title}
       className={className}
       onClick={async () => {
         await signOut();

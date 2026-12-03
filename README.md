@@ -119,3 +119,5 @@ npx playwright test
 
 Chi tiết kiến trúc, quy ước và quy tắc bất biến: [CLAUDE.md](CLAUDE.md). Báo cáo từng giai đoạn nằm trong
 `docs/`.
+
+.venv\Scripts\python.exe scripts/dev.py

@@ -263,3 +263,163 @@ export interface Preferences {
   model: string;
   theme: ThemeMode;
 }
+
+// -- Khóa học kiểu Coursera (Giai đoạn 7) ------------------------------------
+
+export type CourseLessonType = "content" | "quiz";
+export type CourseMediaSource = "none" | "upload" | "url";
+
+export interface CourseSummary {
+  id: string;
+  title: string;
+  description: string | null;
+  thumbnail_url: string | null;
+  is_published: boolean;
+  require_sequential: boolean;
+  require_media_watch: boolean;
+  min_watch_percent: number;
+  module_count: number;
+  section_count: number;
+  lesson_count: number;
+  completed_lessons: number;
+  progress_percent: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CourseList {
+  items: CourseSummary[];
+  total: number;
+}
+
+export interface CourseLessonLearner {
+  id: string;
+  section_id: string;
+  title: string;
+  lesson_type: CourseLessonType;
+  duration_label: string | null;
+  video_source: CourseMediaSource;
+  video_url: string | null;
+  audio_source: CourseMediaSource;
+  audio_url: string | null;
+  content_markdown: string | null;
+  quiz_questions: QuizTestTakeQuestion[];
+  quiz_question_count: number;
+  passing_score: number;
+  position: number;
+  is_locked: boolean;
+  completed: boolean;
+  watch_percent: number;
+  quiz_score_percent: number | null;
+}
+
+export interface CourseSectionLearner {
+  id: string;
+  module_id: string;
+  title: string;
+  description: string | null;
+  position: number;
+  lessons: CourseLessonLearner[];
+}
+
+export interface CourseModuleLearner {
+  id: string;
+  course_id: string;
+  title: string;
+  description: string | null;
+  position: number;
+  sections: CourseSectionLearner[];
+}
+
+export interface CourseLearnerDetail extends CourseSummary {
+  modules: CourseModuleLearner[];
+  first_unfinished_lesson_id: string | null;
+}
+
+export interface CourseLessonAdmin {
+  id: string;
+  section_id: string;
+  title: string;
+  lesson_type: CourseLessonType;
+  duration_label: string | null;
+  video_source: CourseMediaSource;
+  video_url: string | null;
+  audio_source: CourseMediaSource;
+  audio_url: string | null;
+  content_markdown: string | null;
+  quiz_questions: QuizTestQuestionAdmin[];
+  passing_score: number;
+  position: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CourseSectionAdmin {
+  id: string;
+  module_id: string;
+  title: string;
+  description: string | null;
+  position: number;
+  lessons: CourseLessonAdmin[];
+}
+
+export interface CourseModuleAdmin {
+  id: string;
+  course_id: string;
+  title: string;
+  description: string | null;
+  position: number;
+  sections: CourseSectionAdmin[];
+}
+
+export interface CourseAdminDetail extends CourseSummary {
+  modules: CourseModuleAdmin[];
+}
+
+export interface CourseLessonUpsertInput {
+  title: string;
+  lesson_type: CourseLessonType;
+  duration_label: string | null;
+  video_source: CourseMediaSource;
+  video_url: string | null;
+  audio_source: CourseMediaSource;
+  audio_url: string | null;
+  content_markdown: string | null;
+  quiz_questions: QuizTestQuestionAdmin[];
+  passing_score: number;
+  position?: number | null;
+}
+
+export interface LessonProgressResult {
+  course_id: string;
+  lesson_id: string;
+  completed: boolean;
+  watch_percent: number;
+  course_completed_lessons: number;
+  course_total_lessons: number;
+  course_progress_percent: number;
+  next_lesson_id: string | null;
+}
+
+export interface CourseQuizSubmitResult {
+  course_id: string;
+  lesson_id: string;
+  total: number;
+  correct: number;
+  score: number;
+  passing_score: number;
+  passed: boolean;
+  completed: boolean;
+  items: QuizTestResultItem[];
+  course_completed_lessons: number;
+  course_total_lessons: number;
+  course_progress_percent: number;
+  next_lesson_id: string | null;
+}
+
+export interface CourseMediaUploadResult {
+  url: string;
+  filename: string;
+  media_kind: "video" | "audio" | "image";
+  size_bytes: number;
+}

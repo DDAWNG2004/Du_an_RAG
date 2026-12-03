@@ -6,6 +6,7 @@ from fastapi.responses import JSONResponse
 
 from app.api.admin_routes import router as admin_router
 from app.api.auth_routes import router as auth_router
+from app.api.course_routes import router as course_router
 from app.api.document_routes import router as document_router
 from app.api.quiz_routes import router as quiz_router
 from app.api.routes import router
@@ -34,6 +35,7 @@ def create_app() -> FastAPI:
     app.include_router(router)
     app.include_router(auth_router)
     app.include_router(quiz_router)
+    app.include_router(course_router)
     app.include_router(admin_router)
     app.include_router(document_router)
     logger.info("Khởi tạo ứng dụng FastAPI")
